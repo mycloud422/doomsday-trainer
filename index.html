@@ -798,17 +798,17 @@
 
       const anchorDay = getMonthDoomsday(monthIndex, leap);
       const diff = day - anchorDay;
-      const target = ((doomsday + diff) % 7 + 7) % 7;
+      const totalSum = diff + centuryAnchor + a + b + c;
+      const target = ((totalSum % 7) + 7) % 7;
       const diffSign = diff >= 0 ? `+${diff}` : `${diff}`;
       const pad2 = (n) => String(n).padStart(2, '0');
       const mm = pad2(monthIndex + 1);
 
       return `<ul class="space-y-1">
-        <li><span class="text-zinc-500">• doomsday diff:</span> ${mm}/${pad2(day)} - ${mm}/${pad2(anchorDay)} = <span class="text-sky-400">${diffSign}d</span></li>
-        <li><span class="text-zinc-500">• century (${century}s):</span> ${centuryAnchor} (${DAY_SHORT[centuryAnchor]})</li>
-        <li><span class="text-zinc-500">• year (${pad2(y)}):</span> ${a} (${y}÷12) + ${b} (rem) + ${c} (${b}÷4)</li>
-        <li><span class="text-zinc-500">• sum:</span> ${centuryAnchor} + ${a} + ${b} + ${c} = ${sum} → ${doomsday} (${DAY_SHORT[doomsday]})</li>
-        <li><span class="text-zinc-500">• answer:</span> ${doomsday} ${diffSign} → <span class="text-emerald-400">${DAY_NAMES[target]} (${target})</span></li>
+        <li><span class="text-zinc-500">• Doomsday Diff:</span> ${mm}/${pad2(day)} - ${mm}/${pad2(anchorDay)} = <span class="text-sky-400">${diffSign}d</span></li>
+        <li><span class="text-zinc-500">• Century:</span> ${centuryAnchor}</li>
+        <li><span class="text-zinc-500">• Last 2 digits:</span> ${a} (${y}÷12) and ${b} (rem) and ${c} (${b}÷4)</li>
+        <li><span class="text-zinc-500">• sum:</span> ${diff} + ${centuryAnchor} + ${a} + ${b} + ${c} = ${totalSum} = ${target} (mod 7) = <span class="text-emerald-400">${DAY_NAMES[target]}</span></li>
       </ul>`;
     }
 

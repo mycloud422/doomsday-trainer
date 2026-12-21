@@ -249,15 +249,12 @@
         <!-- Start Button (shown before a trial begins) -->
         <div id="startArea" class="mt-7">
           <button id="startTrialBtn" class="px-7 py-3 rounded-xl bg-sky-500 text-zinc-950 text-sm font-semibold hover:bg-sky-400 active:scale-[0.98] transition-all cursor-pointer shadow-[0_0_24px_rgba(56,189,248,0.22)]">
-            Start Trial <span class="ml-1.5 text-xs font-mono opacity-70">[Space / Enter]</span>
+            Start Trial <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-70">[Space / Enter]</span>
           </button>
         </div>
 
-        <div id="feedbackArea" class="hidden w-full mt-6 pt-5 border-t border-zinc-800/80 flex flex-col items-center gap-3 animate-pop">
-          <div class="flex flex-wrap items-center justify-center gap-2.5">
-            <span id="feedbackStatus" class="text-sm font-semibold px-2.5 py-0.5 rounded-full"></span>
-            <span id="feedbackDetail" class="text-sm text-zinc-300 font-mono"></span>
-          </div>
+        <div id="feedbackArea" class="hidden w-full mt-5 pt-4 border-t border-zinc-800/80 flex flex-col items-center gap-3 animate-pop">
+          <span id="feedbackStatus" class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full"></span>
 
           <button id="toggleBreakdownBtn" class="text-xs font-medium text-zinc-400 hover:text-sky-400 transition-colors cursor-pointer flex items-center gap-1">
             <span id="breakdownToggleLabel">Show breakdown</span>
@@ -266,7 +263,7 @@
             </svg>
           </button>
 
-          <div id="breakdownBox" class="hidden w-fit max-w-full overflow-x-auto rounded-xl bg-zinc-950/90 border border-zinc-800 px-5 py-3.5 font-mono text-xs sm:text-sm text-zinc-300 text-left leading-relaxed whitespace-nowrap">
+          <div id="breakdownBox" class="hidden w-fit max-w-full overflow-x-auto rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 sm:px-5 py-3 font-mono text-[11px] sm:text-sm text-zinc-300 text-left leading-relaxed whitespace-nowrap">
             —
           </div>
 
@@ -287,33 +284,33 @@
           </div>
 
           <button id="nextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-            Next Date <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+            Next Date <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
           </button>
         </div>
       </section>
 
       <!-- Day Input Grid (0–6) -->
-      <section class="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-2.5">
-        <button data-day="0" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-4 px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-sm font-semibold text-zinc-200">Sun</span>
+      <section class="grid grid-cols-7 gap-1 sm:gap-2.5">
+        <button data-day="0" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Sun</span>
         </button>
-        <button data-day="1" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-4 px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-sm font-semibold text-zinc-200">Mon</span>
+        <button data-day="1" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Mon</span>
         </button>
-        <button data-day="2" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-4 px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-sm font-semibold text-zinc-200">Tue</span>
+        <button data-day="2" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Tue</span>
         </button>
-        <button data-day="3" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-4 px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-sm font-semibold text-zinc-200">Wed</span>
+        <button data-day="3" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Wed</span>
         </button>
-        <button data-day="4" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-4 px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-sm font-semibold text-zinc-200">Thu</span>
+        <button data-day="4" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Thu</span>
         </button>
-        <button data-day="5" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-4 px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-sm font-semibold text-zinc-200">Fri</span>
+        <button data-day="5" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Fri</span>
         </button>
-        <button data-day="6" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-4 px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer col-span-4 sm:col-span-1">
-          <span class="text-sm font-semibold text-zinc-200">Sat</span>
+        <button data-day="6" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Sat</span>
         </button>
       </section>
     </div>
@@ -747,7 +744,6 @@
       summaryTotal: document.getElementById('summaryTotal'),
       feedbackArea: document.getElementById('feedbackArea'),
       feedbackStatus: document.getElementById('feedbackStatus'),
-      feedbackDetail: document.getElementById('feedbackDetail'),
       breakdownBox: document.getElementById('breakdownBox'),
       toggleBreakdownBtn: document.getElementById('toggleBreakdownBtn'),
       breakdownToggleLabel: document.getElementById('breakdownToggleLabel'),
@@ -807,8 +803,8 @@
       return `<ul class="space-y-1">
         <li><span class="text-zinc-500">• Doomsday Diff:</span> ${mm}/${pad2(day)} - ${mm}/${pad2(anchorDay)} = <span class="text-sky-400">${diffSign}d</span></li>
         <li><span class="text-zinc-500">• Century:</span> ${centuryAnchor}</li>
-        <li><span class="text-zinc-500">• Last 2 digits:</span> ${a} (${y}÷12) and ${b} (rem) and ${c} (${b}÷4)</li>
-        <li><span class="text-zinc-500">• sum:</span> ${diff} + ${centuryAnchor} + ${a} + ${b} + ${c} = ${totalSum} = ${target} (mod 7) = <span class="text-emerald-400">${DAY_NAMES[target]}</span></li>
+        <li><span class="text-zinc-500">• Last 2 digits:</span> ${a} (${y}÷12), ${b} (rem), ${c} (${b}÷4)</li>
+        <li><span class="text-zinc-500">• sum:</span> ${diff}+${centuryAnchor}+${a}+${b}+${c} = ${totalSum} ≡ ${target} (mod 7) = <span class="text-emerald-400">${DAY_SHORT[target]}</span></li>
       </ul>`;
     }
 
@@ -985,11 +981,9 @@
       if (isCorrect) {
         els.feedbackStatus.textContent = 'Correct';
         els.feedbackStatus.className = 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-        els.feedbackDetail.textContent = `${DAY_NAMES[weekday]} (${weekday}) • ${formatMs(elapsedMs)}`;
       } else {
         els.feedbackStatus.textContent = 'Incorrect';
         els.feedbackStatus.className = 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
-        els.feedbackDetail.textContent = `Answer: ${DAY_NAMES[weekday]} (${weekday}) • ${formatMs(elapsedMs)}`;
       }
 
       els.breakdownBox.innerHTML = computeBreakdown(year, monthIndex, day);
@@ -1003,9 +997,9 @@
         els.summaryAvg.textContent = formatMs(totalMs / TRIALS_PER_GAME);
         els.summaryTotal.textContent = formatMs(totalMs);
         els.trialSummaryBox.classList.remove('hidden');
-        els.nextBtn.innerHTML = 'Play Again <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>';
+        els.nextBtn.innerHTML = 'Play Again <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>';
       } else {
-        els.nextBtn.innerHTML = `Next Date (${state.trialIndex + 1}/${TRIALS_PER_GAME}) <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>`;
+        els.nextBtn.innerHTML = `Next Date (${state.trialIndex + 1}/${TRIALS_PER_GAME}) <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>`;
       }
 
       els.feedbackArea.classList.remove('hidden');

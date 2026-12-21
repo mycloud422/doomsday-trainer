@@ -870,16 +870,14 @@
         const mCode = getMonthCode(monthIndex, leap);
         const cCode = getCenturyCodeInt(year);
         const yyCode = getYYCode(y);
-        const century = Math.floor(year / 100) * 100;
         const totalSum = mCode + day + cCode + yyCode;
         const target = ((totalSum % 7) + 7) % 7;
-        const leapNote = (leap && (monthIndex === 0 || monthIndex === 1)) ? ' leap' : '';
 
         return `<ul class="space-y-1">
-          <li><span class="text-zinc-500">• MM (${MONTH_NAMES[monthIndex].slice(0, 3)}${leapNote}):</span> ${mCode}</li>
+          <li><span class="text-zinc-500">• MM:</span> ${mCode}</li>
           <li><span class="text-zinc-500">• DD:</span> ${day}</li>
-          <li><span class="text-zinc-500">• C (${century}s):</span> ${cCode}</li>
-          <li><span class="text-zinc-500">• YY (${pad2(y)}):</span> ${yyCode}</li>
+          <li><span class="text-zinc-500">• C:</span> ${cCode}</li>
+          <li><span class="text-zinc-500">• YY:</span> ${yyCode}</li>
           <li><span class="text-zinc-500">• sum:</span> ${mCode}+${day}+${cCode}+${yyCode} = ${totalSum} ≡ ${target} (mod 7) = <span class="text-emerald-400">${DAY_SHORT[target]}</span></li>
         </ul>`;
       }

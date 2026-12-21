@@ -264,7 +264,14 @@
           </button>
 
           <div id="breakdownBox" class="hidden w-fit max-w-full overflow-x-auto rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 sm:px-5 py-3 font-mono text-[11px] sm:text-sm text-zinc-300 text-left leading-relaxed whitespace-nowrap">
-            —
+            <div class="flex items-center justify-between gap-6 mb-2 pb-1.5 border-b border-zinc-800/70">
+              <span class="text-[10px] uppercase tracking-wider text-zinc-500">Breakdown</span>
+              <div class="inline-flex items-center gap-0.5 p-0.5 rounded-md bg-zinc-900 border border-zinc-800">
+                <button id="methodBegBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded bg-zinc-700 text-zinc-100 cursor-pointer transition-colors">Beg</button>
+                <button id="methodIntBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
+              </div>
+            </div>
+            <div id="breakdownContent">—</div>
           </div>
 
           <!-- Summary box (shown after 5th trial) -->
@@ -765,6 +772,7 @@
       maxYear: 2100,
       monthFilter: 'all',
       autoShowBreakdown: false,
+      breakdownMethod: 'beginner', // 'beginner' | 'intermediate'
       currentDate: null,
       answered: false,
       inTrial: false,
@@ -797,6 +805,9 @@
       feedbackArea: document.getElementById('feedbackArea'),
       feedbackStatus: document.getElementById('feedbackStatus'),
       breakdownBox: document.getElementById('breakdownBox'),
+      breakdownContent: document.getElementById('breakdownContent'),
+      methodBegBtn: document.getElementById('methodBegBtn'),
+      methodIntBtn: document.getElementById('methodIntBtn'),
       toggleBreakdownBtn: document.getElementById('toggleBreakdownBtn'),
       breakdownToggleLabel: document.getElementById('breakdownToggleLabel'),
       breakdownChevron: document.getElementById('breakdownChevron'),
@@ -833,24 +844,56 @@
       return [leap ? 4 : 3, leap ? 29 : 28, 14, 4, 9, 6, 11, 8, 5, 10, 7, 12][monthIndex];
     }
 
+    function getMonthCode(monthIndex, leap) {
+      // Q1: 4(3)-0(6)-0 | Q2: 3-5-1 | Q3: 3-6-2 | Q4: 4-0-2
+      const map = [leap ? 3 : 4, leap ? 6 : 0, 0, 3, 5, 1, 3, 6, 2, 4, 0, 2];
+      return map[monthIndex];
+    }
+
+    function getCenturyCodeInt(year) {
+      // 2000s = 0, 1900s = 1, 1800s = 3, 1700s = 5 (offset -2 from standard anchor)
+      return (getCenturyAnchor(year) - 2 + 7) % 7;
+    }
+
+    function getYYCode(yy) {
+      // M1 Doomsday 00-99 lookup (offset +2)
+      return (yy + Math.floor(yy / 4) + 2) % 7;
+    }
+
     function computeBreakdown(year, monthIndex, day) {
       const leap = isLeapYear(year);
-      const century = Math.floor(year / 100) * 100;
-      const centuryAnchor = getCenturyAnchor(year);
       const y = year % 100;
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const mm = pad2(monthIndex + 1);
+
+      if (state.breakdownMethod === 'intermediate') {
+        const mCode = getMonthCode(monthIndex, leap);
+        const cCode = getCenturyCodeInt(year);
+        const yyCode = getYYCode(y);
+        const century = Math.floor(year / 100) * 100;
+        const totalSum = mCode + day + cCode + yyCode;
+        const target = ((totalSum % 7) + 7) % 7;
+        const leapNote = (leap && (monthIndex === 0 || monthIndex === 1)) ? ' leap' : '';
+
+        return `<ul class="space-y-1">
+          <li><span class="text-zinc-500">• MM (${MONTH_NAMES[monthIndex].slice(0, 3)}${leapNote}):</span> ${mCode}</li>
+          <li><span class="text-zinc-500">• DD:</span> ${day}</li>
+          <li><span class="text-zinc-500">• C (${century}s):</span> ${cCode}</li>
+          <li><span class="text-zinc-500">• YY (${pad2(y)}):</span> ${yyCode}</li>
+          <li><span class="text-zinc-500">• sum:</span> ${mCode}+${day}+${cCode}+${yyCode} = ${totalSum} ≡ ${target} (mod 7) = <span class="text-emerald-400">${DAY_SHORT[target]}</span></li>
+        </ul>`;
+      }
+
+      const centuryAnchor = getCenturyAnchor(year);
       const a = Math.floor(y / 12);
       const b = y % 12;
       const c = Math.floor(b / 4);
-      const sum = centuryAnchor + a + b + c;
-      const doomsday = sum % 7;
 
       const anchorDay = getMonthDoomsday(monthIndex, leap);
       const diff = day - anchorDay;
       const totalSum = diff + centuryAnchor + a + b + c;
       const target = ((totalSum % 7) + 7) % 7;
       const diffSign = diff >= 0 ? `+${diff}` : `${diff}`;
-      const pad2 = (n) => String(n).padStart(2, '0');
-      const mm = pad2(monthIndex + 1);
 
       return `<ul class="space-y-1">
         <li><span class="text-zinc-500">• Doomsday Diff:</span> ${mm}/${pad2(day)} - ${mm}/${pad2(anchorDay)} = <span class="text-sky-400">${diffSign}d</span></li>
@@ -858,6 +901,21 @@
         <li><span class="text-zinc-500">• Last 2 digits:</span> ${a} (${y}÷12), ${b} (rem), ${c} (${b}÷4)</li>
         <li><span class="text-zinc-500">• sum:</span> ${diff}+${centuryAnchor}+${a}+${b}+${c} = ${totalSum} ≡ ${target} (mod 7) = <span class="text-emerald-400">${DAY_SHORT[target]}</span></li>
       </ul>`;
+    }
+
+    function setBreakdownMethod(method) {
+      state.breakdownMethod = method;
+      const isBeg = method === 'beginner';
+      els.methodBegBtn.classList.toggle('bg-zinc-700', isBeg);
+      els.methodBegBtn.classList.toggle('text-zinc-100', isBeg);
+      els.methodBegBtn.classList.toggle('text-zinc-400', !isBeg);
+      els.methodIntBtn.classList.toggle('bg-zinc-700', !isBeg);
+      els.methodIntBtn.classList.toggle('text-zinc-100', !isBeg);
+      els.methodIntBtn.classList.toggle('text-zinc-400', isBeg);
+      if (state.currentDate) {
+        const { year, monthIndex, day } = state.currentDate;
+        els.breakdownContent.innerHTML = computeBreakdown(year, monthIndex, day);
+      }
     }
 
     function formatMs(ms) {
@@ -1038,7 +1096,7 @@
         els.feedbackStatus.className = 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
       }
 
-      els.breakdownBox.innerHTML = computeBreakdown(year, monthIndex, day);
+      els.breakdownContent.innerHTML = computeBreakdown(year, monthIndex, day);
       setBreakdownVisible(state.autoShowBreakdown);
 
       if (state.trialIndex >= TRIALS_PER_GAME) {
@@ -1103,6 +1161,8 @@
     els.toggleBreakdownBtn.addEventListener('click', () => {
       setBreakdownVisible(els.breakdownBox.classList.contains('hidden'));
     });
+    els.methodBegBtn.addEventListener('click', () => setBreakdownMethod('beginner'));
+    els.methodIntBtn.addEventListener('click', () => setBreakdownMethod('intermediate'));
     els.applySettingsBtn.addEventListener('click', applySettings);
     els.presetBtns.forEach(btn => {
       btn.addEventListener('click', () => {

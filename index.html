@@ -362,6 +362,18 @@
 
       <!-- Color Main Card -->
       <section class="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-8 flex flex-col items-center gap-6">
+        <!-- Trial Progress -->
+        <div class="flex items-center gap-3 -mb-2">
+          <div id="colorTrialDots" class="flex items-center gap-1.5">
+            <span class="color-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="color-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="color-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="color-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="color-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+          </div>
+          <span id="colorTrialLabel" class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Trial 1 / 5</span>
+        </div>
+
         <!-- Mode Switcher -->
         <div class="flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
           <button data-color-mode="swatch" class="color-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer bg-zinc-800 text-zinc-100">
@@ -437,8 +449,22 @@
             <span id="colorFeedbackDetail" class="text-sm text-zinc-300 font-mono"></span>
           </div>
           <div id="colorFeedbackBreakdown" class="text-xs font-mono text-zinc-400 text-center"></div>
+          <div id="colorSummaryBox" class="hidden w-full max-w-md grid grid-cols-3 gap-2 pt-1">
+            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5 text-center">
+              <span class="text-[10px] font-mono uppercase text-zinc-500">Score</span>
+              <span id="colorSummaryScore" class="text-base font-mono font-semibold text-zinc-100">0/5</span>
+            </div>
+            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5 text-center">
+              <span class="text-[10px] font-mono uppercase text-zinc-500">Avg Acc</span>
+              <span id="colorSummaryAvg" class="text-base font-mono font-semibold text-zinc-100">—</span>
+            </div>
+            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5 text-center">
+              <span class="text-[10px] font-mono uppercase text-zinc-500">Best</span>
+              <span id="colorSummaryBest" class="text-base font-mono font-semibold text-violet-400">—</span>
+            </div>
+          </div>
           <button id="colorNextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-            Next Color <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+            Next Color <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
           </button>
         </div>
       </section>
@@ -493,6 +519,18 @@
 
       <!-- Angle Main Card -->
       <section class="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-8 flex flex-col items-center gap-5">
+        <!-- Trial Progress -->
+        <div class="flex items-center gap-3 -mb-1">
+          <div id="angleTrialDots" class="flex items-center gap-1.5">
+            <span class="angle-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="angle-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="angle-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="angle-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="angle-trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+          </div>
+          <span id="angleTrialLabel" class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Trial 1 / 5</span>
+        </div>
+
         <!-- Mode Switcher -->
         <div class="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
           <button data-angle-mode="estimate" class="angle-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer bg-zinc-800 text-zinc-100">
@@ -578,8 +616,22 @@
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-amber-400 inline-block"></span>Actual</span>
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-sky-400 inline-block"></span>Yours</span>
           </div>
+          <div id="angleSummaryBox" class="hidden w-full max-w-md grid grid-cols-3 gap-2 pt-1">
+            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5 text-center">
+              <span class="text-[10px] font-mono uppercase text-zinc-500">≤10°</span>
+              <span id="angleSummaryScore" class="text-base font-mono font-semibold text-zinc-100">0/5</span>
+            </div>
+            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5 text-center">
+              <span class="text-[10px] font-mono uppercase text-zinc-500">Avg Err</span>
+              <span id="angleSummaryAvg" class="text-base font-mono font-semibold text-zinc-100">—</span>
+            </div>
+            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5 text-center">
+              <span class="text-[10px] font-mono uppercase text-zinc-500">Best Err</span>
+              <span id="angleSummaryBest" class="text-base font-mono font-semibold text-amber-400">—</span>
+            </div>
+          </div>
           <button id="angleNextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-            Next Angle <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+            Next Angle <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
           </button>
         </div>
       </section>
@@ -685,14 +737,14 @@
         colorState.rounds = 0;
         colorState.totalScore = 0;
         updateColorStats();
-        spawnColorRound();
+        startColorTrial();
       } else {
         angleState.streak = 0;
         angleState.bestStreak = 0;
         angleState.errors = [];
         angleState.bestError = null;
         updateAngleStats();
-        spawnAngleRound();
+        startAngleTrial();
       }
     });
 
@@ -1070,6 +1122,9 @@
       target: null,   // { r, g, b }
       options: [],    // array of { r, g, b }
       answered: false,
+      trialDone: false,
+      trialIndex: 0,
+      trialResults: [], // array of { ok, score }
       streak: 0,
       bestStreak: 0,
       rounds: 0,
@@ -1078,6 +1133,12 @@
 
     const cEls = {
       settingsPanel: document.getElementById('colorSettingsPanel'),
+      trialDots: Array.from(document.querySelectorAll('.color-trial-dot')),
+      trialLabel: document.getElementById('colorTrialLabel'),
+      summaryBox: document.getElementById('colorSummaryBox'),
+      summaryScore: document.getElementById('colorSummaryScore'),
+      summaryAvg: document.getElementById('colorSummaryAvg'),
+      summaryBest: document.getElementById('colorSummaryBest'),
       fmtBtns: Array.from(document.querySelectorAll('.color-fmt-btn')),
       diffBtns: Array.from(document.querySelectorAll('.color-diff-btn')),
       modeBtns: Array.from(document.querySelectorAll('.color-mode-btn')),
@@ -1197,7 +1258,52 @@
       }
     }
 
+    function updateColorTrialProgress() {
+      cEls.trialLabel.textContent = `Trial ${colorState.trialIndex} / ${TRIALS_PER_GAME}`;
+      cEls.trialDots.forEach((dot, i) => {
+        dot.className = 'color-trial-dot w-2 h-2 rounded-full transition-colors ';
+        const res = colorState.trialResults[i];
+        if (res) {
+          dot.className += res.ok ? 'bg-emerald-400' : 'bg-rose-400';
+        } else if (i === colorState.trialIndex - 1) {
+          dot.className += 'bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.6)]';
+        } else {
+          dot.className += 'bg-zinc-800';
+        }
+      });
+    }
+
+    function startColorTrial() {
+      colorState.trialIndex = 0;
+      colorState.trialResults = [];
+      colorState.trialDone = false;
+      cEls.summaryBox.classList.add('hidden');
+      spawnColorRound();
+    }
+
+    function finalizeColorTrialIfDone() {
+      if (colorState.trialIndex >= TRIALS_PER_GAME) {
+        colorState.trialDone = true;
+        const hits = colorState.trialResults.filter(r => r.ok).length;
+        const avg = Math.round(colorState.trialResults.reduce((a, r) => a + r.score, 0) / TRIALS_PER_GAME);
+        const best = Math.max(...colorState.trialResults.map(r => r.score));
+        cEls.summaryScore.textContent = `${hits}/${TRIALS_PER_GAME}`;
+        cEls.summaryAvg.textContent = `${avg}%`;
+        cEls.summaryBest.textContent = `${best}%`;
+        cEls.summaryBox.classList.remove('hidden');
+        cEls.nextBtn.innerHTML = 'Play Again <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>';
+      } else {
+        cEls.summaryBox.classList.add('hidden');
+        cEls.nextBtn.innerHTML = `Next Color (${colorState.trialIndex + 1}/${TRIALS_PER_GAME}) <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>`;
+      }
+    }
+
     function spawnColorRound() {
+      if (colorState.trialDone) {
+        startColorTrial();
+        return;
+      }
+      colorState.trialIndex += 1;
       const target = randomColor();
       colorState.target = target;
       colorState.answered = false;
@@ -1219,6 +1325,8 @@
       cEls.fmtBadge.textContent = colorState.format.toUpperCase();
       cEls.diffBadge.textContent = colorState.diff;
       cEls.feedback.classList.add('hidden');
+      cEls.summaryBox.classList.add('hidden');
+      updateColorTrialProgress();
 
       const mode = colorState.mode;
       cEls.codePrompt.classList.toggle('hidden', mode !== 'swatch');
@@ -1282,6 +1390,7 @@
       const isCorrect = chosen === target;
 
       colorState.rounds += 1;
+      colorState.trialResults.push({ ok: isCorrect, score: isCorrect ? 100 : 0 });
       if (isCorrect) {
         colorState.streak += 1;
         if (colorState.streak > colorState.bestStreak) colorState.bestStreak = colorState.streak;
@@ -1290,6 +1399,7 @@
         colorState.streak = 0;
       }
       updateColorStats();
+      updateColorTrialProgress();
 
       const btns = Array.from(cEls.choices.querySelectorAll('.color-choice'));
       btns.forEach((btn, i) => {
@@ -1320,6 +1430,7 @@
       }
       cEls.feedbackDetail.textContent = `${toHex(target)} • ${toRgb(target)}`;
       cEls.feedbackBreakdown.textContent = isCorrect ? '' : `You picked ${toHex(chosen)} (${toRgb(chosen)})`;
+      finalizeColorTrialIfDone();
       cEls.feedback.classList.remove('hidden');
     }
 
@@ -1339,13 +1450,16 @@
 
       colorState.rounds += 1;
       colorState.totalScore += acc;
-      if (acc >= 85) {
+      const ok = acc >= 85;
+      colorState.trialResults.push({ ok, score: acc });
+      if (ok) {
         colorState.streak += 1;
         if (colorState.streak > colorState.bestStreak) colorState.bestStreak = colorState.streak;
       } else {
         colorState.streak = 0;
       }
       updateColorStats();
+      updateColorTrialProgress();
 
       cEls.sliderR.disabled = true;
       cEls.sliderG.disabled = true;
@@ -1370,6 +1484,7 @@
       const db = guess.b - target.b;
       const fmtD = (v) => v >= 0 ? `+${v}` : `${v}`;
       cEls.feedbackBreakdown.textContent = `Yours ${toHex(guess)} (${toRgb(guess)})  |  Δ R${fmtD(dr)} G${fmtD(dg)} B${fmtD(db)}`;
+      finalizeColorTrialIfDone();
       cEls.feedback.classList.remove('hidden');
     }
 
@@ -1395,7 +1510,7 @@
       btn.addEventListener('click', () => {
         colorState.format = btn.dataset.colorFmt;
         setActivePill(cEls.fmtBtns, colorState.format, 'colorFmt');
-        spawnColorRound();
+        startColorTrial();
       });
     });
 
@@ -1403,7 +1518,7 @@
       btn.addEventListener('click', () => {
         colorState.diff = btn.dataset.colorDiff;
         setActivePill(cEls.diffBtns, colorState.diff, 'colorDiff');
-        spawnColorRound();
+        startColorTrial();
       });
     });
 
@@ -1411,7 +1526,7 @@
       btn.addEventListener('click', () => {
         colorState.mode = btn.dataset.colorMode;
         setActivePill(cEls.modeBtns, colorState.mode, 'colorMode');
-        spawnColorRound();
+        startColorTrial();
       });
     });
 
@@ -1449,6 +1564,9 @@
       target: null,     // true angle in [5, range-5]
       guess: 90,
       answered: false,
+      trialDone: false,
+      trialIndex: 0,
+      trialResults: [], // array of { ok, err }
       dragging: false,
       streak: 0,
       bestStreak: 0,
@@ -1458,6 +1576,12 @@
 
     const aEls = {
       settingsPanel: document.getElementById('angleSettingsPanel'),
+      trialDots: Array.from(document.querySelectorAll('.angle-trial-dot')),
+      trialLabel: document.getElementById('angleTrialLabel'),
+      summaryBox: document.getElementById('angleSummaryBox'),
+      summaryScore: document.getElementById('angleSummaryScore'),
+      summaryAvg: document.getElementById('angleSummaryAvg'),
+      summaryBest: document.getElementById('angleSummaryBest'),
       rangeBtns: Array.from(document.querySelectorAll('.angle-range-btn')),
       modeBtns: Array.from(document.querySelectorAll('.angle-mode-btn')),
       randomRot: document.getElementById('angleRandomRot'),
@@ -1572,7 +1696,35 @@
       renderAngleSvg();
     }
 
+    function updateAngleTrialProgress() {
+      aEls.trialLabel.textContent = `Trial ${angleState.trialIndex} / ${TRIALS_PER_GAME}`;
+      aEls.trialDots.forEach((dot, i) => {
+        dot.className = 'angle-trial-dot w-2 h-2 rounded-full transition-colors ';
+        const res = angleState.trialResults[i];
+        if (res) {
+          dot.className += res.ok ? 'bg-emerald-400' : 'bg-rose-400';
+        } else if (i === angleState.trialIndex - 1) {
+          dot.className += 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]';
+        } else {
+          dot.className += 'bg-zinc-800';
+        }
+      });
+    }
+
+    function startAngleTrial() {
+      angleState.trialIndex = 0;
+      angleState.trialResults = [];
+      angleState.trialDone = false;
+      aEls.summaryBox.classList.add('hidden');
+      spawnAngleRound();
+    }
+
     function spawnAngleRound() {
+      if (angleState.trialDone) {
+        startAngleTrial();
+        return;
+      }
+      angleState.trialIndex += 1;
       angleState.answered = false;
       angleState.baseDeg = angleState.randomRot ? Math.floor(Math.random() * 360) : 0;
       // Avoid tiny/trivial 0° or exact 360° angles
@@ -1598,6 +1750,8 @@
       aEls.targetText.textContent = `${angleState.target}°`;
       aEls.submitBtn.textContent = isDraw ? 'Check' : 'Guess';
       aEls.feedback.classList.add('hidden');
+      aEls.summaryBox.classList.add('hidden');
+      updateAngleTrialProgress();
 
       renderAngleSvg();
     }
@@ -1608,13 +1762,15 @@
 
       const diff = Math.abs(angleState.guess - angleState.target);
       const err = angleState.range === 360 ? Math.min(diff, 360 - diff) : diff;
+      const ok = err <= 10;
 
+      angleState.trialResults.push({ ok, err });
       angleState.errors.push(err);
       if (angleState.bestError === null || err < angleState.bestError) {
         angleState.bestError = err;
       }
 
-      if (err <= 10) {
+      if (ok) {
         angleState.streak += 1;
         if (angleState.streak > angleState.bestStreak) angleState.bestStreak = angleState.streak;
       } else {
@@ -1622,6 +1778,7 @@
       }
 
       updateAngleStats();
+      updateAngleTrialProgress();
 
       aEls.slider.disabled = true;
       aEls.numInput.disabled = true;
@@ -1646,6 +1803,22 @@
       aEls.feedbackStatus.textContent = `${label} • ±${err}°`;
       aEls.feedbackStatus.className = `text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full ${cls}`;
       aEls.feedbackDetail.textContent = `Actual ${angleState.target}°  •  Yours ${angleState.guess}°`;
+
+      if (angleState.trialIndex >= TRIALS_PER_GAME) {
+        angleState.trialDone = true;
+        const hits = angleState.trialResults.filter(r => r.ok).length;
+        const avg = (angleState.trialResults.reduce((a, r) => a + r.err, 0) / TRIALS_PER_GAME).toFixed(1);
+        const best = Math.min(...angleState.trialResults.map(r => r.err));
+        aEls.summaryScore.textContent = `${hits}/${TRIALS_PER_GAME}`;
+        aEls.summaryAvg.textContent = `${avg}°`;
+        aEls.summaryBest.textContent = `${best}°`;
+        aEls.summaryBox.classList.remove('hidden');
+        aEls.nextBtn.innerHTML = 'Play Again <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>';
+      } else {
+        aEls.summaryBox.classList.add('hidden');
+        aEls.nextBtn.innerHTML = `Next Angle (${angleState.trialIndex + 1}/${TRIALS_PER_GAME}) <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>`;
+      }
+
       aEls.feedback.classList.remove('hidden');
 
       renderAngleSvg();
@@ -1707,7 +1880,7 @@
       btn.addEventListener('click', () => {
         angleState.mode = btn.dataset.angleMode;
         setActivePill(aEls.modeBtns, angleState.mode, 'angleMode');
-        spawnAngleRound();
+        startAngleTrial();
       });
     });
 
@@ -1715,13 +1888,13 @@
       btn.addEventListener('click', () => {
         angleState.range = parseInt(btn.dataset.angleRange, 10);
         setActivePill(aEls.rangeBtns, String(angleState.range), 'angleRange');
-        spawnAngleRound();
+        startAngleTrial();
       });
     });
 
     aEls.randomRot.addEventListener('change', () => {
       angleState.randomRot = aEls.randomRot.checked;
-      spawnAngleRound();
+      startAngleTrial();
     });
 
     aEls.showGuides.addEventListener('change', () => {

@@ -551,21 +551,21 @@
         </div>
 
         <!-- Controls -->
-        <div id="angleInputArea" class="w-full max-w-md flex flex-col gap-3">
-          <div class="flex items-center gap-3">
+        <div id="angleInputArea" class="w-full max-w-md flex flex-col items-center gap-3">
+          <div id="angleEstimateControls" class="w-full flex items-center gap-3">
             <input id="angleSlider" type="range" min="0" max="180" value="90" class="trainer-slider flex-1" />
             <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 focus-within:border-amber-500">
               <input id="angleNumberInput" type="number" min="0" max="180" value="90"
                 class="no-spin w-12 bg-transparent text-right text-sm font-mono font-semibold text-zinc-100 focus:outline-none tabular-nums" />
               <span class="text-xs font-mono text-zinc-500">°</span>
             </div>
-            <button id="angleSubmitBtn" class="px-5 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 text-sm font-semibold hover:bg-amber-500/30 active:scale-[0.98] transition-all cursor-pointer">
-              Guess
-            </button>
           </div>
           <div id="angleDragHint" class="hidden text-center text-[11px] font-mono text-zinc-500">
-            Drag the blue dot around the circle or use the slider
+            Drag the blue dot around the circle
           </div>
+          <button id="angleSubmitBtn" class="px-6 py-2.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 text-sm font-semibold hover:bg-amber-500/30 active:scale-[0.98] transition-all cursor-pointer">
+            Guess
+          </button>
         </div>
 
         <!-- Angle Feedback -->
@@ -1479,6 +1479,7 @@
       guessRay: document.getElementById('guessRay'),
       dragHandle: document.getElementById('dragHandle'),
       centerHint: document.getElementById('angleCenterHint'),
+      estimateControls: document.getElementById('angleEstimateControls'),
       slider: document.getElementById('angleSlider'),
       numInput: document.getElementById('angleNumberInput'),
       submitBtn: document.getElementById('angleSubmitBtn'),
@@ -1592,6 +1593,7 @@
 
       const isDraw = angleState.mode === 'draw';
       aEls.drawPrompt.classList.toggle('hidden', !isDraw);
+      aEls.estimateControls.classList.toggle('hidden', isDraw);
       aEls.dragHint.classList.toggle('hidden', !isDraw);
       aEls.targetText.textContent = `${angleState.target}°`;
       aEls.submitBtn.textContent = isDraw ? 'Check' : 'Guess';

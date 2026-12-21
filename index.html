@@ -218,12 +218,24 @@
 
       <!-- Main Date Card -->
       <section class="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
+        <!-- Trial Progress -->
+        <div class="flex items-center gap-3 mb-4">
+          <div id="trialDots" class="flex items-center gap-1.5">
+            <span class="trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+            <span class="trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
+          </div>
+          <span id="trialLabel" class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Trial 0 / 5</span>
+        </div>
+
         <div id="timerDisplay" class="font-mono text-2xl sm:text-3xl font-medium tracking-tight text-zinc-400 tabular-nums mb-4">
           0.000s
         </div>
 
         <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 mb-3 animate-pop">
-          —
+          Ready
         </div>
 
         <div id="dateMeta" class="text-xs font-mono text-zinc-500 flex items-center gap-2">
@@ -231,6 +243,14 @@
           <span class="text-zinc-700">•</span>
           <span id="leapBadge" class="hidden text-amber-400/90">Leap Year</span>
           <span id="commonBadge" class="hidden">Common Year</span>
+          <span id="idleHint">5 dates per trial</span>
+        </div>
+
+        <!-- Start Button (shown before a trial begins) -->
+        <div id="startArea" class="mt-7">
+          <button id="startTrialBtn" class="px-7 py-3 rounded-xl bg-sky-500 text-zinc-950 text-sm font-semibold hover:bg-sky-400 active:scale-[0.98] transition-all cursor-pointer shadow-[0_0_24px_rgba(56,189,248,0.22)]">
+            Start Trial <span class="ml-1.5 text-xs font-mono opacity-70">[Space / Enter]</span>
+          </button>
         </div>
 
         <div id="feedbackArea" class="hidden w-full mt-6 pt-5 border-t border-zinc-800/80 flex flex-col items-center gap-3 animate-pop">
@@ -248,6 +268,22 @@
 
           <div id="breakdownBox" class="hidden w-full rounded-xl bg-zinc-950/90 border border-zinc-800 px-4 py-3 font-mono text-xs sm:text-sm text-zinc-300 text-left sm:text-center leading-relaxed">
             —
+          </div>
+
+          <!-- Summary box (shown after 5th trial) -->
+          <div id="trialSummaryBox" class="hidden w-full max-w-md grid grid-cols-3 gap-2 pt-1">
+            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5">
+              <span class="text-[10px] font-mono uppercase text-zinc-500">Score</span>
+              <span id="summaryScore" class="text-base font-mono font-semibold text-zinc-100">0/5</span>
+            </div>
+            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5">
+              <span class="text-[10px] font-mono uppercase text-zinc-500">Avg</span>
+              <span id="summaryAvg" class="text-base font-mono font-semibold text-zinc-100">—</span>
+            </div>
+            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5">
+              <span class="text-[10px] font-mono uppercase text-zinc-500">Total</span>
+              <span id="summaryTotal" class="text-base font-mono font-semibold text-sky-400">—</span>
+            </div>
           </div>
 
           <button id="nextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
@@ -623,8 +659,7 @@
       navEls.appFooter.innerHTML = meta.footer;
 
       if (tab === 'doomsday') {
-        if (!state.currentDate) spawnDate();
-        else if (!state.answered) startTimer();
+        if (state.inTrial && !state.answered && !state.trialDone) startTimer();
       } else {
         stopTimer();
       }
@@ -653,7 +688,7 @@
         state.times = [];
         state.bestTime = null;
         updateStatsUI();
-        spawnDate();
+        resetDoomsdayIdle();
       } else if (activeTab === 'color') {
         colorState.streak = 0;
         colorState.bestStreak = 0;
@@ -681,6 +716,8 @@
       'July', 'August', 'September', 'October', 'November', 'December'
     ];
 
+    const TRIALS_PER_GAME = 5;
+
     let state = {
       minYear: 1700,
       maxYear: 2100,
@@ -688,6 +725,10 @@
       autoShowBreakdown: false,
       currentDate: null,
       answered: false,
+      inTrial: false,
+      trialDone: false,
+      trialIndex: 0,      // 1..5 during a game
+      trialResults: [],   // array of { correct, elapsedMs }
       startTime: 0,
       rafId: null,
       streak: 0,
@@ -702,6 +743,15 @@
       rangeBadge: document.getElementById('rangeBadge'),
       leapBadge: document.getElementById('leapBadge'),
       commonBadge: document.getElementById('commonBadge'),
+      idleHint: document.getElementById('idleHint'),
+      startArea: document.getElementById('startArea'),
+      startTrialBtn: document.getElementById('startTrialBtn'),
+      trialDots: Array.from(document.querySelectorAll('.trial-dot')),
+      trialLabel: document.getElementById('trialLabel'),
+      trialSummaryBox: document.getElementById('trialSummaryBox'),
+      summaryScore: document.getElementById('summaryScore'),
+      summaryAvg: document.getElementById('summaryAvg'),
+      summaryTotal: document.getElementById('summaryTotal'),
       feedbackArea: document.getElementById('feedbackArea'),
       feedbackStatus: document.getElementById('feedbackStatus'),
       feedbackDetail: document.getElementById('feedbackDetail'),
@@ -786,7 +836,73 @@
       return performance.now() - state.startTime;
     }
 
+    function updateTrialProgress() {
+      els.trialLabel.textContent = `Trial ${state.trialIndex} / ${TRIALS_PER_GAME}`;
+      els.trialDots.forEach((dot, i) => {
+        dot.className = 'trial-dot w-2 h-2 rounded-full transition-colors ';
+        const res = state.trialResults[i];
+        if (res) {
+          dot.className += res.correct ? 'bg-emerald-400' : 'bg-rose-400';
+        } else if (state.inTrial && i === state.trialIndex - 1) {
+          dot.className += 'bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]';
+        } else {
+          dot.className += 'bg-zinc-800';
+        }
+      });
+    }
+
+    function setDayBtnsEnabled(enabled) {
+      els.dayBtns.forEach(btn => {
+        btn.disabled = !enabled;
+        btn.classList.remove(
+          'border-emerald-500', 'bg-emerald-500/15', 'text-emerald-300',
+          'border-rose-500', 'bg-rose-500/15', 'text-rose-300',
+          'opacity-40'
+        );
+        if (!enabled) btn.classList.add('opacity-40');
+      });
+    }
+
+    function resetDoomsdayIdle() {
+      stopTimer();
+      state.inTrial = false;
+      state.trialDone = false;
+      state.trialIndex = 0;
+      state.trialResults = [];
+      state.currentDate = null;
+      state.answered = false;
+
+      els.timerDisplay.textContent = '0.000s';
+      els.timerDisplay.classList.remove('text-emerald-400', 'text-rose-400');
+      els.timerDisplay.classList.add('text-zinc-400');
+
+      els.dateDisplay.textContent = 'Ready';
+      els.rangeBadge.textContent = `${state.minYear}–${state.maxYear}`;
+      els.leapBadge.classList.add('hidden');
+      els.commonBadge.classList.add('hidden');
+      els.idleHint.classList.remove('hidden');
+
+      els.startArea.classList.remove('hidden');
+      els.feedbackArea.classList.add('hidden');
+      els.trialSummaryBox.classList.add('hidden');
+      setBreakdownVisible(false);
+      setDayBtnsEnabled(false);
+      updateTrialProgress();
+    }
+
+    function startTrial() {
+      state.inTrial = true;
+      state.trialDone = false;
+      state.trialIndex = 0;
+      state.trialResults = [];
+      els.startArea.classList.add('hidden');
+      els.idleHint.classList.add('hidden');
+      els.trialSummaryBox.classList.add('hidden');
+      spawnDate();
+    }
+
     function spawnDate() {
+      state.trialIndex += 1;
       const min = state.minYear;
       const max = state.maxYear;
       const year = Math.floor(Math.random() * (max - min + 1)) + min;
@@ -814,22 +930,16 @@
       els.commonBadge.classList.toggle('hidden', leap);
 
       els.feedbackArea.classList.add('hidden');
+      els.trialSummaryBox.classList.add('hidden');
       setBreakdownVisible(false);
-
-      els.dayBtns.forEach(btn => {
-        btn.disabled = false;
-        btn.classList.remove(
-          'border-emerald-500', 'bg-emerald-500/15', 'text-emerald-300',
-          'border-rose-500', 'bg-rose-500/15', 'text-rose-300',
-          'opacity-40'
-        );
-      });
+      setDayBtnsEnabled(true);
+      updateTrialProgress();
 
       if (activeTab === 'doomsday') startTimer();
     }
 
     function submitAnswer(selectedDay) {
-      if (state.answered || !state.currentDate) return;
+      if (!state.inTrial || state.answered || !state.currentDate) return;
       state.answered = true;
 
       const elapsedMs = stopTimer();
@@ -837,6 +947,8 @@
 
       const { year, monthIndex, day, weekday } = state.currentDate;
       const isCorrect = selectedDay === weekday;
+
+      state.trialResults.push({ correct: isCorrect, elapsedMs });
 
       if (isCorrect) {
         state.streak += 1;
@@ -854,6 +966,7 @@
       }
 
       updateStatsUI();
+      updateTrialProgress();
 
       els.dayBtns.forEach(btn => {
         btn.disabled = true;
@@ -879,6 +992,20 @@
 
       els.breakdownBox.textContent = computeBreakdown(year, monthIndex, day);
       setBreakdownVisible(state.autoShowBreakdown);
+
+      if (state.trialIndex >= TRIALS_PER_GAME) {
+        state.trialDone = true;
+        const score = state.trialResults.filter(r => r.correct).length;
+        const totalMs = state.trialResults.reduce((a, r) => a + r.elapsedMs, 0);
+        els.summaryScore.textContent = `${score}/${TRIALS_PER_GAME}`;
+        els.summaryAvg.textContent = formatMs(totalMs / TRIALS_PER_GAME);
+        els.summaryTotal.textContent = formatMs(totalMs);
+        els.trialSummaryBox.classList.remove('hidden');
+        els.nextBtn.innerHTML = 'Play Again <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>';
+      } else {
+        els.nextBtn.innerHTML = `Next Date (${state.trialIndex + 1}/${TRIALS_PER_GAME}) <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>`;
+      }
+
       els.feedbackArea.classList.remove('hidden');
     }
 
@@ -914,13 +1041,17 @@
       state.monthFilter = els.monthFilter.value;
       state.autoShowBreakdown = els.autoShowBreakdown.checked;
       els.settingsPanel.classList.add('hidden');
-      spawnDate();
+      resetDoomsdayIdle();
     }
 
+    els.startTrialBtn.addEventListener('click', startTrial);
     els.dayBtns.forEach(btn => {
       btn.addEventListener('click', () => submitAnswer(parseInt(btn.dataset.day, 10)));
     });
-    els.nextBtn.addEventListener('click', spawnDate);
+    els.nextBtn.addEventListener('click', () => {
+      if (state.trialDone) startTrial();
+      else spawnDate();
+    });
     els.toggleBreakdownBtn.addEventListener('click', () => {
       setBreakdownVisible(els.breakdownBox.classList.contains('hidden'));
     });
@@ -1624,11 +1755,18 @@
 
       if (activeTab === 'doomsday') {
         if (e.key >= '0' && e.key <= '6') {
-          e.preventDefault();
-          submitAnswer(parseInt(e.key, 10));
-        } else if ((e.key === ' ' || e.key === 'Enter') && state.answered) {
-          e.preventDefault();
-          spawnDate();
+          if (state.inTrial && !state.answered) {
+            e.preventDefault();
+            submitAnswer(parseInt(e.key, 10));
+          }
+        } else if (e.key === ' ' || e.key === 'Enter') {
+          if (!state.inTrial || state.trialDone) {
+            e.preventDefault();
+            startTrial();
+          } else if (state.answered) {
+            e.preventDefault();
+            spawnDate();
+          }
         }
       } else if (activeTab === 'color') {
         if (colorState.mode !== 'mix' && e.key >= '1' && e.key <= '4' && !colorState.answered) {
@@ -1656,7 +1794,7 @@
     // INITIALIZE
     // =========================================================================
     window.onload = () => {
-      spawnDate();
+      resetDoomsdayIdle();
     };
   </script>
 </body>

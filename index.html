@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doomsday Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bg: '#09090b',
+            surface: '#111114',
+            surfaceHover: '#1a1a1f',
+            border: '#232329',
+            accent: '#38bdf8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle fade/slide transition for feedback and new dates */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(4px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.18s ease-out forwards;
+    }
+
+    /* Custom scrollbar for minimalist look */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Bar / Header -->
+  <header class="w-full max-w-3xl mx-auto px-4 pt-6 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.6)]"></div>
+      <h1 class="text-sm font-semibold tracking-wider uppercase text-zinc-200">Doomsday</h1>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="toggleSettingsBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-800 bg-surface text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">
+        Settings
+      </button>
+      <button id="resetStatsBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-800 bg-surface text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 transition-colors cursor-pointer">
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 flex flex-col justify-center gap-6 py-4">
+
+    <!-- Collapsible Settings Panel -->
+    <section id="settingsPanel" class="hidden rounded-2xl border border-zinc-800/80 bg-surface p-4 sm:p-5 transition-all">
+      <div class="flex flex-col gap-4">
+        <!-- Year Range & Presets -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <label for="minYear" class="text-xs font-medium text-zinc-400">Years</label>
+            <input id="minYear" type="number" min="1583" max="9999" value="1700"
+              class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
+            <span class="text-zinc-600 text-xs">to</span>
+            <input id="maxYear" type="number" min="1583" max="9999" value="2100"
+              class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-preset="1900-2099" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1900–2099</button>
+            <button data-preset="2000-2026" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">2000–2026</button>
+            <button data-preset="1600-2400" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1600–2400</button>
+            <button data-preset="1700-2100" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1700–2100</button>
+          </div>
+        </div>
+
+        <!-- Optional Month Filter & Auto-breakdown toggle -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-800/70">
+          <div class="flex items-center gap-2">
+            <label for="monthFilter" class="text-xs font-medium text-zinc-400">Month</label>
+            <select id="monthFilter" class="px-2.5 py-1.5 text-xs rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer">
+              <option value="all">All Months</option>
+              <option value="0">January (leap check)</option>
+              <option value="1">February (leap check)</option>
+              <option value="2">March</option>
+              <option value="3">April</option>
+              <option value="4">May</option>
+              <option value="5">June</option>
+              <option value="6">July</option>
+              <option value="7">August</option>
+              <option value="8">September</option>
+              <option value="9">October</option>
+              <option value="10">November</option>
+              <option value="11">December</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+              <input id="autoShowBreakdown" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
+              Always expand breakdown
+            </label>
+            <button id="applySettingsBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-colors cursor-pointer">
+              Apply
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+        <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Streak</span>
+        <span id="statStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+      </div>
+      <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+        <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Streak</span>
+        <span id="statBestStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+      </div>
+      <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+        <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Avg Time</span>
+        <span id="statAvgTime" class="text-xl font-mono font-semibold text-zinc-100">—</span>
+      </div>
+      <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+        <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Time</span>
+        <span id="statBestTime" class="text-xl font-mono font-semibold text-sky-400">—</span>
+      </div>
+    </section>
+
+    <!-- Main Date Card -->
+    <section class="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
+      <!-- Timer Display -->
+      <div id="timerDisplay" class="font-mono text-2xl sm:text-3xl font-medium tracking-tight text-zinc-400 tabular-nums mb-4">
+        0.000s
+      </div>
+
+      <!-- Target Date Display -->
+      <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 mb-3 animate-pop">
+        —
+      </div>
+
+      <!-- Subtitle / Range badge -->
+      <div id="dateMeta" class="text-xs font-mono text-zinc-500 flex items-center gap-2">
+        <span id="rangeBadge">1700–2100</span>
+        <span class="text-zinc-700">•</span>
+        <span id="leapBadge" class="hidden text-amber-400/90">Leap Year</span>
+        <span id="commonBadge" class="hidden">Common Year</span>
+      </div>
+
+      <!-- Feedback Banner (shown after answering) -->
+      <div id="feedbackArea" class="hidden w-full mt-6 pt-5 border-t border-zinc-800/80 flex flex-col items-center gap-3 animate-pop">
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <span id="feedbackStatus" class="text-sm font-semibold px-2.5 py-0.5 rounded-full"></span>
+          <span id="feedbackDetail" class="text-sm text-zinc-300 font-mono"></span>
+        </div>
+
+        <!-- Expandable Breakdown Toggle -->
+        <button id="toggleBreakdownBtn" class="text-xs font-medium text-zinc-400 hover:text-sky-400 transition-colors cursor-pointer flex items-center gap-1">
+          <span id="breakdownToggleLabel">Show breakdown</span>
+          <svg id="breakdownChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        <!-- One-line Doomsday Breakdown -->
+        <div id="breakdownBox" class="hidden w-full rounded-xl bg-zinc-950/90 border border-zinc-800 px-4 py-3 font-mono text-xs sm:text-sm text-zinc-300 text-left sm:text-center leading-relaxed">
+          —
+        </div>
+
+        <!-- Next Date Button -->
+        <button id="nextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+          Next Date <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Day Input Grid (0–6) -->
+    <section class="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-2.5">
+      <button data-day="0" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">0</span>
+        <span class="text-sm font-semibold text-zinc-200">Sun</span>
+      </button>
+      <button data-day="1" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">1</span>
+        <span class="text-sm font-semibold text-zinc-200">Mon</span>
+      </button>
+      <button data-day="2" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">2</span>
+        <span class="text-sm font-semibold text-zinc-200">Tue</span>
+      </button>
+      <button data-day="3" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">3</span>
+        <span class="text-sm font-semibold text-zinc-200">Wed</span>
+      </button>
+      <button data-day="4" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">4</span>
+        <span class="text-sm font-semibold text-zinc-200">Thu</span>
+      </button>
+      <button data-day="5" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">5</span>
+        <span class="text-sm font-semibold text-zinc-200">Fri</span>
+      </button>
+      <button data-day="6" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer col-span-4 sm:col-span-1">
+        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">6</span>
+        <span class="text-sm font-semibold text-zinc-200">Sat</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="w-full max-w-3xl mx-auto px-4 pb-6 pt-2 text-center text-[11px] font-mono text-zinc-600">
+    Keys <span class="text-zinc-400">0–6</span> to answer &nbsp;•&nbsp; <span class="text-zinc-400">Space</span> / <span class="text-zinc-400">Enter</span> for next date
+  </footer>
+
+  <script>
+    // --- Constants ---
+    const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    // --- State ---
+    let state = {
+      minYear: 1700,
+      maxYear: 2100,
+      monthFilter: 'all',
+      autoShowBreakdown: false,
+      currentDate: null, // { year, month (0-11), day (1-31), weekday (0-6), leap }
+      answered: false,
+      startTime: 0,
+      rafId: null,
+      streak: 0,
+      bestStreak: 0,
+      times: [], // array of ms for correct answers
+      bestTime: null
+    };
+
+    // --- DOM Elements ---
+    const els = {
+      timerDisplay: document.getElementById('timerDisplay'),
+      dateDisplay: document.getElementById('dateDisplay'),
+      rangeBadge: document.getElementById('rangeBadge'),
+      leapBadge: document.getElementById('leapBadge'),
+      commonBadge: document.getElementById('commonBadge'),
+      feedbackArea: document.getElementById('feedbackArea'),
+      feedbackStatus: document.getElementById('feedbackStatus'),
+      feedbackDetail: document.getElementById('feedbackDetail'),
+      breakdownBox: document.getElementById('breakdownBox'),
+      toggleBreakdownBtn: document.getElementById('toggleBreakdownBtn'),
+      breakdownToggleLabel: document.getElementById('breakdownToggleLabel'),
+      breakdownChevron: document.getElementById('breakdownChevron'),
+      nextBtn: document.getElementById('nextBtn'),
+      dayBtns: Array.from(document.querySelectorAll('.day-btn')),
+      settingsPanel: document.getElementById('settingsPanel'),
+      toggleSettingsBtn: document.getElementById('toggleSettingsBtn'),
+      resetStatsBtn: document.getElementById('resetStatsBtn'),
+      minYear: document.getElementById('minYear'),
+      maxYear: document.getElementById('maxYear'),
+      monthFilter: document.getElementById('monthFilter'),
+      autoShowBreakdown: document.getElementById('autoShowBreakdown'),
+      applySettingsBtn: document.getElementById('applySettingsBtn'),
+      presetBtns: Array.from(document.querySelectorAll('.preset-btn')),
+      statStreak: document.getElementById('statStreak'),
+      statBestStreak: document.getElementById('statBestStreak'),
+      statAvgTime: document.getElementById('statAvgTime'),
+      statBestTime: document.getElementById('statBestTime'),
+    };
+
+    // --- Calendar & Doomsday Helpers ---
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+
+    function getDaysInMonth(year, monthIndex) {
+      return [31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][monthIndex];
+    }
+
+    function getCenturyAnchor(year) {
+      const c = Math.floor(year / 100);
+      // 0 -> Tue(2), 1 -> Sun(0), 2 -> Fri(5), 3 -> Wed(3)
+      const anchors = [2, 0, 5, 3];
+      return anchors[((c % 4) + 4) % 4];
+    }
+
+    function getMonthDoomsday(monthIndex, leap) {
+      const map = [
+        leap ? 4 : 3,   // Jan
+        leap ? 29 : 28, // Feb
+        14,             // Mar
+        4,              // Apr
+        9,              // May
+        6,              // Jun
+        11,             // Jul
+        8,              // Aug
+        5,              // Sep
+        10,             // Oct
+        7,              // Nov
+        12              // Dec
+      ];
+      return map[monthIndex];
+    }
+
+    function computeBreakdown(year, monthIndex, day) {
+      const leap = isLeapYear(year);
+      const centuryAnchor = getCenturyAnchor(year);
+      const y = year % 100;
+      const a = Math.floor(y / 12);
+      const b = y % 12;
+      const c = Math.floor(b / 4);
+      const sum = centuryAnchor + a + b + c;
+      const doomsday = sum % 7;
+
+      const anchorDay = getMonthDoomsday(monthIndex, leap);
+      const diff = day - anchorDay;
+      const target = ((doomsday + diff) % 7 + 7) % 7;
+      const diffSign = diff >= 0 ? `+${diff}` : `${diff}`;
+
+      return `Century ${centuryAnchor} + ${a} (${y}÷12) + ${b} (rem) + ${c} (${b}÷4) = ${sum} → ${doomsday} (${DAY_SHORT[doomsday]})  |  ${monthIndex + 1}/${anchorDay} (${DAY_SHORT[doomsday]}) ${diffSign}d → ${DAY_NAMES[target]} (${target})`;
+    }
+
+    // --- Timer ---
+    function formatMs(ms) {
+      return `${(ms / 1000).toFixed(3)}s`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startTime = performance.now();
+      els.timerDisplay.classList.remove('text-emerald-400', 'text-rose-400');
+      els.timerDisplay.classList.add('text-zinc-400');
+
+      const tick = () => {
+        const elapsed = performance.now() - state.startTime;
+        els.timerDisplay.textContent = formatMs(elapsed);
+        state.rafId = requestAnimationFrame(tick);
+      };
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    function stopTimer() {
+      if (state.rafId !== null) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      return performance.now() - state.startTime;
+    }
+
+    // --- Core Game Loop ---
+    function spawnDate() {
+      const min = state.minYear;
+      const max = state.maxYear;
+      const year = Math.floor(Math.random() * (max - min + 1)) + min;
+
+      let monthIndex;
+      if (state.monthFilter === 'all') {
+        monthIndex = Math.floor(Math.random() * 12);
+      } else {
+        monthIndex = parseInt(state.monthFilter, 10);
+      }
+
+      const maxDay = getDaysInMonth(year, monthIndex);
+      const day = Math.floor(Math.random() * maxDay) + 1;
+
+      // Use UTC date to avoid any local timezone DST quirks
+      const dt = new Date(Date.UTC(year, monthIndex, day));
+      dt.setUTCFullYear(year); // handles years < 100 properly
+      const weekday = dt.getUTCDay();
+      const leap = isLeapYear(year);
+
+      state.currentDate = { year, monthIndex, day, weekday, leap };
+      state.answered = false;
+
+      // Update UI
+      els.dateDisplay.classList.remove('animate-pop');
+      void els.dateDisplay.offsetWidth; // trigger reflow for animation
+      els.dateDisplay.textContent = `${MONTH_NAMES[monthIndex]} ${day}, ${year}`;
+      els.dateDisplay.classList.add('animate-pop');
+
+      els.rangeBadge.textContent = `${state.minYear}–${state.maxYear}`;
+      // Only hint leap year if it's Jan/Feb? Better to keep subtle badge hidden or always neutral
+      els.leapBadge.classList.toggle('hidden', !leap);
+      els.commonBadge.classList.toggle('hidden', leap);
+
+      // Hide feedback
+      els.feedbackArea.classList.add('hidden');
+      setBreakdownVisible(false);
+
+      // Reset day buttons
+      els.dayBtns.forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove(
+          'border-emerald-500', 'bg-emerald-500/15', 'text-emerald-300',
+          'border-rose-500', 'bg-rose-500/15', 'text-rose-300',
+          'opacity-40'
+        );
+      });
+
+      startTimer();
+    }
+
+    function submitAnswer(selectedDay) {
+      if (state.answered || !state.currentDate) return;
+      state.answered = true;
+
+      const elapsedMs = stopTimer();
+      els.timerDisplay.textContent = formatMs(elapsedMs);
+
+      const { year, monthIndex, day, weekday } = state.currentDate;
+      const isCorrect = selectedDay === weekday;
+
+      // Update stats
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.times.push(elapsedMs);
+        if (state.bestTime === null || elapsedMs < state.bestTime) {
+          state.bestTime = elapsedMs;
+        }
+        els.timerDisplay.classList.remove('text-zinc-400');
+        els.timerDisplay.classList.add('text-emerald-400');
+      } else {
+        state.streak = 0;
+        els.timerDisplay.classList.remove('text-zinc-400');
+        els.timerDisplay.classList.add('text-rose-400');
+      }
+
+      updateStatsUI();
+
+      // Highlight buttons
+      els.dayBtns.forEach(btn => {
+        btn.disabled = true;
+        const d = parseInt(btn.dataset.day, 10);
+        if (d === weekday) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-500/15');
+        } else if (d === selectedDay && !isCorrect) {
+          btn.classList.add('border-rose-500', 'bg-rose-500/15');
+        } else {
+          btn.classList.add('opacity-40');
+        }
+      });
+
+      // Populate feedback
+      if (isCorrect) {
+        els.feedbackStatus.textContent = 'Correct';
+        els.feedbackStatus.className = 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        els.feedbackDetail.textContent = `${DAY_NAMES[weekday]} (${weekday}) • ${formatMs(elapsedMs)}`;
+      } else {
+        els.feedbackStatus.textContent = 'Incorrect';
+        els.feedbackStatus.className = 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
+        els.feedbackDetail.textContent = `Answer: ${DAY_NAMES[weekday]} (${weekday}) • ${formatMs(elapsedMs)}`;
+      }
+
+      els.breakdownBox.textContent = computeBreakdown(year, monthIndex, day);
+      setBreakdownVisible(state.autoShowBreakdown);
+      els.feedbackArea.classList.remove('hidden');
+    }
+
+    function setBreakdownVisible(visible) {
+      els.breakdownBox.classList.toggle('hidden', !visible);
+      els.breakdownToggleLabel.textContent = visible ? 'Hide breakdown' : 'Show breakdown';
+      els.breakdownChevron.style.transform = visible ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function updateStatsUI() {
+      els.statStreak.textContent = state.streak;
+      els.statBestStreak.textContent = state.bestStreak;
+
+      if (state.times.length > 0) {
+        const avg = state.times.reduce((a, b) => a + b, 0) / state.times.length;
+        els.statAvgTime.textContent = formatMs(avg);
+      } else {
+        els.statAvgTime.textContent = '—';
+      }
+
+      els.statBestTime.textContent = state.bestTime !== null ? formatMs(state.bestTime) : '—';
+    }
+
+    function applySettings() {
+      let min = parseInt(els.minYear.value, 10);
+      let max = parseInt(els.maxYear.value, 10);
+      if (isNaN(min) || min < 1583) min = 1583;
+      if (isNaN(max) || max > 9999) max = 9999;
+      if (min > max) {
+        const temp = min;
+        min = max;
+        max = temp;
+      }
+
+      state.minYear = min;
+      state.maxYear = max;
+      els.minYear.value = min;
+      els.maxYear.value = max;
+      state.monthFilter = els.monthFilter.value;
+      state.autoShowBreakdown = els.autoShowBreakdown.checked;
+
+      els.settingsPanel.classList.add('hidden');
+      spawnDate();
+    }
+
+    // --- Event Listeners ---
+    els.dayBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        submitAnswer(parseInt(btn.dataset.day, 10));
+      });
+    });
+
+    els.nextBtn.addEventListener('click', spawnDate);
+
+    els.toggleBreakdownBtn.addEventListener('click', () => {
+      const isHidden = els.breakdownBox.classList.contains('hidden');
+      setBreakdownVisible(isHidden);
+    });
+
+    els.toggleSettingsBtn.addEventListener('click', () => {
+      els.settingsPanel.classList.toggle('hidden');
+    });
+
+    els.applySettingsBtn.addEventListener('click', applySettings);
+
+    els.presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [min, max] = btn.dataset.preset.split('-');
+        els.minYear.value = min;
+        els.maxYear.value = max;
+      });
+    });
+
+    els.resetStatsBtn.addEventListener('click', () => {
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.times = [];
+      state.bestTime = null;
+      updateStatsUI();
+      spawnDate();
+    });
+
+    // Keyboard shortcuts: 0-6 to answer, Space/Enter for next date
+    window.addEventListener('keydown', (e) => {
+      // Ignore shortcuts while typing in inputs
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+
+      if (e.key >= '0' && e.key <= '6') {
+        e.preventDefault();
+        submitAnswer(parseInt(e.key, 10));
+      } else if ((e.key === ' ' || e.key === 'Enter') && state.answered) {
+        e.preventDefault();
+        spawnDate();
+      }
+    });
+
+    // --- Initialize ---
+    window.onload = () => {
+      spawnDate();
+    };
+  </script>
+</body>
+</html>

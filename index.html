@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Doomsday Trainer</title>
+  <title>Doomsday • Color • Angle</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle fade/slide transition for feedback and new dates */
     @keyframes popIn {
       0% { opacity: 0; transform: translateY(4px) scale(0.99); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -45,7 +44,58 @@
       animation: popIn 0.18s ease-out forwards;
     }
 
-    /* Custom scrollbar for minimalist look */
+    /* Custom range sliders */
+    input[type="range"].trainer-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #27272a;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].trainer-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #f4f4f5;
+      border: 2px solid #09090b;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].trainer-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].trainer-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #f4f4f5;
+      border: 2px solid #09090b;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+      cursor: pointer;
+    }
+
+    input[type="range"].slider-r::-webkit-slider-thumb { background: #fb7185; }
+    input[type="range"].slider-g::-webkit-slider-thumb { background: #34d399; }
+    input[type="range"].slider-b::-webkit-slider-thumb { background: #38bdf8; }
+    input[type="range"].slider-r::-moz-range-thumb { background: #fb7185; }
+    input[type="range"].slider-g::-moz-range-thumb { background: #34d399; }
+    input[type="range"].slider-b::-moz-range-thumb { background: #38bdf8; }
+
+    /* Hide number input spinners */
+    input[type="number"].no-spin::-webkit-outer-spin-button,
+    input[type="number"].no-spin::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"].no-spin {
+      -moz-appearance: textfield;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #09090b; }
     ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
@@ -55,10 +105,25 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-sky-500/30 selection:text-sky-200">
 
   <!-- Top Bar / Header -->
-  <header class="w-full max-w-3xl mx-auto px-4 pt-6 pb-2 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.6)]"></div>
-      <h1 class="text-sm font-semibold tracking-wider uppercase text-zinc-200">Doomsday</h1>
+  <header class="w-full max-w-3xl mx-auto px-4 pt-6 pb-2 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <div id="brandDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.6)] transition-colors"></div>
+        <h1 id="brandTitle" class="text-sm font-semibold tracking-wider uppercase text-zinc-200">Doomsday</h1>
+      </div>
+
+      <!-- Game Tabs -->
+      <nav class="flex items-center gap-1 p-1 rounded-xl border border-zinc-800/80 bg-surface" aria-label="Games">
+        <button data-tab="doomsday" class="tab-btn px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer bg-zinc-800 text-zinc-100">
+          Doomsday
+        </button>
+        <button data-tab="color" class="tab-btn px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
+          Color
+        </button>
+        <button data-tab="angle" class="tab-btn px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
+          Angle
+        </button>
+      </nav>
     </div>
 
     <div class="flex items-center gap-2">
@@ -74,170 +139,541 @@
   <!-- Main Workspace -->
   <main class="flex-1 w-full max-w-3xl mx-auto px-4 flex flex-col justify-center gap-6 py-4">
 
-    <!-- Collapsible Settings Panel -->
-    <section id="settingsPanel" class="hidden rounded-2xl border border-zinc-800/80 bg-surface p-4 sm:p-5 transition-all">
-      <div class="flex flex-col gap-4">
-        <!-- Year Range & Presets -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <label for="minYear" class="text-xs font-medium text-zinc-400">Years</label>
-            <input id="minYear" type="number" min="1583" max="9999" value="1700"
-              class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
-            <span class="text-zinc-600 text-xs">to</span>
-            <input id="maxYear" type="number" min="1583" max="9999" value="2100"
-              class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
+    <!-- ==================== DOOMSDAY VIEW ==================== -->
+    <div id="viewDoomsday" class="game-view flex flex-col gap-6">
+
+      <!-- Collapsible Settings Panel -->
+      <section id="settingsPanel" class="hidden rounded-2xl border border-zinc-800/80 bg-surface p-4 sm:p-5 transition-all">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <label for="minYear" class="text-xs font-medium text-zinc-400">Years</label>
+              <input id="minYear" type="number" min="1583" max="9999" value="1700"
+                class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
+              <span class="text-zinc-600 text-xs">to</span>
+              <input id="maxYear" type="number" min="1583" max="9999" value="2100"
+                class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button data-preset="1900-2099" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1900–2099</button>
+              <button data-preset="2000-2026" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">2000–2026</button>
+              <button data-preset="1600-2400" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1600–2400</button>
+              <button data-preset="1700-2100" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1700–2100</button>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button data-preset="1900-2099" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1900–2099</button>
-            <button data-preset="2000-2026" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">2000–2026</button>
-            <button data-preset="1600-2400" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1600–2400</button>
-            <button data-preset="1700-2100" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1700–2100</button>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-800/70">
+            <div class="flex items-center gap-2">
+              <label for="monthFilter" class="text-xs font-medium text-zinc-400">Month</label>
+              <select id="monthFilter" class="px-2.5 py-1.5 text-xs rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer">
+                <option value="all">All Months</option>
+                <option value="0">January (leap check)</option>
+                <option value="1">February (leap check)</option>
+                <option value="2">March</option>
+                <option value="3">April</option>
+                <option value="4">May</option>
+                <option value="5">June</option>
+                <option value="6">July</option>
+                <option value="7">August</option>
+                <option value="8">September</option>
+                <option value="9">October</option>
+                <option value="10">November</option>
+                <option value="11">December</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                <input id="autoShowBreakdown" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
+                Always expand breakdown
+              </label>
+              <button id="applySettingsBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-colors cursor-pointer">
+                Apply
+              </button>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- Optional Month Filter & Auto-breakdown toggle -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-800/70">
-          <div class="flex items-center gap-2">
-            <label for="monthFilter" class="text-xs font-medium text-zinc-400">Month</label>
-            <select id="monthFilter" class="px-2.5 py-1.5 text-xs rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer">
-              <option value="all">All Months</option>
-              <option value="0">January (leap check)</option>
-              <option value="1">February (leap check)</option>
-              <option value="2">March</option>
-              <option value="3">April</option>
-              <option value="4">May</option>
-              <option value="5">June</option>
-              <option value="6">July</option>
-              <option value="7">August</option>
-              <option value="8">September</option>
-              <option value="9">October</option>
-              <option value="10">November</option>
-              <option value="11">December</option>
-            </select>
-          </div>
-
-          <div class="flex items-center gap-4">
-            <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
-              <input id="autoShowBreakdown" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
-              Always expand breakdown
-            </label>
-            <button id="applySettingsBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-colors cursor-pointer">
-              Apply
-            </button>
-          </div>
+      <!-- Stats Row -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Streak</span>
+          <span id="statStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
         </div>
-      </div>
-    </section>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Streak</span>
+          <span id="statBestStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Avg Time</span>
+          <span id="statAvgTime" class="text-xl font-mono font-semibold text-zinc-100">—</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Time</span>
+          <span id="statBestTime" class="text-xl font-mono font-semibold text-sky-400">—</span>
+        </div>
+      </section>
 
-    <!-- Stats Row -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-      <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-        <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Streak</span>
-        <span id="statStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
-      </div>
-      <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-        <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Streak</span>
-        <span id="statBestStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
-      </div>
-      <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-        <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Avg Time</span>
-        <span id="statAvgTime" class="text-xl font-mono font-semibold text-zinc-100">—</span>
-      </div>
-      <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-        <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Time</span>
-        <span id="statBestTime" class="text-xl font-mono font-semibold text-sky-400">—</span>
-      </div>
-    </section>
-
-    <!-- Main Date Card -->
-    <section class="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
-      <!-- Timer Display -->
-      <div id="timerDisplay" class="font-mono text-2xl sm:text-3xl font-medium tracking-tight text-zinc-400 tabular-nums mb-4">
-        0.000s
-      </div>
-
-      <!-- Target Date Display -->
-      <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 mb-3 animate-pop">
-        —
-      </div>
-
-      <!-- Subtitle / Range badge -->
-      <div id="dateMeta" class="text-xs font-mono text-zinc-500 flex items-center gap-2">
-        <span id="rangeBadge">1700–2100</span>
-        <span class="text-zinc-700">•</span>
-        <span id="leapBadge" class="hidden text-amber-400/90">Leap Year</span>
-        <span id="commonBadge" class="hidden">Common Year</span>
-      </div>
-
-      <!-- Feedback Banner (shown after answering) -->
-      <div id="feedbackArea" class="hidden w-full mt-6 pt-5 border-t border-zinc-800/80 flex flex-col items-center gap-3 animate-pop">
-        <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <span id="feedbackStatus" class="text-sm font-semibold px-2.5 py-0.5 rounded-full"></span>
-          <span id="feedbackDetail" class="text-sm text-zinc-300 font-mono"></span>
+      <!-- Main Date Card -->
+      <section class="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
+        <div id="timerDisplay" class="font-mono text-2xl sm:text-3xl font-medium tracking-tight text-zinc-400 tabular-nums mb-4">
+          0.000s
         </div>
 
-        <!-- Expandable Breakdown Toggle -->
-        <button id="toggleBreakdownBtn" class="text-xs font-medium text-zinc-400 hover:text-sky-400 transition-colors cursor-pointer flex items-center gap-1">
-          <span id="breakdownToggleLabel">Show breakdown</span>
-          <svg id="breakdownChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-          </svg>
-        </button>
-
-        <!-- One-line Doomsday Breakdown -->
-        <div id="breakdownBox" class="hidden w-full rounded-xl bg-zinc-950/90 border border-zinc-800 px-4 py-3 font-mono text-xs sm:text-sm text-zinc-300 text-left sm:text-center leading-relaxed">
+        <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 mb-3 animate-pop">
           —
         </div>
 
-        <!-- Next Date Button -->
-        <button id="nextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-          Next Date <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
-        </button>
-      </div>
-    </section>
+        <div id="dateMeta" class="text-xs font-mono text-zinc-500 flex items-center gap-2">
+          <span id="rangeBadge">1700–2100</span>
+          <span class="text-zinc-700">•</span>
+          <span id="leapBadge" class="hidden text-amber-400/90">Leap Year</span>
+          <span id="commonBadge" class="hidden">Common Year</span>
+        </div>
 
-    <!-- Day Input Grid (0–6) -->
-    <section class="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-2.5">
-      <button data-day="0" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
-        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">0</span>
-        <span class="text-sm font-semibold text-zinc-200">Sun</span>
-      </button>
-      <button data-day="1" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
-        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">1</span>
-        <span class="text-sm font-semibold text-zinc-200">Mon</span>
-      </button>
-      <button data-day="2" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
-        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">2</span>
-        <span class="text-sm font-semibold text-zinc-200">Tue</span>
-      </button>
-      <button data-day="3" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
-        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">3</span>
-        <span class="text-sm font-semibold text-zinc-200">Wed</span>
-      </button>
-      <button data-day="4" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
-        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">4</span>
-        <span class="text-sm font-semibold text-zinc-200">Thu</span>
-      </button>
-      <button data-day="5" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
-        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">5</span>
-        <span class="text-sm font-semibold text-zinc-200">Fri</span>
-      </button>
-      <button data-day="6" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer col-span-4 sm:col-span-1">
-        <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">6</span>
-        <span class="text-sm font-semibold text-zinc-200">Sat</span>
-      </button>
-    </section>
+        <div id="feedbackArea" class="hidden w-full mt-6 pt-5 border-t border-zinc-800/80 flex flex-col items-center gap-3 animate-pop">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span id="feedbackStatus" class="text-sm font-semibold px-2.5 py-0.5 rounded-full"></span>
+            <span id="feedbackDetail" class="text-sm text-zinc-300 font-mono"></span>
+          </div>
+
+          <button id="toggleBreakdownBtn" class="text-xs font-medium text-zinc-400 hover:text-sky-400 transition-colors cursor-pointer flex items-center gap-1">
+            <span id="breakdownToggleLabel">Show breakdown</span>
+            <svg id="breakdownChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+
+          <div id="breakdownBox" class="hidden w-full rounded-xl bg-zinc-950/90 border border-zinc-800 px-4 py-3 font-mono text-xs sm:text-sm text-zinc-300 text-left sm:text-center leading-relaxed">
+            —
+          </div>
+
+          <button id="nextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+            Next Date <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Day Input Grid (0–6) -->
+      <section class="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-2.5">
+        <button data-day="0" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">0</span>
+          <span class="text-sm font-semibold text-zinc-200">Sun</span>
+        </button>
+        <button data-day="1" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">1</span>
+          <span class="text-sm font-semibold text-zinc-200">Mon</span>
+        </button>
+        <button data-day="2" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">2</span>
+          <span class="text-sm font-semibold text-zinc-200">Tue</span>
+        </button>
+        <button data-day="3" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">3</span>
+          <span class="text-sm font-semibold text-zinc-200">Wed</span>
+        </button>
+        <button data-day="4" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">4</span>
+          <span class="text-sm font-semibold text-zinc-200">Thu</span>
+        </button>
+        <button data-day="5" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer">
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">5</span>
+          <span class="text-sm font-semibold text-zinc-200">Fri</span>
+        </button>
+        <button data-day="6" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3.5 px-2 flex flex-col items-center gap-1 transition-all active:scale-[0.97] cursor-pointer col-span-4 sm:col-span-1">
+          <span class="text-xs font-mono text-zinc-500 group-hover:text-sky-400 transition-colors">6</span>
+          <span class="text-sm font-semibold text-zinc-200">Sat</span>
+        </button>
+      </section>
+    </div>
+
+    <!-- ==================== COLOR GUESSER VIEW ==================== -->
+    <div id="viewColor" class="game-view hidden flex flex-col gap-6">
+
+      <!-- Color Settings Panel -->
+      <section id="colorSettingsPanel" class="hidden rounded-2xl border border-zinc-800/80 bg-surface p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-medium text-zinc-400">Format</span>
+            <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
+              <button data-color-fmt="hex" class="color-fmt-btn px-2.5 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">HEX</button>
+              <button data-color-fmt="rgb" class="color-fmt-btn px-2.5 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">RGB</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-medium text-zinc-400">Difficulty</span>
+            <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
+              <button data-color-diff="easy" class="color-diff-btn px-2.5 py-1 text-xs rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">Easy</button>
+              <button data-color-diff="medium" class="color-diff-btn px-2.5 py-1 text-xs rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">Medium</button>
+              <button data-color-diff="hard" class="color-diff-btn px-2.5 py-1 text-xs rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">Hard</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Color Stats Row -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Streak</span>
+          <span id="cStatStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Streak</span>
+          <span id="cStatBestStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Accuracy</span>
+          <span id="cStatAcc" class="text-xl font-mono font-semibold text-zinc-100">—</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Rounds</span>
+          <span id="cStatRounds" class="text-xl font-mono font-semibold text-violet-400">0</span>
+        </div>
+      </section>
+
+      <!-- Color Main Card -->
+      <section class="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-8 flex flex-col items-center gap-6">
+        <!-- Mode Switcher -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+          <button data-color-mode="swatch" class="color-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer bg-zinc-800 text-zinc-100">
+            Code → Swatch
+          </button>
+          <button data-color-mode="code" class="color-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
+            Swatch → Code
+          </button>
+          <button data-color-mode="mix" class="color-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
+            Mix RGB / HEX
+          </button>
+        </div>
+
+        <!-- Prompt Display -->
+        <div id="colorPromptArea" class="w-full flex flex-col items-center gap-3 animate-pop">
+          <!-- Text prompt (Code -> Swatch) -->
+          <div id="colorCodePrompt" class="text-3xl sm:text-5xl font-mono font-bold tracking-tight text-zinc-100 select-all">
+            #000000
+          </div>
+          <!-- Swatch prompt (Swatch -> Code & Mix) -->
+          <div id="colorSwatchPrompt" class="hidden w-full max-w-md flex items-stretch gap-3">
+            <div id="colorTargetBox" class="flex-1 h-28 sm:h-36 rounded-2xl border border-zinc-700/80 shadow-inner transition-colors"></div>
+            <div id="colorGuessBox" class="hidden flex-1 h-28 sm:h-36 rounded-2xl border border-zinc-700/80 shadow-inner relative overflow-hidden">
+              <span class="absolute bottom-2 right-2.5 text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/50 text-zinc-200">Yours</span>
+            </div>
+          </div>
+          <div id="colorMeta" class="text-xs font-mono text-zinc-500 flex items-center gap-2">
+            <span id="colorFmtBadge">HEX</span>
+            <span class="text-zinc-700">•</span>
+            <span id="colorDiffBadge" class="capitalize">Medium</span>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Options (4) -->
+        <div id="colorChoices" class="w-full grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <!-- Mix RGB / HEX Controls -->
+        <div id="colorMixControls" class="hidden w-full max-w-md flex flex-col gap-4">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <label for="sliderR" class="w-4 text-xs font-mono font-semibold text-rose-400">R</label>
+              <input id="sliderR" type="range" min="0" max="255" value="128" class="trainer-slider slider-r flex-1" />
+              <span id="valR" class="w-8 text-right text-xs font-mono text-zinc-300 tabular-nums">128</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <label for="sliderG" class="w-4 text-xs font-mono font-semibold text-emerald-400">G</label>
+              <input id="sliderG" type="range" min="0" max="255" value="128" class="trainer-slider slider-g flex-1" />
+              <span id="valG" class="w-8 text-right text-xs font-mono text-zinc-300 tabular-nums">128</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <label for="sliderB" class="w-4 text-xs font-mono font-semibold text-sky-400">B</label>
+              <input id="sliderB" type="range" min="0" max="255" value="128" class="trainer-slider slider-b flex-1" />
+              <span id="valB" class="w-8 text-right text-xs font-mono text-zinc-300 tabular-nums">128</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <div class="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 focus-within:border-violet-500">
+              <span class="text-xs font-mono text-zinc-500">HEX</span>
+              <input id="colorHexInput" type="text" maxlength="7" value="#808080" spellcheck="false"
+                class="w-full bg-transparent text-sm font-mono text-zinc-100 focus:outline-none uppercase" />
+            </div>
+            <button id="colorMixSubmitBtn" class="px-5 py-2 rounded-xl bg-violet-500/20 text-violet-300 border border-violet-500/40 text-sm font-semibold hover:bg-violet-500/30 active:scale-[0.98] transition-all cursor-pointer">
+              Check
+            </button>
+          </div>
+        </div>
+
+        <!-- Color Feedback -->
+        <div id="colorFeedback" class="hidden w-full pt-5 border-t border-zinc-800/80 flex flex-col items-center gap-3 animate-pop">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span id="colorFeedbackStatus" class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full"></span>
+            <span id="colorFeedbackDetail" class="text-sm text-zinc-300 font-mono"></span>
+          </div>
+          <div id="colorFeedbackBreakdown" class="text-xs font-mono text-zinc-400 text-center"></div>
+          <button id="colorNextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+            Next Color <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ANGLE APPROXIMATION VIEW ==================== -->
+    <div id="viewAngle" class="game-view hidden flex flex-col gap-6">
+
+      <!-- Angle Settings Panel -->
+      <section id="angleSettingsPanel" class="hidden rounded-2xl border border-zinc-800/80 bg-surface p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs font-medium text-zinc-400">Range</span>
+            <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
+              <button data-angle-range="180" class="angle-range-btn px-2.5 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">0–180°</button>
+              <button data-angle-range="360" class="angle-range-btn px-2.5 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">0–360°</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+              <input id="angleRandomRot" type="checkbox" checked class="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0" />
+              Random rotation
+            </label>
+            <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+              <input id="angleShowGuides" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0" />
+              Show guides
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Angle Stats Row -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Streak (≤10°)</span>
+          <span id="aStatStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Streak</span>
+          <span id="aStatBestStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Avg Error</span>
+          <span id="aStatAvgErr" class="text-xl font-mono font-semibold text-zinc-100">—</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Error</span>
+          <span id="aStatBestErr" class="text-xl font-mono font-semibold text-amber-400">—</span>
+        </div>
+      </section>
+
+      <!-- Angle Main Card -->
+      <section class="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-8 flex flex-col items-center gap-5">
+        <!-- Mode Switcher -->
+        <div class="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+          <button data-angle-mode="estimate" class="angle-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer bg-zinc-800 text-zinc-100">
+            Estimate Angle
+          </button>
+          <button data-angle-mode="draw" class="angle-mode-btn px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
+            Draw Angle
+          </button>
+        </div>
+
+        <!-- Draw mode prompt -->
+        <div id="angleDrawPrompt" class="hidden text-center animate-pop">
+          <div class="text-xs uppercase tracking-wider text-zinc-500 mb-1">Set the angle to</div>
+          <div id="angleTargetText" class="text-4xl sm:text-5xl font-mono font-bold text-zinc-100 tabular-nums">90°</div>
+        </div>
+
+        <!-- SVG Angle Canvas -->
+        <div class="w-full max-w-[300px] aspect-square relative select-none touch-none">
+          <svg id="angleSvg" viewBox="0 0 260 260" class="w-full h-full overflow-visible">
+            <!-- Outer subtle ring -->
+            <circle cx="130" cy="130" r="102" fill="none" stroke="#27272a" stroke-width="1" stroke-dasharray="3 4" />
+            <!-- Optional guides -->
+            <g id="angleGuides" class="hidden" opacity="0.45">
+              <line x1="18" y1="130" x2="242" y2="130" stroke="#52525b" stroke-width="1" />
+              <line x1="130" y1="18" x2="130" y2="242" stroke="#52525b" stroke-width="1" />
+              <line x1="51" y1="51" x2="209" y2="209" stroke="#3f3f46" stroke-width="0.75" stroke-dasharray="2 4" />
+              <line x1="209" y1="51" x2="51" y2="209" stroke="#3f3f46" stroke-width="0.75" stroke-dasharray="2 4" />
+            </g>
+
+            <!-- Actual angle arc (shown in estimate mode, or after answering in draw mode) -->
+            <path id="actualArcFill" d="" fill="rgba(245, 158, 11, 0.14)" />
+            <path id="actualArcStroke" d="" fill="none" stroke="#f59e0b" stroke-width="2" />
+
+            <!-- User guess arc (shown in draw mode, or after answering in estimate mode) -->
+            <path id="guessArcFill" d="" fill="rgba(56, 189, 248, 0.14)" />
+            <path id="guessArcStroke" d="" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
+
+            <!-- Base ray -->
+            <line id="baseRay" x1="130" y1="130" x2="232" y2="130" stroke="#e4e4e7" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Actual target ray -->
+            <line id="actualRay" x1="130" y1="130" x2="130" y2="28" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- User guess ray -->
+            <line id="guessRay" x1="130" y1="130" x2="130" y2="28" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 3" class="hidden" />
+
+            <!-- Interactive handle for draw mode -->
+            <circle id="dragHandle" cx="130" cy="28" r="10" fill="#38bdf8" stroke="#09090b" stroke-width="2.5" class="hidden cursor-grab active:cursor-grabbing" />
+
+            <!-- Vertex dot -->
+            <circle cx="130" cy="130" r="4" fill="#f4f4f5" />
+
+            <!-- Optional live label inside draw mode -->
+            <text id="angleCenterHint" x="130" y="250" text-anchor="middle" fill="#71717a" font-family="JetBrains Mono, monospace" font-size="11"></text>
+          </svg>
+        </div>
+
+        <!-- Controls -->
+        <div id="angleInputArea" class="w-full max-w-md flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <input id="angleSlider" type="range" min="0" max="180" value="90" class="trainer-slider flex-1" />
+            <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 focus-within:border-amber-500">
+              <input id="angleNumberInput" type="number" min="0" max="180" value="90"
+                class="no-spin w-12 bg-transparent text-right text-sm font-mono font-semibold text-zinc-100 focus:outline-none tabular-nums" />
+              <span class="text-xs font-mono text-zinc-500">°</span>
+            </div>
+            <button id="angleSubmitBtn" class="px-5 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 text-sm font-semibold hover:bg-amber-500/30 active:scale-[0.98] transition-all cursor-pointer">
+              Guess
+            </button>
+          </div>
+          <div id="angleDragHint" class="hidden text-center text-[11px] font-mono text-zinc-500">
+            Drag the blue dot around the circle or use the slider
+          </div>
+        </div>
+
+        <!-- Angle Feedback -->
+        <div id="angleFeedback" class="hidden w-full pt-5 border-t border-zinc-800/80 flex flex-col items-center gap-3 animate-pop">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span id="angleFeedbackStatus" class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full"></span>
+            <span id="angleFeedbackDetail" class="text-sm text-zinc-300 font-mono"></span>
+          </div>
+          <div class="flex items-center gap-4 text-[11px] font-mono text-zinc-400">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-amber-400 inline-block"></span>Actual</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-sky-400 inline-block"></span>Yours</span>
+          </div>
+          <button id="angleNextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+            Next Angle <span class="ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+          </button>
+        </div>
+      </section>
+    </div>
 
   </main>
 
   <!-- Minimalist Footer -->
-  <footer class="w-full max-w-3xl mx-auto px-4 pb-6 pt-2 text-center text-[11px] font-mono text-zinc-600">
+  <footer id="appFooter" class="w-full max-w-3xl mx-auto px-4 pb-6 pt-2 text-center text-[11px] font-mono text-zinc-600">
     Keys <span class="text-zinc-400">0–6</span> to answer &nbsp;•&nbsp; <span class="text-zinc-400">Space</span> / <span class="text-zinc-400">Enter</span> for next date
   </footer>
 
   <script>
-    // --- Constants ---
+    // =========================================================================
+    // SHARED TAB / NAVIGATION STATE
+    // =========================================================================
+    let activeTab = 'doomsday'; // 'doomsday' | 'color' | 'angle'
+
+    const tabMeta = {
+      doomsday: {
+        title: 'Doomsday',
+        dotClass: 'w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.6)] transition-colors',
+        footer: 'Keys <span class="text-zinc-400">0–6</span> to answer &nbsp;•&nbsp; <span class="text-zinc-400">Space</span> / <span class="text-zinc-400">Enter</span> for next date'
+      },
+      color: {
+        title: 'Color',
+        dotClass: 'w-2.5 h-2.5 rounded-full bg-violet-400 shadow-[0_0_10px_rgba(167,139,250,0.6)] transition-colors',
+        footer: 'Keys <span class="text-zinc-400">1–4</span> to pick &nbsp;•&nbsp; <span class="text-zinc-400">Space</span> / <span class="text-zinc-400">Enter</span> to submit / next'
+      },
+      angle: {
+        title: 'Angle',
+        dotClass: 'w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.6)] transition-colors',
+        footer: 'Type degrees or drag ray &nbsp;•&nbsp; <span class="text-zinc-400">Enter</span> to submit &nbsp;•&nbsp; <span class="text-zinc-400">Space</span> / <span class="text-zinc-400">Enter</span> for next'
+      }
+    };
+
+    const navEls = {
+      brandDot: document.getElementById('brandDot'),
+      brandTitle: document.getElementById('brandTitle'),
+      appFooter: document.getElementById('appFooter'),
+      tabBtns: Array.from(document.querySelectorAll('.tab-btn')),
+      toggleSettingsBtn: document.getElementById('toggleSettingsBtn'),
+      resetStatsBtn: document.getElementById('resetStatsBtn'),
+      views: {
+        doomsday: document.getElementById('viewDoomsday'),
+        color: document.getElementById('viewColor'),
+        angle: document.getElementById('viewAngle'),
+      }
+    };
+
+    function switchTab(tab) {
+      activeTab = tab;
+      Object.entries(navEls.views).forEach(([key, el]) => {
+        el.classList.toggle('hidden', key !== tab);
+      });
+      navEls.tabBtns.forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('bg-zinc-800', active);
+        btn.classList.toggle('text-zinc-100', active);
+        btn.classList.toggle('text-zinc-400', !active);
+        btn.classList.toggle('hover:text-zinc-200', !active);
+      });
+
+      const meta = tabMeta[tab];
+      navEls.brandTitle.textContent = meta.title;
+      navEls.brandDot.className = meta.dotClass;
+      navEls.appFooter.innerHTML = meta.footer;
+
+      if (tab === 'doomsday') {
+        if (!state.currentDate) spawnDate();
+        else if (!state.answered) startTimer();
+      } else {
+        stopTimer();
+      }
+      if (tab === 'color' && !colorState.target) spawnColorRound();
+      if (tab === 'angle' && colorState !== null && angleState.target === null) spawnAngleRound();
+    }
+
+    navEls.tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    navEls.toggleSettingsBtn.addEventListener('click', () => {
+      if (activeTab === 'doomsday') {
+        els.settingsPanel.classList.toggle('hidden');
+      } else if (activeTab === 'color') {
+        cEls.settingsPanel.classList.toggle('hidden');
+      } else {
+        aEls.settingsPanel.classList.toggle('hidden');
+      }
+    });
+
+    navEls.resetStatsBtn.addEventListener('click', () => {
+      if (activeTab === 'doomsday') {
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.times = [];
+        state.bestTime = null;
+        updateStatsUI();
+        spawnDate();
+      } else if (activeTab === 'color') {
+        colorState.streak = 0;
+        colorState.bestStreak = 0;
+        colorState.rounds = 0;
+        colorState.totalScore = 0;
+        updateColorStats();
+        spawnColorRound();
+      } else {
+        angleState.streak = 0;
+        angleState.bestStreak = 0;
+        angleState.errors = [];
+        angleState.bestError = null;
+        updateAngleStats();
+        spawnAngleRound();
+      }
+    });
+
+    // =========================================================================
+    // 1. DOOMSDAY TRAINER
+    // =========================================================================
     const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const MONTH_NAMES = [
@@ -245,23 +681,21 @@
       'July', 'August', 'September', 'October', 'November', 'December'
     ];
 
-    // --- State ---
     let state = {
       minYear: 1700,
       maxYear: 2100,
       monthFilter: 'all',
       autoShowBreakdown: false,
-      currentDate: null, // { year, month (0-11), day (1-31), weekday (0-6), leap }
+      currentDate: null,
       answered: false,
       startTime: 0,
       rafId: null,
       streak: 0,
       bestStreak: 0,
-      times: [], // array of ms for correct answers
+      times: [],
       bestTime: null
     };
 
-    // --- DOM Elements ---
     const els = {
       timerDisplay: document.getElementById('timerDisplay'),
       dateDisplay: document.getElementById('dateDisplay'),
@@ -278,8 +712,6 @@
       nextBtn: document.getElementById('nextBtn'),
       dayBtns: Array.from(document.querySelectorAll('.day-btn')),
       settingsPanel: document.getElementById('settingsPanel'),
-      toggleSettingsBtn: document.getElementById('toggleSettingsBtn'),
-      resetStatsBtn: document.getElementById('resetStatsBtn'),
       minYear: document.getElementById('minYear'),
       maxYear: document.getElementById('maxYear'),
       monthFilter: document.getElementById('monthFilter'),
@@ -292,7 +724,6 @@
       statBestTime: document.getElementById('statBestTime'),
     };
 
-    // --- Calendar & Doomsday Helpers ---
     function isLeapYear(year) {
       return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
     }
@@ -303,27 +734,12 @@
 
     function getCenturyAnchor(year) {
       const c = Math.floor(year / 100);
-      // 0 -> Tue(2), 1 -> Sun(0), 2 -> Fri(5), 3 -> Wed(3)
       const anchors = [2, 0, 5, 3];
       return anchors[((c % 4) + 4) % 4];
     }
 
     function getMonthDoomsday(monthIndex, leap) {
-      const map = [
-        leap ? 4 : 3,   // Jan
-        leap ? 29 : 28, // Feb
-        14,             // Mar
-        4,              // Apr
-        9,              // May
-        6,              // Jun
-        11,             // Jul
-        8,              // Aug
-        5,              // Sep
-        10,             // Oct
-        7,              // Nov
-        12              // Dec
-      ];
-      return map[monthIndex];
+      return [leap ? 4 : 3, leap ? 29 : 28, 14, 4, 9, 6, 11, 8, 5, 10, 7, 12][monthIndex];
     }
 
     function computeBreakdown(year, monthIndex, day) {
@@ -344,7 +760,6 @@
       return `Century ${centuryAnchor} + ${a} (${y}÷12) + ${b} (rem) + ${c} (${b}÷4) = ${sum} → ${doomsday} (${DAY_SHORT[doomsday]})  |  ${monthIndex + 1}/${anchorDay} (${DAY_SHORT[doomsday]}) ${diffSign}d → ${DAY_NAMES[target]} (${target})`;
     }
 
-    // --- Timer ---
     function formatMs(ms) {
       return `${(ms / 1000).toFixed(3)}s`;
     }
@@ -371,47 +786,36 @@
       return performance.now() - state.startTime;
     }
 
-    // --- Core Game Loop ---
     function spawnDate() {
       const min = state.minYear;
       const max = state.maxYear;
       const year = Math.floor(Math.random() * (max - min + 1)) + min;
-
-      let monthIndex;
-      if (state.monthFilter === 'all') {
-        monthIndex = Math.floor(Math.random() * 12);
-      } else {
-        monthIndex = parseInt(state.monthFilter, 10);
-      }
-
+      const monthIndex = state.monthFilter === 'all'
+        ? Math.floor(Math.random() * 12)
+        : parseInt(state.monthFilter, 10);
       const maxDay = getDaysInMonth(year, monthIndex);
       const day = Math.floor(Math.random() * maxDay) + 1;
 
-      // Use UTC date to avoid any local timezone DST quirks
       const dt = new Date(Date.UTC(year, monthIndex, day));
-      dt.setUTCFullYear(year); // handles years < 100 properly
+      dt.setUTCFullYear(year);
       const weekday = dt.getUTCDay();
       const leap = isLeapYear(year);
 
       state.currentDate = { year, monthIndex, day, weekday, leap };
       state.answered = false;
 
-      // Update UI
       els.dateDisplay.classList.remove('animate-pop');
-      void els.dateDisplay.offsetWidth; // trigger reflow for animation
+      void els.dateDisplay.offsetWidth;
       els.dateDisplay.textContent = `${MONTH_NAMES[monthIndex]} ${day}, ${year}`;
       els.dateDisplay.classList.add('animate-pop');
 
       els.rangeBadge.textContent = `${state.minYear}–${state.maxYear}`;
-      // Only hint leap year if it's Jan/Feb? Better to keep subtle badge hidden or always neutral
       els.leapBadge.classList.toggle('hidden', !leap);
       els.commonBadge.classList.toggle('hidden', leap);
 
-      // Hide feedback
       els.feedbackArea.classList.add('hidden');
       setBreakdownVisible(false);
 
-      // Reset day buttons
       els.dayBtns.forEach(btn => {
         btn.disabled = false;
         btn.classList.remove(
@@ -421,7 +825,7 @@
         );
       });
 
-      startTimer();
+      if (activeTab === 'doomsday') startTimer();
     }
 
     function submitAnswer(selectedDay) {
@@ -434,7 +838,6 @@
       const { year, monthIndex, day, weekday } = state.currentDate;
       const isCorrect = selectedDay === weekday;
 
-      // Update stats
       if (isCorrect) {
         state.streak += 1;
         if (state.streak > state.bestStreak) state.bestStreak = state.streak;
@@ -452,7 +855,6 @@
 
       updateStatsUI();
 
-      // Highlight buttons
       els.dayBtns.forEach(btn => {
         btn.disabled = true;
         const d = parseInt(btn.dataset.day, 10);
@@ -465,7 +867,6 @@
         }
       });
 
-      // Populate feedback
       if (isCorrect) {
         els.feedbackStatus.textContent = 'Correct';
         els.feedbackStatus.className = 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
@@ -490,14 +891,12 @@
     function updateStatsUI() {
       els.statStreak.textContent = state.streak;
       els.statBestStreak.textContent = state.bestStreak;
-
       if (state.times.length > 0) {
         const avg = state.times.reduce((a, b) => a + b, 0) / state.times.length;
         els.statAvgTime.textContent = formatMs(avg);
       } else {
         els.statAvgTime.textContent = '—';
       }
-
       els.statBestTime.textContent = state.bestTime !== null ? formatMs(state.bestTime) : '—';
     }
 
@@ -506,11 +905,7 @@
       let max = parseInt(els.maxYear.value, 10);
       if (isNaN(min) || min < 1583) min = 1583;
       if (isNaN(max) || max > 9999) max = 9999;
-      if (min > max) {
-        const temp = min;
-        min = max;
-        max = temp;
-      }
+      if (min > max) [min, max] = [max, min];
 
       state.minYear = min;
       state.maxYear = max;
@@ -518,31 +913,18 @@
       els.maxYear.value = max;
       state.monthFilter = els.monthFilter.value;
       state.autoShowBreakdown = els.autoShowBreakdown.checked;
-
       els.settingsPanel.classList.add('hidden');
       spawnDate();
     }
 
-    // --- Event Listeners ---
     els.dayBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        submitAnswer(parseInt(btn.dataset.day, 10));
-      });
+      btn.addEventListener('click', () => submitAnswer(parseInt(btn.dataset.day, 10)));
     });
-
     els.nextBtn.addEventListener('click', spawnDate);
-
     els.toggleBreakdownBtn.addEventListener('click', () => {
-      const isHidden = els.breakdownBox.classList.contains('hidden');
-      setBreakdownVisible(isHidden);
+      setBreakdownVisible(els.breakdownBox.classList.contains('hidden'));
     });
-
-    els.toggleSettingsBtn.addEventListener('click', () => {
-      els.settingsPanel.classList.toggle('hidden');
-    });
-
     els.applySettingsBtn.addEventListener('click', applySettings);
-
     els.presetBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const [min, max] = btn.dataset.preset.split('-');
@@ -551,30 +933,728 @@
       });
     });
 
-    els.resetStatsBtn.addEventListener('click', () => {
-      state.streak = 0;
-      state.bestStreak = 0;
-      state.times = [];
-      state.bestTime = null;
-      updateStatsUI();
-      spawnDate();
+    // =========================================================================
+    // 2. COLOR HEX / RGB GUESSER
+    // =========================================================================
+    let colorState = {
+      mode: 'swatch', // 'swatch' | 'code' | 'mix'
+      format: 'hex',  // 'hex' | 'rgb'
+      diff: 'medium', // 'easy' | 'medium' | 'hard'
+      target: null,   // { r, g, b }
+      options: [],    // array of { r, g, b }
+      answered: false,
+      streak: 0,
+      bestStreak: 0,
+      rounds: 0,
+      totalScore: 0
+    };
+
+    const cEls = {
+      settingsPanel: document.getElementById('colorSettingsPanel'),
+      fmtBtns: Array.from(document.querySelectorAll('.color-fmt-btn')),
+      diffBtns: Array.from(document.querySelectorAll('.color-diff-btn')),
+      modeBtns: Array.from(document.querySelectorAll('.color-mode-btn')),
+      statStreak: document.getElementById('cStatStreak'),
+      statBestStreak: document.getElementById('cStatBestStreak'),
+      statAcc: document.getElementById('cStatAcc'),
+      statRounds: document.getElementById('cStatRounds'),
+      promptArea: document.getElementById('colorPromptArea'),
+      codePrompt: document.getElementById('colorCodePrompt'),
+      swatchPrompt: document.getElementById('colorSwatchPrompt'),
+      targetBox: document.getElementById('colorTargetBox'),
+      guessBox: document.getElementById('colorGuessBox'),
+      fmtBadge: document.getElementById('colorFmtBadge'),
+      diffBadge: document.getElementById('colorDiffBadge'),
+      choices: document.getElementById('colorChoices'),
+      mixControls: document.getElementById('colorMixControls'),
+      sliderR: document.getElementById('sliderR'),
+      sliderG: document.getElementById('sliderG'),
+      sliderB: document.getElementById('sliderB'),
+      valR: document.getElementById('valR'),
+      valG: document.getElementById('valG'),
+      valB: document.getElementById('valB'),
+      hexInput: document.getElementById('colorHexInput'),
+      mixSubmitBtn: document.getElementById('colorMixSubmitBtn'),
+      feedback: document.getElementById('colorFeedback'),
+      feedbackStatus: document.getElementById('colorFeedbackStatus'),
+      feedbackDetail: document.getElementById('colorFeedbackDetail'),
+      feedbackBreakdown: document.getElementById('colorFeedbackBreakdown'),
+      nextBtn: document.getElementById('colorNextBtn'),
+    };
+
+    function clampByte(n) {
+      return Math.max(0, Math.min(255, Math.round(n)));
+    }
+
+    function toHex({ r, g, b }) {
+      const h = (v) => v.toString(16).padStart(2, '0').toUpperCase();
+      return `#${h(r)}${h(g)}${h(b)}`;
+    }
+
+    function toRgb({ r, g, b }) {
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function formatColor(c, fmt = colorState.format) {
+      return fmt === 'hex' ? toHex(c) : toRgb(c);
+    }
+
+    function parseHex(str) {
+      const clean = str.trim().replace(/^#/, '');
+      if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+        return {
+          r: parseInt(clean[0] + clean[0], 16),
+          g: parseInt(clean[1] + clean[1], 16),
+          b: parseInt(clean[2] + clean[2], 16),
+        };
+      }
+      if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16),
+        };
+      }
+      return null;
+    }
+
+    function colorDist(a, b) {
+      return Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
+    }
+
+    function randomColor() {
+      return {
+        r: Math.floor(Math.random() * 256),
+        g: Math.floor(Math.random() * 256),
+        b: Math.floor(Math.random() * 256),
+      };
+    }
+
+    function generateDistractor(target, existing) {
+      const rangeMap = {
+        easy: { min: 130, max: 350, spread: 160 },
+        medium: { min: 55, max: 145, spread: 95 },
+        hard: { min: 22, max: 75, spread: 50 },
+      };
+      const cfg = rangeMap[colorState.diff];
+
+      for (let attempt = 0; attempt < 80; attempt++) {
+        let candidate;
+        if (colorState.diff === 'easy') {
+          candidate = randomColor();
+        } else {
+          candidate = {
+            r: clampByte(target.r + (Math.random() * 2 - 1) * cfg.spread),
+            g: clampByte(target.g + (Math.random() * 2 - 1) * cfg.spread),
+            b: clampByte(target.b + (Math.random() * 2 - 1) * cfg.spread),
+          };
+        }
+        const dTarget = colorDist(candidate, target);
+        if (dTarget < cfg.min || dTarget > cfg.max) continue;
+        if (existing.some(e => colorDist(candidate, e) < cfg.min * 0.55)) continue;
+        return candidate;
+      }
+      return randomColor();
+    }
+
+    function syncMixUI(r, g, b, skipHexInput = false) {
+      cEls.sliderR.value = r;
+      cEls.sliderG.value = g;
+      cEls.sliderB.value = b;
+      cEls.valR.textContent = r;
+      cEls.valG.textContent = g;
+      cEls.valB.textContent = b;
+      cEls.guessBox.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+      if (!skipHexInput) {
+        cEls.hexInput.value = toHex({ r, g, b });
+      }
+    }
+
+    function spawnColorRound() {
+      const target = randomColor();
+      colorState.target = target;
+      colorState.answered = false;
+      colorState.options = [target];
+
+      for (let i = 0; i < 3; i++) {
+        colorState.options.push(generateDistractor(target, colorState.options));
+      }
+      // Shuffle options
+      for (let i = colorState.options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [colorState.options[i], colorState.options[j]] = [colorState.options[j], colorState.options[i]];
+      }
+
+      cEls.promptArea.classList.remove('animate-pop');
+      void cEls.promptArea.offsetWidth;
+      cEls.promptArea.classList.add('animate-pop');
+
+      cEls.fmtBadge.textContent = colorState.format.toUpperCase();
+      cEls.diffBadge.textContent = colorState.diff;
+      cEls.feedback.classList.add('hidden');
+
+      const mode = colorState.mode;
+      cEls.codePrompt.classList.toggle('hidden', mode !== 'swatch');
+      cEls.swatchPrompt.classList.toggle('hidden', mode === 'swatch');
+      cEls.guessBox.classList.toggle('hidden', mode !== 'mix');
+      cEls.choices.classList.toggle('hidden', mode === 'mix');
+      cEls.mixControls.classList.toggle('hidden', mode !== 'mix');
+
+      if (mode === 'swatch') {
+        cEls.codePrompt.textContent = formatColor(target);
+      } else {
+        cEls.targetBox.style.backgroundColor = toHex(target);
+      }
+
+      if (mode === 'mix') {
+        syncMixUI(128, 128, 128);
+        cEls.sliderR.disabled = false;
+        cEls.sliderG.disabled = false;
+        cEls.sliderB.disabled = false;
+        cEls.hexInput.disabled = false;
+        cEls.mixSubmitBtn.disabled = false;
+        cEls.mixSubmitBtn.classList.remove('opacity-40');
+      } else {
+        renderColorChoices();
+      }
+    }
+
+    function renderColorChoices() {
+      cEls.choices.innerHTML = '';
+      colorState.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.dataset.idx = idx;
+
+        if (colorState.mode === 'swatch') {
+          btn.className = 'color-choice group relative h-24 sm:h-28 rounded-2xl border-2 border-zinc-800 hover:border-zinc-500 transition-all active:scale-[0.97] cursor-pointer overflow-hidden';
+          btn.style.backgroundColor = toHex(opt);
+          btn.innerHTML = `
+            <span class="absolute top-2 left-2.5 text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/50 text-zinc-200">${idx + 1}</span>
+            <span class="choice-label hidden absolute inset-x-0 bottom-0 py-1 text-[10px] font-mono bg-black/65 text-zinc-100 text-center">${formatColor(opt)}</span>
+          `;
+        } else {
+          btn.className = 'color-choice group rounded-xl border border-zinc-800 bg-zinc-950/70 hover:bg-surfaceHover hover:border-zinc-600 py-4 px-2 flex flex-col items-center justify-center gap-1.5 transition-all active:scale-[0.97] cursor-pointer';
+          btn.innerHTML = `
+            <span class="text-[10px] font-mono text-zinc-500">${idx + 1}</span>
+            <span class="text-xs sm:text-sm font-mono font-semibold text-zinc-100">${formatColor(opt)}</span>
+            <span class="choice-dot hidden w-6 h-2 rounded-full" style="background:${toHex(opt)}"></span>
+          `;
+        }
+
+        btn.addEventListener('click', () => submitColorChoice(idx));
+        cEls.choices.appendChild(btn);
+      });
+    }
+
+    function submitColorChoice(idx) {
+      if (colorState.answered || colorState.mode === 'mix') return;
+      colorState.answered = true;
+
+      const chosen = colorState.options[idx];
+      const target = colorState.target;
+      const isCorrect = chosen === target;
+
+      colorState.rounds += 1;
+      if (isCorrect) {
+        colorState.streak += 1;
+        if (colorState.streak > colorState.bestStreak) colorState.bestStreak = colorState.streak;
+        colorState.totalScore += 100;
+      } else {
+        colorState.streak = 0;
+      }
+      updateColorStats();
+
+      const btns = Array.from(cEls.choices.querySelectorAll('.color-choice'));
+      btns.forEach((btn, i) => {
+        btn.disabled = true;
+        const isAns = colorState.options[i] === target;
+        const lbl = btn.querySelector('.choice-label');
+        const dot = btn.querySelector('.choice-dot');
+        if (lbl) lbl.classList.remove('hidden');
+        if (dot) dot.classList.remove('hidden');
+
+        if (isAns) {
+          btn.classList.add('border-emerald-400', 'ring-2', 'ring-emerald-400/40');
+          btn.classList.remove('border-zinc-800');
+        } else if (i === idx && !isCorrect) {
+          btn.classList.add('border-rose-400', 'ring-2', 'ring-rose-400/40');
+          btn.classList.remove('border-zinc-800');
+        } else {
+          btn.classList.add('opacity-40');
+        }
+      });
+
+      if (isCorrect) {
+        cEls.feedbackStatus.textContent = 'Correct';
+        cEls.feedbackStatus.className = 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      } else {
+        cEls.feedbackStatus.textContent = 'Incorrect';
+        cEls.feedbackStatus.className = 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
+      }
+      cEls.feedbackDetail.textContent = `${toHex(target)} • ${toRgb(target)}`;
+      cEls.feedbackBreakdown.textContent = isCorrect ? '' : `You picked ${toHex(chosen)} (${toRgb(chosen)})`;
+      cEls.feedback.classList.remove('hidden');
+    }
+
+    function submitColorMix() {
+      if (colorState.answered || colorState.mode !== 'mix') return;
+      colorState.answered = true;
+
+      const guess = {
+        r: parseInt(cEls.sliderR.value, 10),
+        g: parseInt(cEls.sliderG.value, 10),
+        b: parseInt(cEls.sliderB.value, 10),
+      };
+      const target = colorState.target;
+      const dist = colorDist(guess, target);
+      const maxDist = Math.hypot(255, 255, 255); // ~441.67
+      const acc = Math.max(0, Math.round((1 - dist / maxDist) * 100));
+
+      colorState.rounds += 1;
+      colorState.totalScore += acc;
+      if (acc >= 85) {
+        colorState.streak += 1;
+        if (colorState.streak > colorState.bestStreak) colorState.bestStreak = colorState.streak;
+      } else {
+        colorState.streak = 0;
+      }
+      updateColorStats();
+
+      cEls.sliderR.disabled = true;
+      cEls.sliderG.disabled = true;
+      cEls.sliderB.disabled = true;
+      cEls.hexInput.disabled = true;
+      cEls.mixSubmitBtn.disabled = true;
+      cEls.mixSubmitBtn.classList.add('opacity-40');
+
+      const grade = acc >= 92 ? 'Exact-ish' : acc >= 85 ? 'Close' : acc >= 70 ? 'Decent' : 'Off';
+      const tone = acc >= 85
+        ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+        : acc >= 70
+          ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+          : 'bg-rose-500/15 text-rose-400 border border-rose-500/30';
+
+      cEls.feedbackStatus.textContent = `${grade} • ${acc}%`;
+      cEls.feedbackStatus.className = `text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full ${tone}`;
+      cEls.feedbackDetail.textContent = `Target ${toHex(target)} (${toRgb(target)})`;
+
+      const dr = guess.r - target.r;
+      const dg = guess.g - target.g;
+      const db = guess.b - target.b;
+      const fmtD = (v) => v >= 0 ? `+${v}` : `${v}`;
+      cEls.feedbackBreakdown.textContent = `Yours ${toHex(guess)} (${toRgb(guess)})  |  Δ R${fmtD(dr)} G${fmtD(dg)} B${fmtD(db)}`;
+      cEls.feedback.classList.remove('hidden');
+    }
+
+    function updateColorStats() {
+      cEls.statStreak.textContent = colorState.streak;
+      cEls.statBestStreak.textContent = colorState.bestStreak;
+      cEls.statRounds.textContent = colorState.rounds;
+      cEls.statAcc.textContent = colorState.rounds > 0
+        ? `${Math.round(colorState.totalScore / colorState.rounds)}%`
+        : '—';
+    }
+
+    function setActivePill(btns, activeVal, attr) {
+      btns.forEach(btn => {
+        const active = btn.dataset[attr] === activeVal;
+        btn.classList.toggle('bg-zinc-800', active);
+        btn.classList.toggle('text-zinc-100', active);
+        btn.classList.toggle('text-zinc-400', !active);
+      });
+    }
+
+    cEls.fmtBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        colorState.format = btn.dataset.colorFmt;
+        setActivePill(cEls.fmtBtns, colorState.format, 'colorFmt');
+        spawnColorRound();
+      });
     });
 
-    // Keyboard shortcuts: 0-6 to answer, Space/Enter for next date
-    window.addEventListener('keydown', (e) => {
-      // Ignore shortcuts while typing in inputs
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    cEls.diffBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        colorState.diff = btn.dataset.colorDiff;
+        setActivePill(cEls.diffBtns, colorState.diff, 'colorDiff');
+        spawnColorRound();
+      });
+    });
 
-      if (e.key >= '0' && e.key <= '6') {
-        e.preventDefault();
-        submitAnswer(parseInt(e.key, 10));
-      } else if ((e.key === ' ' || e.key === 'Enter') && state.answered) {
-        e.preventDefault();
-        spawnDate();
+    cEls.modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        colorState.mode = btn.dataset.colorMode;
+        setActivePill(cEls.modeBtns, colorState.mode, 'colorMode');
+        spawnColorRound();
+      });
+    });
+
+    [cEls.sliderR, cEls.sliderG, cEls.sliderB].forEach(sl => {
+      sl.addEventListener('input', () => {
+        syncMixUI(
+          parseInt(cEls.sliderR.value, 10),
+          parseInt(cEls.sliderG.value, 10),
+          parseInt(cEls.sliderB.value, 10)
+        );
+      });
+    });
+
+    cEls.hexInput.addEventListener('input', () => {
+      const parsed = parseHex(cEls.hexInput.value);
+      if (parsed) {
+        syncMixUI(parsed.r, parsed.g, parsed.b, true);
       }
     });
 
-    // --- Initialize ---
+    cEls.mixSubmitBtn.addEventListener('click', submitColorMix);
+    cEls.nextBtn.addEventListener('click', spawnColorRound);
+
+    // =========================================================================
+    // 3. ANGLE APPROXIMATION GAME
+    // =========================================================================
+    const CX = 130, CY = 130, R_RAY = 102, R_ARC = 38;
+
+    let angleState = {
+      mode: 'estimate', // 'estimate' | 'draw'
+      range: 180,       // 180 | 360
+      randomRot: true,
+      showGuides: false,
+      baseDeg: 0,       // SVG rotation (degrees CCW from +X)
+      target: null,     // true angle in [5, range-5]
+      guess: 90,
+      answered: false,
+      dragging: false,
+      streak: 0,
+      bestStreak: 0,
+      errors: [],
+      bestError: null
+    };
+
+    const aEls = {
+      settingsPanel: document.getElementById('angleSettingsPanel'),
+      rangeBtns: Array.from(document.querySelectorAll('.angle-range-btn')),
+      modeBtns: Array.from(document.querySelectorAll('.angle-mode-btn')),
+      randomRot: document.getElementById('angleRandomRot'),
+      showGuides: document.getElementById('angleShowGuides'),
+      statStreak: document.getElementById('aStatStreak'),
+      statBestStreak: document.getElementById('aStatBestStreak'),
+      statAvgErr: document.getElementById('aStatAvgErr'),
+      statBestErr: document.getElementById('aStatBestErr'),
+      drawPrompt: document.getElementById('angleDrawPrompt'),
+      targetText: document.getElementById('angleTargetText'),
+      svg: document.getElementById('angleSvg'),
+      guides: document.getElementById('angleGuides'),
+      actualArcFill: document.getElementById('actualArcFill'),
+      actualArcStroke: document.getElementById('actualArcStroke'),
+      guessArcFill: document.getElementById('guessArcFill'),
+      guessArcStroke: document.getElementById('guessArcStroke'),
+      baseRay: document.getElementById('baseRay'),
+      actualRay: document.getElementById('actualRay'),
+      guessRay: document.getElementById('guessRay'),
+      dragHandle: document.getElementById('dragHandle'),
+      centerHint: document.getElementById('angleCenterHint'),
+      slider: document.getElementById('angleSlider'),
+      numInput: document.getElementById('angleNumberInput'),
+      submitBtn: document.getElementById('angleSubmitBtn'),
+      dragHint: document.getElementById('angleDragHint'),
+      feedback: document.getElementById('angleFeedback'),
+      feedbackStatus: document.getElementById('angleFeedbackStatus'),
+      feedbackDetail: document.getElementById('angleFeedbackDetail'),
+      nextBtn: document.getElementById('angleNextBtn'),
+    };
+
+    function polarToSvg(degCCW, radius) {
+      const rad = (degCCW * Math.PI) / 180;
+      return {
+        x: CX + Math.cos(rad) * radius,
+        y: CY - Math.sin(rad) * radius,
+      };
+    }
+
+    function describeSector(startDegCCW, sweepDegCCW, radius) {
+      if (sweepDegCCW <= 0) return { fill: '', stroke: '' };
+      if (sweepDegCCW >= 360) {
+        const p = polarToSvg(startDegCCW, radius);
+        const opp = polarToSvg(startDegCCW + 180, radius);
+        const d = `M ${p.x} ${p.y} A ${radius} ${radius} 0 1 0 ${opp.x} ${opp.y} A ${radius} ${radius} 0 1 0 ${p.x} ${p.y}`;
+        return { fill: d, stroke: d };
+      }
+      const p1 = polarToSvg(startDegCCW, radius);
+      const p2 = polarToSvg(startDegCCW + sweepDegCCW, radius);
+      const largeArc = sweepDegCCW > 180 ? 1 : 0;
+      // sweep-flag=0 because SVG y-axis is flipped (CCW visually)
+      const stroke = `M ${p1.x} ${p1.y} A ${radius} ${radius} 0 ${largeArc} 0 ${p2.x} ${p2.y}`;
+      const fill = `M ${CX} ${CY} L ${p1.x} ${p1.y} A ${radius} ${radius} 0 ${largeArc} 0 ${p2.x} ${p2.y} Z`;
+      return { fill, stroke };
+    }
+
+    function renderAngleSvg() {
+      const { baseDeg, target, guess, mode, answered } = angleState;
+      aEls.guides.classList.toggle('hidden', !angleState.showGuides);
+
+      const basePt = polarToSvg(baseDeg, R_RAY);
+      aEls.baseRay.setAttribute('x2', basePt.x);
+      aEls.baseRay.setAttribute('y2', basePt.y);
+
+      const showActual = mode === 'estimate' || answered;
+      const showGuess = mode === 'draw' || answered;
+
+      if (showActual && target !== null) {
+        const pt = polarToSvg(baseDeg + target, R_RAY);
+        aEls.actualRay.setAttribute('x2', pt.x);
+        aEls.actualRay.setAttribute('y2', pt.y);
+        aEls.actualRay.classList.remove('hidden');
+        const arc = describeSector(baseDeg, target, R_ARC);
+        aEls.actualArcFill.setAttribute('d', arc.fill);
+        aEls.actualArcStroke.setAttribute('d', arc.stroke);
+      } else {
+        aEls.actualRay.classList.add('hidden');
+        aEls.actualArcFill.setAttribute('d', '');
+        aEls.actualArcStroke.setAttribute('d', '');
+      }
+
+      if (showGuess) {
+        const pt = polarToSvg(baseDeg + guess, R_RAY);
+        aEls.guessRay.setAttribute('x2', pt.x);
+        aEls.guessRay.setAttribute('y2', pt.y);
+        aEls.guessRay.classList.remove('hidden');
+        const arc = describeSector(baseDeg, guess, mode === 'estimate' ? R_ARC + 10 : R_ARC);
+        aEls.guessArcFill.setAttribute('d', arc.fill);
+        aEls.guessArcStroke.setAttribute('d', arc.stroke);
+
+        aEls.dragHandle.setAttribute('cx', pt.x);
+        aEls.dragHandle.setAttribute('cy', pt.y);
+        aEls.dragHandle.classList.toggle('hidden', mode !== 'draw' || answered);
+      } else {
+        aEls.guessRay.classList.add('hidden');
+        aEls.guessArcFill.setAttribute('d', '');
+        aEls.guessArcStroke.setAttribute('d', '');
+        aEls.dragHandle.classList.add('hidden');
+      }
+
+      aEls.centerHint.textContent = mode === 'draw' && !answered ? '' : (answered ? `Actual: ${target}° • Yours: ${guess}°` : '');
+    }
+
+    function setAngleGuess(val) {
+      let v = parseInt(val, 10);
+      if (isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(angleState.range, v));
+      angleState.guess = v;
+      aEls.slider.value = v;
+      aEls.numInput.value = v;
+      renderAngleSvg();
+    }
+
+    function spawnAngleRound() {
+      angleState.answered = false;
+      angleState.baseDeg = angleState.randomRot ? Math.floor(Math.random() * 360) : 0;
+      // Avoid tiny/trivial 0° or exact 360° angles
+      const minA = 5;
+      const maxA = angleState.range - 5;
+      angleState.target = Math.floor(Math.random() * (maxA - minA + 1)) + minA;
+
+      aEls.slider.max = angleState.range;
+      aEls.numInput.max = angleState.range;
+      angleState.guess = Math.round(angleState.range / 2);
+      aEls.slider.value = angleState.guess;
+      aEls.numInput.value = angleState.guess;
+
+      aEls.slider.disabled = false;
+      aEls.numInput.disabled = false;
+      aEls.submitBtn.disabled = false;
+      aEls.submitBtn.classList.remove('opacity-40');
+
+      const isDraw = angleState.mode === 'draw';
+      aEls.drawPrompt.classList.toggle('hidden', !isDraw);
+      aEls.dragHint.classList.toggle('hidden', !isDraw);
+      aEls.targetText.textContent = `${angleState.target}°`;
+      aEls.submitBtn.textContent = isDraw ? 'Check' : 'Guess';
+      aEls.feedback.classList.add('hidden');
+
+      renderAngleSvg();
+    }
+
+    function submitAngleGuess() {
+      if (angleState.answered || angleState.target === null) return;
+      angleState.answered = true;
+
+      const diff = Math.abs(angleState.guess - angleState.target);
+      const err = angleState.range === 360 ? Math.min(diff, 360 - diff) : diff;
+
+      angleState.errors.push(err);
+      if (angleState.bestError === null || err < angleState.bestError) {
+        angleState.bestError = err;
+      }
+
+      if (err <= 10) {
+        angleState.streak += 1;
+        if (angleState.streak > angleState.bestStreak) angleState.bestStreak = angleState.streak;
+      } else {
+        angleState.streak = 0;
+      }
+
+      updateAngleStats();
+
+      aEls.slider.disabled = true;
+      aEls.numInput.disabled = true;
+      aEls.submitBtn.disabled = true;
+      aEls.submitBtn.classList.add('opacity-40');
+
+      let label, cls;
+      if (err === 0) {
+        label = 'Dead On!';
+        cls = 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      } else if (err <= 5) {
+        label = 'Sharp';
+        cls = 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      } else if (err <= 10) {
+        label = 'Close';
+        cls = 'bg-amber-500/15 text-amber-400 border border-amber-500/30';
+      } else {
+        label = 'Off';
+        cls = 'bg-rose-500/15 text-rose-400 border border-rose-500/30';
+      }
+
+      aEls.feedbackStatus.textContent = `${label} • ±${err}°`;
+      aEls.feedbackStatus.className = `text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full ${cls}`;
+      aEls.feedbackDetail.textContent = `Actual ${angleState.target}°  •  Yours ${angleState.guess}°`;
+      aEls.feedback.classList.remove('hidden');
+
+      renderAngleSvg();
+    }
+
+    function updateAngleStats() {
+      aEls.statStreak.textContent = angleState.streak;
+      aEls.statBestStreak.textContent = angleState.bestStreak;
+      if (angleState.errors.length > 0) {
+        const avg = angleState.errors.reduce((a, b) => a + b, 0) / angleState.errors.length;
+        aEls.statAvgErr.textContent = `${avg.toFixed(1)}°`;
+      } else {
+        aEls.statAvgErr.textContent = '—';
+      }
+      aEls.statBestErr.textContent = angleState.bestError !== null ? `${angleState.bestError}°` : '—';
+    }
+
+    function pointerToAngle(e) {
+      const rect = aEls.svg.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 260;
+      const y = ((e.clientY - rect.top) / rect.height) * 260;
+      const dx = x - CX;
+      const dy = CY - y; // flipped for CCW math coords
+      let degCCW = (Math.atan2(dy, dx) * 180) / Math.PI;
+      let rel = ((degCCW - angleState.baseDeg) % 360 + 360) % 360;
+      if (angleState.range === 180 && rel > 180) {
+        rel = rel > 270 ? 0 : 180;
+      }
+      return Math.round(rel);
+    }
+
+    aEls.svg.addEventListener('pointerdown', (e) => {
+      if (angleState.mode !== 'draw' || angleState.answered) return;
+      angleState.dragging = true;
+      aEls.svg.setPointerCapture(e.pointerId);
+      setAngleGuess(pointerToAngle(e));
+    });
+    aEls.svg.addEventListener('pointermove', (e) => {
+      if (!angleState.dragging || angleState.mode !== 'draw' || angleState.answered) return;
+      setAngleGuess(pointerToAngle(e));
+    });
+    aEls.svg.addEventListener('pointerup', () => { angleState.dragging = false; });
+    aEls.svg.addEventListener('pointercancel', () => { angleState.dragging = false; });
+
+    aEls.slider.addEventListener('input', () => setAngleGuess(aEls.slider.value));
+    aEls.numInput.addEventListener('input', () => {
+      const v = parseInt(aEls.numInput.value, 10);
+      if (!isNaN(v)) {
+        angleState.guess = Math.max(0, Math.min(angleState.range, v));
+        aEls.slider.value = angleState.guess;
+        renderAngleSvg();
+      }
+    });
+
+    aEls.submitBtn.addEventListener('click', submitAngleGuess);
+    aEls.nextBtn.addEventListener('click', spawnAngleRound);
+
+    aEls.modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        angleState.mode = btn.dataset.angleMode;
+        setActivePill(aEls.modeBtns, angleState.mode, 'angleMode');
+        spawnAngleRound();
+      });
+    });
+
+    aEls.rangeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        angleState.range = parseInt(btn.dataset.angleRange, 10);
+        setActivePill(aEls.rangeBtns, String(angleState.range), 'angleRange');
+        spawnAngleRound();
+      });
+    });
+
+    aEls.randomRot.addEventListener('change', () => {
+      angleState.randomRot = aEls.randomRot.checked;
+      spawnAngleRound();
+    });
+
+    aEls.showGuides.addEventListener('change', () => {
+      angleState.showGuides = aEls.showGuides.checked;
+      renderAngleSvg();
+    });
+
+    // =========================================================================
+    // GLOBAL KEYBOARD SHORTCUTS
+    // =========================================================================
+    window.addEventListener('keydown', (e) => {
+      const tag = e.target.tagName;
+
+      // Allow Enter inside Angle number input & Color hex input to submit/advance
+      if (activeTab === 'angle' && tag === 'INPUT' && e.target === aEls.numInput && e.key === 'Enter') {
+        e.preventDefault();
+        if (angleState.answered) spawnAngleRound();
+        else submitAngleGuess();
+        return;
+      }
+      if (activeTab === 'color' && tag === 'INPUT' && e.target === cEls.hexInput && e.key === 'Enter') {
+        e.preventDefault();
+        if (colorState.answered) spawnColorRound();
+        else submitColorMix();
+        return;
+      }
+
+      if (tag === 'INPUT' || tag === 'SELECT') return;
+
+      if (activeTab === 'doomsday') {
+        if (e.key >= '0' && e.key <= '6') {
+          e.preventDefault();
+          submitAnswer(parseInt(e.key, 10));
+        } else if ((e.key === ' ' || e.key === 'Enter') && state.answered) {
+          e.preventDefault();
+          spawnDate();
+        }
+      } else if (activeTab === 'color') {
+        if (colorState.mode !== 'mix' && e.key >= '1' && e.key <= '4' && !colorState.answered) {
+          e.preventDefault();
+          submitColorChoice(parseInt(e.key, 10) - 1);
+        } else if (e.key === ' ' || e.key === 'Enter') {
+          if (colorState.answered) {
+            e.preventDefault();
+            spawnColorRound();
+          } else if (colorState.mode === 'mix') {
+            e.preventDefault();
+            submitColorMix();
+          }
+        }
+      } else if (activeTab === 'angle') {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          if (angleState.answered) spawnAngleRound();
+          else submitAngleGuess();
+        }
+      }
+    });
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
     window.onload = () => {
       spawnDate();
     };

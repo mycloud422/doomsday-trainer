@@ -234,16 +234,8 @@
           0.000s
         </div>
 
-        <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 mb-3 animate-pop">
+        <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 animate-pop">
           Ready
-        </div>
-
-        <div id="dateMeta" class="text-xs font-mono text-zinc-500 flex items-center gap-2">
-          <span id="rangeBadge">1700–2100</span>
-          <span class="text-zinc-700">•</span>
-          <span id="leapBadge" class="hidden text-amber-400/90">Leap Year</span>
-          <span id="commonBadge" class="hidden">Common Year</span>
-          <span id="idleHint">5 dates per trial</span>
         </div>
 
         <!-- Start Button (shown before a trial begins) -->
@@ -790,10 +782,6 @@
     const els = {
       timerDisplay: document.getElementById('timerDisplay'),
       dateDisplay: document.getElementById('dateDisplay'),
-      rangeBadge: document.getElementById('rangeBadge'),
-      leapBadge: document.getElementById('leapBadge'),
-      commonBadge: document.getElementById('commonBadge'),
-      idleHint: document.getElementById('idleHint'),
       startArea: document.getElementById('startArea'),
       startTrialBtn: document.getElementById('startTrialBtn'),
       trialDots: Array.from(document.querySelectorAll('.trial-dot')),
@@ -983,10 +971,6 @@
       els.timerDisplay.classList.add('text-zinc-400');
 
       els.dateDisplay.textContent = 'Ready';
-      els.rangeBadge.textContent = `${state.minYear}–${state.maxYear}`;
-      els.leapBadge.classList.add('hidden');
-      els.commonBadge.classList.add('hidden');
-      els.idleHint.classList.remove('hidden');
 
       els.startArea.classList.remove('hidden');
       els.feedbackArea.classList.add('hidden');
@@ -1002,7 +986,6 @@
       state.trialIndex = 0;
       state.trialResults = [];
       els.startArea.classList.add('hidden');
-      els.idleHint.classList.add('hidden');
       els.trialSummaryBox.classList.add('hidden');
       spawnDate();
     }
@@ -1030,10 +1013,6 @@
       void els.dateDisplay.offsetWidth;
       els.dateDisplay.textContent = `${MONTH_NAMES[monthIndex]} ${day}, ${year}`;
       els.dateDisplay.classList.add('animate-pop');
-
-      els.rangeBadge.textContent = `${state.minYear}–${state.maxYear}`;
-      els.leapBadge.classList.toggle('hidden', !leap);
-      els.commonBadge.classList.toggle('hidden', leap);
 
       els.feedbackArea.classList.add('hidden');
       els.trialSummaryBox.classList.add('hidden');

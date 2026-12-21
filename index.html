@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Doomsday • Color • Angle</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +29,10 @@
     }
   </script>
   <style>
+    html, body, button, a, input, select {
+      touch-action: manipulation;
+    }
+
     body {
       background-color: #09090b;
       color: #f4f4f5;
@@ -105,11 +109,11 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-sky-500/30 selection:text-sky-200">
 
   <!-- Top Bar / Header -->
-  <header class="w-full max-w-3xl mx-auto px-4 pt-6 pb-2 flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
-      <div class="flex items-center gap-2.5">
+  <header class="w-full max-w-3xl mx-auto px-4 pt-5 pb-1 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <div class="flex items-center gap-2 shrink-0">
         <div id="brandDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.6)] transition-colors"></div>
-        <h1 id="brandTitle" class="text-sm font-semibold tracking-wider uppercase text-zinc-200">Doomsday</h1>
+        <h1 id="brandTitle" class="hidden sm:inline text-sm font-semibold tracking-wider uppercase text-zinc-200">Doomsday</h1>
       </div>
 
       <!-- Game Tabs -->
@@ -126,14 +130,13 @@
       </nav>
     </div>
 
-    <div class="flex items-center gap-2">
-      <button id="toggleSettingsBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-800 bg-surface text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">
-        Settings
-      </button>
-      <button id="resetStatsBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-800 bg-surface text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 transition-colors cursor-pointer">
-        Reset
-      </button>
-    </div>
+    <button id="toggleSettingsBtn" aria-label="Settings" title="Settings"
+      class="shrink-0 w-9 h-9 flex items-center justify-center rounded-xl border border-zinc-800 bg-surface text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 active:scale-[0.96] transition-all cursor-pointer">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+    </button>
   </header>
 
   <!-- Main Workspace -->
@@ -164,26 +167,33 @@
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-800/70">
-            <div class="flex items-center gap-2">
-              <label for="monthFilter" class="text-xs font-medium text-zinc-400">Month</label>
-              <select id="monthFilter" class="px-2.5 py-1.5 text-xs rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer">
-                <option value="all">All Months</option>
-                <option value="0">January (leap check)</option>
-                <option value="1">February (leap check)</option>
-                <option value="2">March</option>
-                <option value="3">April</option>
-                <option value="4">May</option>
-                <option value="5">June</option>
-                <option value="6">July</option>
-                <option value="7">August</option>
-                <option value="8">September</option>
-                <option value="9">October</option>
-                <option value="10">November</option>
-                <option value="11">December</option>
-              </select>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-2">
+                <label for="monthFilter" class="text-xs font-medium text-zinc-400">Month</label>
+                <select id="monthFilter" class="px-2.5 py-1.5 text-xs rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer">
+                  <option value="all">All Months</option>
+                  <option value="0">January (leap check)</option>
+                  <option value="1">February (leap check)</option>
+                  <option value="2">March</option>
+                  <option value="3">April</option>
+                  <option value="4">May</option>
+                  <option value="5">June</option>
+                  <option value="6">July</option>
+                  <option value="7">August</option>
+                  <option value="8">September</option>
+                  <option value="9">October</option>
+                  <option value="10">November</option>
+                  <option value="11">December</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="trialSizeInput" class="text-xs font-medium text-zinc-400">Trials</label>
+                <input id="trialSizeInput" type="number" min="1" max="50" value="5"
+                  class="w-14 px-2 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500 text-center" />
+              </div>
             </div>
 
-            <div class="flex items-center gap-4">
+            <div class="flex items-center justify-between sm:justify-end gap-4">
               <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
                 <input id="autoShowBreakdown" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
                 Always expand breakdown
@@ -197,22 +207,22 @@
       </section>
 
       <!-- Stats Row -->
-      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Streak</span>
-          <span id="statStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+      <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Streak</span>
+          <span id="statStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
         </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Streak</span>
-          <span id="statBestStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Best</span>
+          <span id="statBestStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
         </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Avg Time</span>
-          <span id="statAvgTime" class="text-xl font-mono font-semibold text-zinc-100">—</span>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Avg</span>
+          <span id="statAvgTime" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">—</span>
         </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Time</span>
-          <span id="statBestTime" class="text-xl font-mono font-semibold text-sky-400">—</span>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">PB</span>
+          <span id="statBestTime" class="text-sm sm:text-lg font-mono font-semibold text-sky-400">—</span>
         </div>
       </section>
 
@@ -282,34 +292,42 @@
             </div>
           </div>
 
-          <button id="nextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-            Next Date <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
-          </button>
+          <div class="mt-1 flex items-center justify-center gap-2">
+            <button id="nextBtn" class="px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+              Next Date <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+            </button>
+            <button type="button" data-reset-game="doomsday" aria-label="Reset stats" title="Reset"
+              class="reset-icon-btn w-10 h-10 flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 active:scale-[0.96] transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
 
       <!-- Day Input Grid (0–6) -->
-      <section class="grid grid-cols-7 gap-1 sm:gap-2.5">
-        <button data-day="0" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Sun</span>
+      <section class="grid grid-cols-7 gap-1.5 sm:gap-2.5">
+        <button data-day="0" class="day-btn group min-h-[60px] sm:min-h-[54px] rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.96] cursor-pointer">
+          <span class="text-[13px] sm:text-sm font-semibold text-zinc-200">Sun</span>
         </button>
-        <button data-day="1" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Mon</span>
+        <button data-day="1" class="day-btn group min-h-[60px] sm:min-h-[54px] rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.96] cursor-pointer">
+          <span class="text-[13px] sm:text-sm font-semibold text-zinc-200">Mon</span>
         </button>
-        <button data-day="2" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Tue</span>
+        <button data-day="2" class="day-btn group min-h-[60px] sm:min-h-[54px] rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.96] cursor-pointer">
+          <span class="text-[13px] sm:text-sm font-semibold text-zinc-200">Tue</span>
         </button>
-        <button data-day="3" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Wed</span>
+        <button data-day="3" class="day-btn group min-h-[60px] sm:min-h-[54px] rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.96] cursor-pointer">
+          <span class="text-[13px] sm:text-sm font-semibold text-zinc-200">Wed</span>
         </button>
-        <button data-day="4" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Thu</span>
+        <button data-day="4" class="day-btn group min-h-[60px] sm:min-h-[54px] rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.96] cursor-pointer">
+          <span class="text-[13px] sm:text-sm font-semibold text-zinc-200">Thu</span>
         </button>
-        <button data-day="5" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Fri</span>
+        <button data-day="5" class="day-btn group min-h-[60px] sm:min-h-[54px] rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.96] cursor-pointer">
+          <span class="text-[13px] sm:text-sm font-semibold text-zinc-200">Fri</span>
         </button>
-        <button data-day="6" class="day-btn group rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 py-3 sm:py-4 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.97] cursor-pointer">
-          <span class="text-xs sm:text-sm font-semibold text-zinc-200">Sat</span>
+        <button data-day="6" class="day-btn group min-h-[60px] sm:min-h-[54px] rounded-xl border border-zinc-800 bg-surface hover:bg-surfaceHover hover:border-zinc-700 px-0.5 sm:px-2 flex items-center justify-center transition-all active:scale-[0.96] cursor-pointer">
+          <span class="text-[13px] sm:text-sm font-semibold text-zinc-200">Sat</span>
         </button>
       </section>
     </div>
@@ -340,22 +358,22 @@
       </section>
 
       <!-- Color Stats Row -->
-      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Streak</span>
-          <span id="cStatStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+      <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Streak</span>
+          <span id="cStatStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
         </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Streak</span>
-          <span id="cStatBestStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Best</span>
+          <span id="cStatBestStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
         </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Accuracy</span>
-          <span id="cStatAcc" class="text-xl font-mono font-semibold text-zinc-100">—</span>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Acc</span>
+          <span id="cStatAcc" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">—</span>
         </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Rounds</span>
-          <span id="cStatRounds" class="text-xl font-mono font-semibold text-violet-400">0</span>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Rounds</span>
+          <span id="cStatRounds" class="text-sm sm:text-lg font-mono font-semibold text-violet-400">0</span>
         </div>
       </section>
 
@@ -462,9 +480,17 @@
               <span id="colorSummaryBest" class="text-base font-mono font-semibold text-violet-400">—</span>
             </div>
           </div>
-          <button id="colorNextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-            Next Color <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
-          </button>
+          <div class="mt-1 flex items-center justify-center gap-2">
+            <button id="colorNextBtn" class="px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+              Next Color <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+            </button>
+            <button type="button" data-reset-game="color" aria-label="Reset stats" title="Reset"
+              class="reset-icon-btn w-10 h-10 flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 active:scale-[0.96] transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
     </div>
@@ -497,22 +523,22 @@
       </section>
 
       <!-- Angle Stats Row -->
-      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Streak (≤10°)</span>
-          <span id="aStatStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+      <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Streak</span>
+          <span id="aStatStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
         </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Streak</span>
-          <span id="aStatBestStreak" class="text-xl font-mono font-semibold text-zinc-100">0</span>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Best</span>
+          <span id="aStatBestStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
         </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Avg Error</span>
-          <span id="aStatAvgErr" class="text-xl font-mono font-semibold text-zinc-100">—</span>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Avg Err</span>
+          <span id="aStatAvgErr" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">—</span>
         </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-4 py-3 flex flex-col gap-0.5">
-          <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Best Error</span>
-          <span id="aStatBestErr" class="text-xl font-mono font-semibold text-amber-400">—</span>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">PB Err</span>
+          <span id="aStatBestErr" class="text-sm sm:text-lg font-mono font-semibold text-amber-400">—</span>
         </div>
       </section>
 
@@ -629,9 +655,17 @@
               <span id="angleSummaryBest" class="text-base font-mono font-semibold text-amber-400">—</span>
             </div>
           </div>
-          <button id="angleNextBtn" class="mt-1 px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-            Next Angle <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
-          </button>
+          <div class="mt-1 flex items-center justify-center gap-2">
+            <button id="angleNextBtn" class="px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+              Next Angle <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+            </button>
+            <button type="button" data-reset-game="angle" aria-label="Reset stats" title="Reset"
+              class="reset-icon-btn w-10 h-10 flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 active:scale-[0.96] transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
     </div>
@@ -673,7 +707,7 @@
       appFooter: document.getElementById('appFooter'),
       tabBtns: Array.from(document.querySelectorAll('.tab-btn')),
       toggleSettingsBtn: document.getElementById('toggleSettingsBtn'),
-      resetStatsBtn: document.getElementById('resetStatsBtn'),
+      resetIconBtns: Array.from(document.querySelectorAll('.reset-icon-btn')),
       views: {
         doomsday: document.getElementById('viewDoomsday'),
         color: document.getElementById('viewColor'),
@@ -722,15 +756,15 @@
       }
     });
 
-    navEls.resetStatsBtn.addEventListener('click', () => {
-      if (activeTab === 'doomsday') {
+    function resetGame(game) {
+      if (game === 'doomsday') {
         state.streak = 0;
         state.bestStreak = 0;
         state.times = [];
         state.bestTime = null;
         updateStatsUI();
         resetDoomsdayIdle();
-      } else if (activeTab === 'color') {
+      } else if (game === 'color') {
         colorState.streak = 0;
         colorState.bestStreak = 0;
         colorState.rounds = 0;
@@ -745,6 +779,10 @@
         updateAngleStats();
         startAngleTrial();
       }
+    }
+
+    navEls.resetIconBtns.forEach(btn => {
+      btn.addEventListener('click', () => resetGame(btn.dataset.resetGame));
     });
 
     // =========================================================================
@@ -757,7 +795,29 @@
       'July', 'August', 'September', 'October', 'November', 'December'
     ];
 
-    const TRIALS_PER_GAME = 5;
+    let TRIALS_PER_GAME = 5;
+
+    function renderDots(container, count, results, currentIdx, activeClass, isOkFn) {
+      if (count > 12) {
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        let cls = 'w-2 h-2 rounded-full transition-colors ';
+        const res = results[i];
+        if (res) {
+          cls += isOkFn(res) ? 'bg-emerald-400' : 'bg-rose-400';
+        } else if (currentIdx !== null && i === currentIdx) {
+          cls += activeClass;
+        } else {
+          cls += 'bg-zinc-800';
+        }
+        html += `<span class="${cls}"></span>`;
+      }
+      container.innerHTML = html;
+    }
 
     let state = {
       minYear: 1700,
@@ -784,7 +844,7 @@
       dateDisplay: document.getElementById('dateDisplay'),
       startArea: document.getElementById('startArea'),
       startTrialBtn: document.getElementById('startTrialBtn'),
-      trialDots: Array.from(document.querySelectorAll('.trial-dot')),
+      trialDotsContainer: document.getElementById('trialDots'),
       trialLabel: document.getElementById('trialLabel'),
       trialSummaryBox: document.getElementById('trialSummaryBox'),
       summaryScore: document.getElementById('summaryScore'),
@@ -805,6 +865,7 @@
       minYear: document.getElementById('minYear'),
       maxYear: document.getElementById('maxYear'),
       monthFilter: document.getElementById('monthFilter'),
+      trialSizeInput: document.getElementById('trialSizeInput'),
       autoShowBreakdown: document.getElementById('autoShowBreakdown'),
       applySettingsBtn: document.getElementById('applySettingsBtn'),
       presetBtns: Array.from(document.querySelectorAll('.preset-btn')),
@@ -932,17 +993,14 @@
 
     function updateTrialProgress() {
       els.trialLabel.textContent = `Trial ${state.trialIndex} / ${TRIALS_PER_GAME}`;
-      els.trialDots.forEach((dot, i) => {
-        dot.className = 'trial-dot w-2 h-2 rounded-full transition-colors ';
-        const res = state.trialResults[i];
-        if (res) {
-          dot.className += res.correct ? 'bg-emerald-400' : 'bg-rose-400';
-        } else if (state.inTrial && i === state.trialIndex - 1) {
-          dot.className += 'bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]';
-        } else {
-          dot.className += 'bg-zinc-800';
-        }
-      });
+      renderDots(
+        els.trialDotsContainer,
+        TRIALS_PER_GAME,
+        state.trialResults,
+        state.inTrial ? state.trialIndex - 1 : null,
+        'bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]',
+        (r) => r.correct
+      );
     }
 
     function setDayBtnsEnabled(enabled) {
@@ -1122,9 +1180,16 @@
       els.minYear.value = min;
       els.maxYear.value = max;
       state.monthFilter = els.monthFilter.value;
+      let ts = parseInt(els.trialSizeInput.value, 10);
+      if (isNaN(ts) || ts < 1) ts = 5;
+      if (ts > 50) ts = 50;
+      TRIALS_PER_GAME = ts;
+      els.trialSizeInput.value = ts;
       state.autoShowBreakdown = els.autoShowBreakdown.checked;
       els.settingsPanel.classList.add('hidden');
       resetDoomsdayIdle();
+      updateColorTrialProgress();
+      updateAngleTrialProgress();
     }
 
     els.startTrialBtn.addEventListener('click', startTrial);
@@ -1170,7 +1235,7 @@
 
     const cEls = {
       settingsPanel: document.getElementById('colorSettingsPanel'),
-      trialDots: Array.from(document.querySelectorAll('.color-trial-dot')),
+      trialDotsContainer: document.getElementById('colorTrialDots'),
       trialLabel: document.getElementById('colorTrialLabel'),
       summaryBox: document.getElementById('colorSummaryBox'),
       summaryScore: document.getElementById('colorSummaryScore'),
@@ -1297,17 +1362,14 @@
 
     function updateColorTrialProgress() {
       cEls.trialLabel.textContent = `Trial ${colorState.trialIndex} / ${TRIALS_PER_GAME}`;
-      cEls.trialDots.forEach((dot, i) => {
-        dot.className = 'color-trial-dot w-2 h-2 rounded-full transition-colors ';
-        const res = colorState.trialResults[i];
-        if (res) {
-          dot.className += res.ok ? 'bg-emerald-400' : 'bg-rose-400';
-        } else if (i === colorState.trialIndex - 1) {
-          dot.className += 'bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.6)]';
-        } else {
-          dot.className += 'bg-zinc-800';
-        }
-      });
+      renderDots(
+        cEls.trialDotsContainer,
+        TRIALS_PER_GAME,
+        colorState.trialResults,
+        colorState.trialIndex - 1,
+        'bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.6)]',
+        (r) => r.ok
+      );
     }
 
     function startColorTrial() {
@@ -1613,7 +1675,7 @@
 
     const aEls = {
       settingsPanel: document.getElementById('angleSettingsPanel'),
-      trialDots: Array.from(document.querySelectorAll('.angle-trial-dot')),
+      trialDotsContainer: document.getElementById('angleTrialDots'),
       trialLabel: document.getElementById('angleTrialLabel'),
       summaryBox: document.getElementById('angleSummaryBox'),
       summaryScore: document.getElementById('angleSummaryScore'),
@@ -1735,17 +1797,14 @@
 
     function updateAngleTrialProgress() {
       aEls.trialLabel.textContent = `Trial ${angleState.trialIndex} / ${TRIALS_PER_GAME}`;
-      aEls.trialDots.forEach((dot, i) => {
-        dot.className = 'angle-trial-dot w-2 h-2 rounded-full transition-colors ';
-        const res = angleState.trialResults[i];
-        if (res) {
-          dot.className += res.ok ? 'bg-emerald-400' : 'bg-rose-400';
-        } else if (i === angleState.trialIndex - 1) {
-          dot.className += 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]';
-        } else {
-          dot.className += 'bg-zinc-800';
-        }
-      });
+      renderDots(
+        aEls.trialDotsContainer,
+        TRIALS_PER_GAME,
+        angleState.trialResults,
+        angleState.trialIndex - 1,
+        'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]',
+        (r) => r.ok
+      );
     }
 
     function startAngleTrial() {

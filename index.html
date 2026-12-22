@@ -131,7 +131,7 @@
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
-      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.0</span>
+      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.1</span>
       <button id="toggleSettingsBtn" aria-label="Settings" title="Settings"
         class="w-9 h-9 flex items-center justify-center rounded-xl border border-zinc-800 bg-surface text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 active:scale-[0.96] transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -150,10 +150,11 @@
 
       <!-- Collapsible Settings Panel -->
       <section id="settingsPanel" class="hidden rounded-2xl border border-zinc-800/80 bg-surface p-4 sm:p-5 transition-all">
-        <div class="flex flex-col gap-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-col gap-3.5">
+          <!-- Row 1: Year range & presets -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex items-center gap-2">
-              <label for="minYear" class="text-xs font-medium text-zinc-400">Years</label>
+              <label for="minYear" class="w-12 text-xs font-medium text-zinc-400">Years</label>
               <input id="minYear" type="number" min="1583" max="9999" value="1700"
                 class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
               <span class="text-zinc-600 text-xs">to</span>
@@ -169,10 +170,11 @@
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-zinc-800/70">
+          <!-- Row 2: Month, Trials & Method -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-zinc-800/70">
             <div class="flex flex-wrap items-center gap-3">
               <div class="flex items-center gap-2">
-                <label for="monthFilter" class="text-xs font-medium text-zinc-400">Month</label>
+                <label for="monthFilter" class="w-12 text-xs font-medium text-zinc-400">Month</label>
                 <select id="monthFilter" class="px-2.5 py-1.5 text-xs rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer">
                   <option value="all">All Months</option>
                   <option value="0">January (leap check)</option>
@@ -196,12 +198,19 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-zinc-400">Method</span>
               <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-950 border border-zinc-800">
-                <button type="button" data-settings-method="beginner" class="settings-method-btn px-2 py-1 text-[11px] font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer transition-colors">Beg</button>
-                <button type="button" data-settings-method="intermediate" class="settings-method-btn px-2 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
-                <button type="button" data-settings-method="advanced" class="settings-method-btn px-2 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
+                <button type="button" data-settings-method="beginner" class="settings-method-btn px-2.5 py-1 text-[11px] font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer transition-colors">Beg</button>
+                <button type="button" data-settings-method="intermediate" class="settings-method-btn px-2.5 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
+                <button type="button" data-settings-method="advanced" class="settings-method-btn px-2.5 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
               </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Toggles & Apply -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-zinc-800/70">
+            <div class="flex flex-wrap items-center gap-4">
               <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
                 <input id="practiceModeToggle" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
                 Practice codes
@@ -210,10 +219,10 @@
                 <input id="autoShowBreakdown" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
                 Always expand breakdown
               </label>
-              <button id="applySettingsBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-colors cursor-pointer">
-                Apply
-              </button>
             </div>
+            <button id="applySettingsBtn" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-colors cursor-pointer">
+              Apply
+            </button>
           </div>
         </div>
       </section>

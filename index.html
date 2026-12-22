@@ -1003,13 +1003,13 @@
 
       if (state.breakdownMethod === 'intermediate') {
         const mCode = getMonthCode(monthIndex, leap);
-        els.dateDisplay.innerHTML = `<span class="relative inline-block">${monthName}<span class="${hintCls}">${mCode}</span></span> ${day}, ${cc}<span class="relative inline-block">${yy}<span class="${hintCls}">${yyCode}</span></span>`;
+        els.dateDisplay.innerHTML = `<span class="inline-block whitespace-nowrap"><span class="relative inline-block">${monthName}<span class="${hintCls}">${mCode}</span></span> ${day}, ${cc}<span class="relative inline-block">${yy}<span class="${hintCls}">${yyCode}</span></span></span>`;
         return;
       }
 
       // advanced mode: MMDD code under Month Day, YY code under last 2 digits
       const mmddCode = (getMonthCode(monthIndex, leap) + day) % 7;
-      els.dateDisplay.innerHTML = `<span class="relative inline-block">${monthName} ${day}<span class="${hintCls}">${mmddCode}</span></span>, ${cc}<span class="relative inline-block">${yy}<span class="${hintCls}">${yyCode}</span></span>`;
+      els.dateDisplay.innerHTML = `<span class="inline-block whitespace-nowrap"><span class="relative inline-block">${monthName} ${day}<span class="${hintCls}">${mmddCode}</span></span>, ${cc}<span class="relative inline-block">${yy}<span class="${hintCls}">${yyCode}</span></span></span>`;
     }
 
     function setBreakdownMethod(method) {

@@ -193,7 +193,11 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between sm:justify-end gap-4">
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-4">
+              <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                <input id="practiceModeToggle" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
+                Practice codes
+              </label>
               <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
                 <input id="autoShowBreakdown" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
                 Always expand breakdown
@@ -825,6 +829,7 @@
       maxYear: 2100,
       monthFilter: 'all',
       autoShowBreakdown: false,
+      practiceMode: false,
       breakdownMethod: 'beginner', // 'beginner' | 'intermediate' | 'advanced'
       currentDate: null,
       answered: false,
@@ -868,6 +873,7 @@
       maxYear: document.getElementById('maxYear'),
       monthFilter: document.getElementById('monthFilter'),
       trialSizeInput: document.getElementById('trialSizeInput'),
+      practiceModeToggle: document.getElementById('practiceModeToggle'),
       autoShowBreakdown: document.getElementById('autoShowBreakdown'),
       applySettingsBtn: document.getElementById('applySettingsBtn'),
       presetBtns: Array.from(document.querySelectorAll('.preset-btn')),
@@ -967,6 +973,43 @@
       </ul>`;
     }
 
+    function renderDateDisplay() {
+      if (!state.currentDate) {
+        els.dateDisplay.textContent = 'Ready';
+        return;
+      }
+      const { year, monthIndex, day, leap } = state.currentDate;
+      const monthName = MONTH_NAMES[monthIndex];
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const cc = Math.floor(year / 100);
+      const yy = pad2(year % 100);
+
+      if (!state.practiceMode || state.breakdownMethod === 'beginner') {
+        els.dateDisplay.textContent = `${monthName} ${day}, ${year}`;
+        return;
+      }
+
+      const yyCode = getYYCode(year % 100);
+      const codeCls = 'text-xs sm:text-sm font-mono font-semibold text-sky-400 mt-1 tabular-nums leading-none';
+
+      if (state.breakdownMethod === 'intermediate') {
+        const mCode = getMonthCode(monthIndex, leap);
+        els.dateDisplay.innerHTML = `<span class="inline-flex flex-wrap items-start justify-center gap-x-2 sm:gap-x-3">
+          <span class="inline-flex flex-col items-center"><span>${monthName}</span><span class="${codeCls}">${mCode}</span></span>
+          <span class="inline-flex flex-col items-center"><span>${day},</span><span class="text-xs sm:text-sm font-mono text-zinc-600 mt-1 leading-none">&nbsp;</span></span>
+          <span class="inline-flex items-start"><span>${cc}</span><span class="inline-flex flex-col items-center"><span>${yy}</span><span class="${codeCls}">${yyCode}</span></span></span>
+        </span>`;
+        return;
+      }
+
+      // advanced mode: MMDD code under Month Day, YY code under last 2 digits
+      const mmddCode = (getMonthCode(monthIndex, leap) + day) % 7;
+      els.dateDisplay.innerHTML = `<span class="inline-flex flex-wrap items-start justify-center gap-x-2 sm:gap-x-3">
+        <span class="inline-flex flex-col items-center"><span>${monthName} ${day},</span><span class="${codeCls}">${mmddCode}</span></span>
+        <span class="inline-flex items-start"><span>${cc}</span><span class="inline-flex flex-col items-center"><span>${yy}</span><span class="${codeCls}">${yyCode}</span></span></span>
+      </span>`;
+    }
+
     function setBreakdownMethod(method) {
       state.breakdownMethod = method;
       const map = [
@@ -982,6 +1025,7 @@
       if (state.currentDate) {
         const { year, monthIndex, day } = state.currentDate;
         els.breakdownContent.innerHTML = computeBreakdown(year, monthIndex, day);
+        renderDateDisplay();
       }
     }
 
@@ -1089,7 +1133,7 @@
 
       els.dateDisplay.classList.remove('animate-pop');
       void els.dateDisplay.offsetWidth;
-      els.dateDisplay.textContent = `${MONTH_NAMES[monthIndex]} ${day}, ${year}`;
+      renderDateDisplay();
       els.dateDisplay.classList.add('animate-pop');
 
       els.feedbackArea.classList.add('hidden');
@@ -1205,9 +1249,14 @@
       if (ts > 50) ts = 50;
       TRIALS_PER_GAME = ts;
       els.trialSizeInput.value = ts;
+      state.practiceMode = els.practiceModeToggle.checked;
       state.autoShowBreakdown = els.autoShowBreakdown.checked;
       els.settingsPanel.classList.add('hidden');
-      resetDoomsdayIdle();
+      if (state.inTrial && !state.trialDone) {
+        renderDateDisplay();
+      } else {
+        resetDoomsdayIdle();
+      }
       updateColorTrialProgress();
       updateAngleTrialProgress();
     }

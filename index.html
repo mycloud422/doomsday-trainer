@@ -271,6 +271,7 @@
               <div class="inline-flex items-center gap-0.5 p-0.5 rounded-md bg-zinc-900 border border-zinc-800">
                 <button id="methodBegBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded bg-zinc-700 text-zinc-100 cursor-pointer transition-colors">Beg</button>
                 <button id="methodIntBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
+                <button id="methodAdvBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
               </div>
             </div>
             <div id="breakdownContent">—</div>
@@ -824,7 +825,7 @@
       maxYear: 2100,
       monthFilter: 'all',
       autoShowBreakdown: false,
-      breakdownMethod: 'beginner', // 'beginner' | 'intermediate'
+      breakdownMethod: 'beginner', // 'beginner' | 'intermediate' | 'advanced'
       currentDate: null,
       answered: false,
       inTrial: false,
@@ -856,6 +857,7 @@
       breakdownContent: document.getElementById('breakdownContent'),
       methodBegBtn: document.getElementById('methodBegBtn'),
       methodIntBtn: document.getElementById('methodIntBtn'),
+      methodAdvBtn: document.getElementById('methodAdvBtn'),
       toggleBreakdownBtn: document.getElementById('toggleBreakdownBtn'),
       breakdownToggleLabel: document.getElementById('breakdownToggleLabel'),
       breakdownChevron: document.getElementById('breakdownChevron'),
@@ -915,6 +917,21 @@
       const pad2 = (n) => String(n).padStart(2, '0');
       const mm = pad2(monthIndex + 1);
 
+      if (state.breakdownMethod === 'advanced') {
+        const mmddCode = (getMonthCode(monthIndex, leap) + day) % 7;
+        const cCode = getCenturyCodeInt(year);
+        const yyCode = getYYCode(y);
+        const totalSum = mmddCode + cCode + yyCode;
+        const target = ((totalSum % 7) + 7) % 7;
+
+        return `<ul class="space-y-1">
+          <li><span class="text-zinc-500">• MMDD:</span> ${mmddCode}</li>
+          <li><span class="text-zinc-500">• C:</span> ${cCode}</li>
+          <li><span class="text-zinc-500">• YY:</span> ${yyCode}</li>
+          <li><span class="text-zinc-500">• sum:</span> ${mmddCode}+${cCode}+${yyCode} = ${totalSum} ≡ ${target} (mod 7) = <span class="text-emerald-400">${DAY_SHORT[target]}</span></li>
+        </ul>`;
+      }
+
       if (state.breakdownMethod === 'intermediate') {
         const mCode = getMonthCode(monthIndex, leap);
         const cCode = getCenturyCodeInt(year);
@@ -952,13 +969,16 @@
 
     function setBreakdownMethod(method) {
       state.breakdownMethod = method;
-      const isBeg = method === 'beginner';
-      els.methodBegBtn.classList.toggle('bg-zinc-700', isBeg);
-      els.methodBegBtn.classList.toggle('text-zinc-100', isBeg);
-      els.methodBegBtn.classList.toggle('text-zinc-400', !isBeg);
-      els.methodIntBtn.classList.toggle('bg-zinc-700', !isBeg);
-      els.methodIntBtn.classList.toggle('text-zinc-100', !isBeg);
-      els.methodIntBtn.classList.toggle('text-zinc-400', isBeg);
+      const map = [
+        [els.methodBegBtn, method === 'beginner'],
+        [els.methodIntBtn, method === 'intermediate'],
+        [els.methodAdvBtn, method === 'advanced'],
+      ];
+      map.forEach(([btn, active]) => {
+        btn.classList.toggle('bg-zinc-700', active);
+        btn.classList.toggle('text-zinc-100', active);
+        btn.classList.toggle('text-zinc-400', !active);
+      });
       if (state.currentDate) {
         const { year, monthIndex, day } = state.currentDate;
         els.breakdownContent.innerHTML = computeBreakdown(year, monthIndex, day);
@@ -1205,6 +1225,7 @@
     });
     els.methodBegBtn.addEventListener('click', () => setBreakdownMethod('beginner'));
     els.methodIntBtn.addEventListener('click', () => setBreakdownMethod('intermediate'));
+    els.methodAdvBtn.addEventListener('click', () => setBreakdownMethod('advanced'));
     els.applySettingsBtn.addEventListener('click', applySettings);
     els.presetBtns.forEach(btn => {
       btn.addEventListener('click', () => {

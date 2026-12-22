@@ -253,7 +253,7 @@
           0.000s
         </div>
 
-        <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 pb-6 min-h-[68px] sm:min-h-[84px] flex items-center justify-center animate-pop">
+        <div id="dateDisplay" class="w-full text-[clamp(1.6rem,7.2vw,3.75rem)] font-bold tracking-tight text-zinc-100 whitespace-nowrap pb-6 min-h-[68px] sm:min-h-[84px] flex items-center justify-center animate-pop">
           Ready
         </div>
 
@@ -994,7 +994,7 @@
       const yy = pad2(year % 100);
 
       if (!state.practiceMode || state.breakdownMethod === 'beginner') {
-        els.dateDisplay.textContent = `${monthName} ${day}, ${year}`;
+        els.dateDisplay.innerHTML = `<span class="inline-block whitespace-nowrap">${monthName} ${day}, ${year}</span>`;
         return;
       }
 

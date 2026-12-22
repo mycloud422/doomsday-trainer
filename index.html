@@ -131,7 +131,7 @@
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
-      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.1</span>
+      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.2</span>
       <button id="toggleSettingsBtn" aria-label="Settings" title="Settings"
         class="w-9 h-9 flex items-center justify-center rounded-xl border border-zinc-800 bg-surface text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 active:scale-[0.96] transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -147,85 +147,6 @@
 
     <!-- ==================== DOOMSDAY VIEW ==================== -->
     <div id="viewDoomsday" class="game-view flex flex-col gap-6">
-
-      <!-- Collapsible Settings Panel -->
-      <section id="settingsPanel" class="hidden rounded-2xl border border-zinc-800/80 bg-surface p-4 sm:p-5 transition-all">
-        <div class="flex flex-col gap-3.5">
-          <!-- Row 1: Year range & presets -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2">
-              <label for="minYear" class="w-12 text-xs font-medium text-zinc-400">Years</label>
-              <input id="minYear" type="number" min="1583" max="9999" value="1700"
-                class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
-              <span class="text-zinc-600 text-xs">to</span>
-              <input id="maxYear" type="number" min="1583" max="9999" value="2100"
-                class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
-            </div>
-
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button data-preset="1900-2099" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1900–2099</button>
-              <button data-preset="2000-2026" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">2000–2026</button>
-              <button data-preset="1600-2400" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1600–2400</button>
-              <button data-preset="1700-2100" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1700–2100</button>
-            </div>
-          </div>
-
-          <!-- Row 2: Month, Trials & Method -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-zinc-800/70">
-            <div class="flex flex-wrap items-center gap-3">
-              <div class="flex items-center gap-2">
-                <label for="monthFilter" class="w-12 text-xs font-medium text-zinc-400">Month</label>
-                <select id="monthFilter" class="px-2.5 py-1.5 text-xs rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer">
-                  <option value="all">All Months</option>
-                  <option value="0">January (leap check)</option>
-                  <option value="1">February (leap check)</option>
-                  <option value="2">March</option>
-                  <option value="3">April</option>
-                  <option value="4">May</option>
-                  <option value="5">June</option>
-                  <option value="6">July</option>
-                  <option value="7">August</option>
-                  <option value="8">September</option>
-                  <option value="9">October</option>
-                  <option value="10">November</option>
-                  <option value="11">December</option>
-                </select>
-              </div>
-              <div class="flex items-center gap-2">
-                <label for="trialSizeInput" class="text-xs font-medium text-zinc-400">Trials</label>
-                <input id="trialSizeInput" type="number" min="1" max="50" value="5"
-                  class="w-14 px-2 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500 text-center" />
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-medium text-zinc-400">Method</span>
-              <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-950 border border-zinc-800">
-                <button type="button" data-settings-method="beginner" class="settings-method-btn px-2.5 py-1 text-[11px] font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer transition-colors">Beg</button>
-                <button type="button" data-settings-method="intermediate" class="settings-method-btn px-2.5 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
-                <button type="button" data-settings-method="advanced" class="settings-method-btn px-2.5 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Row 3: Toggles & Apply -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-zinc-800/70">
-            <div class="flex flex-wrap items-center gap-4">
-              <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
-                <input id="practiceModeToggle" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
-                Practice codes
-              </label>
-              <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
-                <input id="autoShowBreakdown" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
-                Always expand breakdown
-              </label>
-            </div>
-            <button id="applySettingsBtn" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-colors cursor-pointer">
-              Apply
-            </button>
-          </div>
-        </div>
-      </section>
 
       <!-- Stats Row -->
       <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
@@ -359,28 +280,6 @@
 
     <!-- ==================== COLOR GUESSER VIEW ==================== -->
     <div id="viewColor" class="game-view hidden flex flex-col gap-6">
-
-      <!-- Color Settings Panel -->
-      <section id="colorSettingsPanel" class="hidden rounded-2xl border border-zinc-800/80 bg-surface p-4 sm:p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-2.5">
-            <span class="text-xs font-medium text-zinc-400">Format</span>
-            <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
-              <button data-color-fmt="hex" class="color-fmt-btn px-2.5 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">HEX</button>
-              <button data-color-fmt="rgb" class="color-fmt-btn px-2.5 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">RGB</button>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2.5">
-            <span class="text-xs font-medium text-zinc-400">Difficulty</span>
-            <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
-              <button data-color-diff="easy" class="color-diff-btn px-2.5 py-1 text-xs rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">Easy</button>
-              <button data-color-diff="medium" class="color-diff-btn px-2.5 py-1 text-xs rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">Medium</button>
-              <button data-color-diff="hard" class="color-diff-btn px-2.5 py-1 text-xs rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">Hard</button>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- Color Stats Row -->
       <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
@@ -522,30 +421,6 @@
 
     <!-- ==================== ANGLE APPROXIMATION VIEW ==================== -->
     <div id="viewAngle" class="game-view hidden flex flex-col gap-6">
-
-      <!-- Angle Settings Panel -->
-      <section id="angleSettingsPanel" class="hidden rounded-2xl border border-zinc-800/80 bg-surface p-4 sm:p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-2.5">
-            <span class="text-xs font-medium text-zinc-400">Range</span>
-            <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
-              <button data-angle-range="180" class="angle-range-btn px-2.5 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">0–180°</button>
-              <button data-angle-range="360" class="angle-range-btn px-2.5 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">0–360°</button>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-4">
-            <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
-              <input id="angleRandomRot" type="checkbox" checked class="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0" />
-              Random rotation
-            </label>
-            <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
-              <input id="angleShowGuides" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0" />
-              Show guides
-            </label>
-          </div>
-        </div>
-      </section>
 
       <!-- Angle Stats Row -->
       <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
@@ -702,6 +577,144 @@
     Keys <span class="text-zinc-400">0–6</span> to answer &nbsp;•&nbsp; <span class="text-zinc-400">Space</span> / <span class="text-zinc-400">Enter</span> for next date
   </footer>
 
+  <!-- Settings Modal Popup -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div id="settingsModalCard" class="w-full max-w-lg rounded-2xl border border-zinc-800 bg-surface shadow-2xl overflow-hidden animate-pop">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800/80">
+        <h2 id="settingsModalTitle" class="text-xs font-semibold uppercase tracking-wider text-zinc-200">Settings</h2>
+        <button id="closeSettingsBtn" type="button" aria-label="Close settings"
+          class="w-7 h-7 flex items-center justify-center rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5">
+        <!-- Doomsday Settings -->
+        <section id="settingsPanel" class="hidden">
+          <div class="flex flex-col gap-4">
+            <!-- Row 1: Year range & presets -->
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center gap-2">
+                <label for="minYear" class="w-12 text-xs font-medium text-zinc-400">Years</label>
+                <input id="minYear" type="number" min="1583" max="9999" value="1700"
+                  class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
+                <span class="text-zinc-600 text-xs">to</span>
+                <input id="maxYear" type="number" min="1583" max="9999" value="2100"
+                  class="w-20 px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500" />
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 pl-14">
+                <button data-preset="1900-2099" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1900–2099</button>
+                <button data-preset="2000-2026" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">2000–2026</button>
+                <button data-preset="1600-2400" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1600–2400</button>
+                <button data-preset="1700-2100" class="preset-btn px-2.5 py-1 text-[11px] font-mono rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors cursor-pointer">1700–2100</button>
+              </div>
+            </div>
+
+            <!-- Row 2: Month & Trials -->
+            <div class="flex flex-wrap items-center gap-3 pt-3.5 border-t border-zinc-800/70">
+              <div class="flex items-center gap-2">
+                <label for="monthFilter" class="w-12 text-xs font-medium text-zinc-400">Month</label>
+                <select id="monthFilter" class="px-2.5 py-1.5 text-xs rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-sky-500 cursor-pointer">
+                  <option value="all">All Months</option>
+                  <option value="0">January (leap check)</option>
+                  <option value="1">February (leap check)</option>
+                  <option value="2">March</option>
+                  <option value="3">April</option>
+                  <option value="4">May</option>
+                  <option value="5">June</option>
+                  <option value="6">July</option>
+                  <option value="7">August</option>
+                  <option value="8">September</option>
+                  <option value="9">October</option>
+                  <option value="10">November</option>
+                  <option value="11">December</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="trialSizeInput" class="text-xs font-medium text-zinc-400">Trials</label>
+                <input id="trialSizeInput" type="number" min="1" max="50" value="5"
+                  class="w-14 px-2 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-sky-500 text-center" />
+              </div>
+            </div>
+
+            <!-- Row 3: Method -->
+            <div class="flex items-center gap-2 pt-3.5 border-t border-zinc-800/70">
+              <span class="w-12 text-xs font-medium text-zinc-400">Method</span>
+              <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-950 border border-zinc-800">
+                <button type="button" data-settings-method="beginner" class="settings-method-btn px-3 py-1 text-[11px] font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer transition-colors">Beg</button>
+                <button type="button" data-settings-method="intermediate" class="settings-method-btn px-3 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
+                <button type="button" data-settings-method="advanced" class="settings-method-btn px-3 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
+              </div>
+            </div>
+
+            <!-- Row 4: Toggles & Apply -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-zinc-800/70">
+              <div class="flex flex-wrap items-center gap-4">
+                <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                  <input id="practiceModeToggle" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
+                  Practice codes
+                </label>
+                <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                  <input id="autoShowBreakdown" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
+                  Always expand breakdown
+                </label>
+              </div>
+              <button id="applySettingsBtn" class="px-4 py-1.5 text-xs font-medium rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-colors cursor-pointer">
+                Apply
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Color Settings -->
+        <section id="colorSettingsPanel" class="hidden">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-zinc-400">Format</span>
+              <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
+                <button data-color-fmt="hex" class="color-fmt-btn px-3 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">HEX</button>
+                <button data-color-fmt="rgb" class="color-fmt-btn px-3 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">RGB</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-3.5 border-t border-zinc-800/70">
+              <span class="text-xs font-medium text-zinc-400">Difficulty</span>
+              <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
+                <button data-color-diff="easy" class="color-diff-btn px-3 py-1 text-xs rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">Easy</button>
+                <button data-color-diff="medium" class="color-diff-btn px-3 py-1 text-xs rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">Medium</button>
+                <button data-color-diff="hard" class="color-diff-btn px-3 py-1 text-xs rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">Hard</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Angle Settings -->
+        <section id="angleSettingsPanel" class="hidden">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-zinc-400">Range</span>
+              <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
+                <button data-angle-range="180" class="angle-range-btn px-3 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">0–180°</button>
+                <button data-angle-range="360" class="angle-range-btn px-3 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">0–360°</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-5 pt-3.5 border-t border-zinc-800/70">
+              <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                <input id="angleRandomRot" type="checkbox" checked class="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0" />
+                Random rotation
+              </label>
+              <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                <input id="angleShowGuides" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0" />
+                Show guides
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // SHARED TAB / NAVIGATION STATE
@@ -732,6 +745,9 @@
       appFooter: document.getElementById('appFooter'),
       tabBtns: Array.from(document.querySelectorAll('.tab-btn')),
       toggleSettingsBtn: document.getElementById('toggleSettingsBtn'),
+      settingsModal: document.getElementById('settingsModal'),
+      settingsModalTitle: document.getElementById('settingsModalTitle'),
+      closeSettingsBtn: document.getElementById('closeSettingsBtn'),
       resetIconBtns: Array.from(document.querySelectorAll('.reset-icon-btn')),
       views: {
         doomsday: document.getElementById('viewDoomsday'),
@@ -771,14 +787,22 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    navEls.toggleSettingsBtn.addEventListener('click', () => {
-      if (activeTab === 'doomsday') {
-        els.settingsPanel.classList.toggle('hidden');
-      } else if (activeTab === 'color') {
-        cEls.settingsPanel.classList.toggle('hidden');
-      } else {
-        aEls.settingsPanel.classList.toggle('hidden');
-      }
+    function openSettingsModal() {
+      els.settingsPanel.classList.toggle('hidden', activeTab !== 'doomsday');
+      cEls.settingsPanel.classList.toggle('hidden', activeTab !== 'color');
+      aEls.settingsPanel.classList.toggle('hidden', activeTab !== 'angle');
+      navEls.settingsModalTitle.textContent = `${tabMeta[activeTab].title} Settings`;
+      navEls.settingsModal.classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      navEls.settingsModal.classList.add('hidden');
+    }
+
+    navEls.toggleSettingsBtn.addEventListener('click', openSettingsModal);
+    navEls.closeSettingsBtn.addEventListener('click', closeSettingsModal);
+    navEls.settingsModal.addEventListener('click', (e) => {
+      if (e.target === navEls.settingsModal) closeSettingsModal();
     });
 
     function resetGame(game) {
@@ -1271,7 +1295,7 @@
       els.trialSizeInput.value = ts;
       state.practiceMode = els.practiceModeToggle.checked;
       state.autoShowBreakdown = els.autoShowBreakdown.checked;
-      els.settingsPanel.classList.add('hidden');
+      closeSettingsModal();
       if (state.inTrial && !state.trialDone) {
         renderDateDisplay();
       } else {
@@ -2095,6 +2119,11 @@
     // GLOBAL KEYBOARD SHORTCUTS
     // =========================================================================
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !navEls.settingsModal.classList.contains('hidden')) {
+        e.preventDefault();
+        closeSettingsModal();
+        return;
+      }
       const tag = e.target.tagName;
 
       // Allow Enter inside Angle number input & Color hex input to submit/advance

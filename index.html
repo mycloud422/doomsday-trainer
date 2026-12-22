@@ -29,8 +29,28 @@
     }
   </script>
   <style>
+    html {
+      color-scheme: dark;
+    }
+
     html, body, button, a, input, select {
       touch-action: manipulation;
+    }
+
+    /* Hide ALL number input up/down spinner arrows globally */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    /* Theme checkboxes */
+    input[type="checkbox"] {
+      accent-color: #38bdf8;
     }
 
     body {
@@ -131,7 +151,7 @@
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
-      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.3</span>
+      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.4</span>
       <button id="toggleSettingsBtn" aria-label="Settings" title="Settings"
         class="w-9 h-9 flex items-center justify-center rounded-xl border border-zinc-800 bg-surface text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 active:scale-[0.96] transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -634,23 +654,17 @@
               </div>
             </div>
 
-            <!-- Row 3: Method -->
-            <div class="flex items-center gap-2 pt-3.5 border-t border-zinc-800/70">
-              <span class="w-12 text-xs font-medium text-zinc-400">Method</span>
-              <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-950 border border-zinc-800">
-                <button type="button" data-settings-method="beginner" class="settings-method-btn px-3 py-1 text-[11px] font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer transition-colors">Beg</button>
-                <button type="button" data-settings-method="intermediate" class="settings-method-btn px-3 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
-                <button type="button" data-settings-method="advanced" class="settings-method-btn px-3 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
-              </div>
-            </div>
-
-            <!-- Row 4: Toggles & Apply -->
+            <!-- Row 3: Practice Codes + Always expand breakdown + Apply -->
             <div class="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-zinc-800/70">
               <div class="flex flex-wrap items-center gap-4">
-                <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
-                  <input id="practiceModeToggle" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
-                  Practice codes
-                </label>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-medium text-zinc-400">Codes</span>
+                  <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-950 border border-zinc-800">
+                    <button type="button" data-code-mode="none" class="code-mode-btn px-2.5 py-1 text-[11px] font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer transition-colors">None</button>
+                    <button type="button" data-code-mode="intermediate" class="code-mode-btn px-2.5 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
+                    <button type="button" data-code-mode="advanced" class="code-mode-btn px-2.5 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
+                  </div>
+                </div>
                 <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
                   <input id="autoShowBreakdown" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
                   Always expand breakdown
@@ -866,7 +880,7 @@
       maxYear: 2100,
       monthFilter: 'all',
       autoShowBreakdown: false,
-      practiceMode: false,
+      codeMode: 'none', // 'none' | 'intermediate' | 'advanced'
       breakdownMethod: 'beginner', // 'beginner' | 'intermediate' | 'advanced'
       currentDate: null,
       answered: false,
@@ -900,7 +914,7 @@
       methodBegBtn: document.getElementById('methodBegBtn'),
       methodIntBtn: document.getElementById('methodIntBtn'),
       methodAdvBtn: document.getElementById('methodAdvBtn'),
-      settingsMethodBtns: Array.from(document.querySelectorAll('.settings-method-btn')),
+      codeModeBtns: Array.from(document.querySelectorAll('.code-mode-btn')),
       toggleBreakdownBtn: document.getElementById('toggleBreakdownBtn'),
       breakdownToggleLabel: document.getElementById('breakdownToggleLabel'),
       breakdownChevron: document.getElementById('breakdownChevron'),
@@ -912,7 +926,6 @@
       maxYear: document.getElementById('maxYear'),
       monthFilter: document.getElementById('monthFilter'),
       trialSizeInput: document.getElementById('trialSizeInput'),
-      practiceModeToggle: document.getElementById('practiceModeToggle'),
       autoShowBreakdown: document.getElementById('autoShowBreakdown'),
       applySettingsBtn: document.getElementById('applySettingsBtn'),
       presetBtns: Array.from(document.querySelectorAll('.preset-btn')),
@@ -1023,7 +1036,7 @@
       const cc = Math.floor(year / 100);
       const yy = pad2(year % 100);
 
-      if (!state.practiceMode || state.breakdownMethod === 'beginner') {
+      if (state.codeMode === 'none') {
         els.dateDisplay.innerHTML = `<span class="inline-block whitespace-nowrap">${monthName} ${day}, ${year}</span>`;
         return;
       }
@@ -1031,7 +1044,7 @@
       const yyCode = getYYCode(year % 100);
       const hintCls = 'absolute top-full left-1/2 -translate-x-1/2 pt-1.5 text-xs sm:text-sm font-mono font-semibold text-sky-400 tabular-nums leading-none whitespace-nowrap pointer-events-none';
 
-      if (state.breakdownMethod === 'intermediate') {
+      if (state.codeMode === 'intermediate') {
         const mCode = getMonthCode(monthIndex, leap);
         els.dateDisplay.innerHTML = `<span class="inline-block whitespace-nowrap"><span class="relative inline-block">${monthName}<span class="${hintCls}">${mCode}</span></span> ${day}, ${cc}<span class="relative inline-block">${yy}<span class="${hintCls}">${yyCode}</span></span></span>`;
         return;
@@ -1040,6 +1053,17 @@
       // advanced mode: MMDD code under Month Day, YY code under last 2 digits
       const mmddCode = (getMonthCode(monthIndex, leap) + day) % 7;
       els.dateDisplay.innerHTML = `<span class="inline-block whitespace-nowrap"><span class="relative inline-block">${monthName} ${day}<span class="${hintCls}">${mmddCode}</span></span>, ${cc}<span class="relative inline-block">${yy}<span class="${hintCls}">${yyCode}</span></span></span>`;
+    }
+
+    function setCodeMode(mode) {
+      state.codeMode = mode;
+      els.codeModeBtns.forEach(btn => {
+        const active = btn.dataset.codeMode === mode;
+        btn.classList.toggle('bg-zinc-800', active);
+        btn.classList.toggle('text-zinc-100', active);
+        btn.classList.toggle('text-zinc-400', !active);
+      });
+      renderDateDisplay();
     }
 
     function setBreakdownMethod(method) {
@@ -1054,16 +1078,9 @@
         btn.classList.toggle('text-zinc-100', active);
         btn.classList.toggle('text-zinc-400', !active);
       });
-      els.settingsMethodBtns.forEach(btn => {
-        const active = btn.dataset.settingsMethod === method;
-        btn.classList.toggle('bg-zinc-800', active);
-        btn.classList.toggle('text-zinc-100', active);
-        btn.classList.toggle('text-zinc-400', !active);
-      });
       if (state.currentDate) {
         const { year, monthIndex, day } = state.currentDate;
         els.breakdownContent.innerHTML = computeBreakdown(year, monthIndex, day);
-        renderDateDisplay();
       }
     }
 
@@ -1288,7 +1305,6 @@
       if (ts > 50) ts = 50;
       TRIALS_PER_GAME = ts;
       els.trialSizeInput.value = ts;
-      state.practiceMode = els.practiceModeToggle.checked;
       state.autoShowBreakdown = els.autoShowBreakdown.checked;
       closeSettingsModal();
       if (state.inTrial && !state.trialDone) {
@@ -1314,8 +1330,8 @@
     els.methodBegBtn.addEventListener('click', () => setBreakdownMethod('beginner'));
     els.methodIntBtn.addEventListener('click', () => setBreakdownMethod('intermediate'));
     els.methodAdvBtn.addEventListener('click', () => setBreakdownMethod('advanced'));
-    els.settingsMethodBtns.forEach(btn => {
-      btn.addEventListener('click', () => setBreakdownMethod(btn.dataset.settingsMethod));
+    els.codeModeBtns.forEach(btn => {
+      btn.addEventListener('click', () => setCodeMode(btn.dataset.codeMode));
     });
     els.applySettingsBtn.addEventListener('click', applySettings);
     els.presetBtns.forEach(btn => {

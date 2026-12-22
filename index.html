@@ -140,7 +140,7 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-1 w-full max-w-3xl mx-auto px-4 flex flex-col justify-center gap-6 py-4">
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 flex flex-col justify-start gap-4 sm:gap-5 pt-2 sm:pt-6 pb-4">
 
     <!-- ==================== DOOMSDAY VIEW ==================== -->
     <div id="viewDoomsday" class="game-view flex flex-col gap-6">
@@ -236,9 +236,9 @@
       </section>
 
       <!-- Main Date Card -->
-      <section class="rounded-2xl border border-zinc-800/90 bg-surface p-6 sm:p-10 flex flex-col items-center justify-center text-center relative overflow-hidden">
+      <section class="rounded-2xl border border-zinc-800/90 bg-surface px-4 sm:px-10 pt-6 sm:pt-9 pb-5 sm:pb-7 flex flex-col items-center justify-start text-center relative overflow-hidden">
         <!-- Trial Progress -->
-        <div class="flex items-center gap-3 mb-4">
+        <div class="flex items-center gap-3 mb-4 h-4">
           <div id="trialDots" class="flex items-center gap-1.5">
             <span class="trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
             <span class="trial-dot w-2 h-2 rounded-full bg-zinc-800 transition-colors"></span>
@@ -249,69 +249,72 @@
           <span id="trialLabel" class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">Trial 0 / 5</span>
         </div>
 
-        <div id="timerDisplay" class="font-mono text-2xl sm:text-3xl font-medium tracking-tight text-zinc-400 tabular-nums mb-4">
+        <div id="timerDisplay" class="font-mono text-2xl sm:text-3xl font-medium tracking-tight text-zinc-400 tabular-nums mb-4 h-9 flex items-center justify-center">
           0.000s
         </div>
 
-        <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 pb-5 animate-pop">
+        <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 pb-6 min-h-[68px] sm:min-h-[84px] flex items-center justify-center animate-pop">
           Ready
         </div>
 
-        <!-- Start Button (shown before a trial begins) -->
-        <div id="startArea" class="mt-7">
-          <button id="startTrialBtn" class="px-7 py-3 rounded-xl bg-sky-500 text-zinc-950 text-sm font-semibold hover:bg-sky-400 active:scale-[0.98] transition-all cursor-pointer shadow-[0_0_24px_rgba(56,189,248,0.22)]">
-            Start Trial <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-70">[Space / Enter]</span>
-          </button>
-        </div>
-
-        <div id="feedbackArea" class="hidden w-full mt-5 pt-4 border-t border-zinc-800/80 flex flex-col items-center gap-3 animate-pop">
-          <span id="feedbackStatus" class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full"></span>
-
-          <button id="toggleBreakdownBtn" class="text-xs font-medium text-zinc-400 hover:text-sky-400 transition-colors cursor-pointer flex items-center gap-1">
-            <span id="breakdownToggleLabel">Show breakdown</span>
-            <svg id="breakdownChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-
-          <div id="breakdownBox" class="hidden w-fit max-w-full overflow-x-auto rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 sm:px-5 py-3 font-mono text-[11px] sm:text-sm text-zinc-300 text-left leading-relaxed whitespace-nowrap">
-            <div class="flex items-center justify-between gap-6 mb-2 pb-1.5 border-b border-zinc-800/70">
-              <span class="text-[10px] uppercase tracking-wider text-zinc-500">Breakdown</span>
-              <div class="inline-flex items-center gap-0.5 p-0.5 rounded-md bg-zinc-900 border border-zinc-800">
-                <button id="methodBegBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded bg-zinc-700 text-zinc-100 cursor-pointer transition-colors">Beg</button>
-                <button id="methodIntBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
-                <button id="methodAdvBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
-              </div>
-            </div>
-            <div id="breakdownContent">—</div>
-          </div>
-
-          <!-- Summary box (shown after 5th trial) -->
-          <div id="trialSummaryBox" class="hidden w-full max-w-md grid grid-cols-3 gap-2 pt-1">
-            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5">
-              <span class="text-[10px] font-mono uppercase text-zinc-500">Score</span>
-              <span id="summaryScore" class="text-base font-mono font-semibold text-zinc-100">0/5</span>
-            </div>
-            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5">
-              <span class="text-[10px] font-mono uppercase text-zinc-500">Avg</span>
-              <span id="summaryAvg" class="text-base font-mono font-semibold text-zinc-100">—</span>
-            </div>
-            <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5">
-              <span class="text-[10px] font-mono uppercase text-zinc-500">Total</span>
-              <span id="summaryTotal" class="text-base font-mono font-semibold text-sky-400">—</span>
-            </div>
-          </div>
-
-          <div class="mt-1 flex items-center justify-center gap-2">
-            <button id="nextBtn" class="px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-              Next Date <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+        <!-- Fixed-height lower slot so Start / Answer / Next never jiggle the card or day buttons -->
+        <div class="w-full min-h-[215px] sm:min-h-[225px] flex flex-col items-center justify-start pt-4 border-t border-zinc-800/80">
+          <!-- Start Button (shown before a trial begins) -->
+          <div id="startArea" class="pt-6">
+            <button id="startTrialBtn" class="px-7 py-3 rounded-xl bg-sky-500 text-zinc-950 text-sm font-semibold hover:bg-sky-400 active:scale-[0.98] transition-all cursor-pointer shadow-[0_0_24px_rgba(56,189,248,0.22)]">
+              Start Trial <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-70">[Space / Enter]</span>
             </button>
-            <button type="button" data-reset-game="doomsday" aria-label="Reset stats" title="Reset"
-              class="reset-icon-btn w-10 h-10 flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 active:scale-[0.96] transition-all cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </div>
+
+          <div id="feedbackArea" class="hidden w-full flex flex-col items-center gap-3 animate-pop">
+            <span id="feedbackStatus" class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full"></span>
+
+            <button id="toggleBreakdownBtn" class="text-xs font-medium text-zinc-400 hover:text-sky-400 transition-colors cursor-pointer flex items-center gap-1">
+              <span id="breakdownToggleLabel">Show breakdown</span>
+              <svg id="breakdownChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
               </svg>
             </button>
+
+            <div id="breakdownBox" class="hidden w-fit max-w-full overflow-x-auto rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 sm:px-5 py-3 font-mono text-[11px] sm:text-sm text-zinc-300 text-left leading-relaxed whitespace-nowrap">
+              <div class="flex items-center justify-between gap-6 mb-2 pb-1.5 border-b border-zinc-800/70">
+                <span class="text-[10px] uppercase tracking-wider text-zinc-500">Breakdown</span>
+                <div class="inline-flex items-center gap-0.5 p-0.5 rounded-md bg-zinc-900 border border-zinc-800">
+                  <button id="methodBegBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded bg-zinc-700 text-zinc-100 cursor-pointer transition-colors">Beg</button>
+                  <button id="methodIntBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
+                  <button id="methodAdvBtn" type="button" class="breakdown-method-btn px-2 py-0.5 text-[10px] font-mono rounded text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
+                </div>
+              </div>
+              <div id="breakdownContent">—</div>
+            </div>
+
+            <!-- Summary box (shown after 5th trial) -->
+            <div id="trialSummaryBox" class="hidden w-full max-w-md grid grid-cols-3 gap-2 pt-1">
+              <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="text-[10px] font-mono uppercase text-zinc-500">Score</span>
+                <span id="summaryScore" class="text-base font-mono font-semibold text-zinc-100">0/5</span>
+              </div>
+              <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="text-[10px] font-mono uppercase text-zinc-500">Avg</span>
+                <span id="summaryAvg" class="text-base font-mono font-semibold text-zinc-100">—</span>
+              </div>
+              <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5 flex flex-col gap-0.5">
+                <span class="text-[10px] font-mono uppercase text-zinc-500">Total</span>
+                <span id="summaryTotal" class="text-base font-mono font-semibold text-sky-400">—</span>
+              </div>
+            </div>
+
+            <div class="mt-1 flex items-center justify-center gap-2">
+              <button id="nextBtn" class="px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+                Next Date <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+              </button>
+              <button type="button" data-reset-game="doomsday" aria-label="Reset stats" title="Reset"
+                class="reset-icon-btn w-10 h-10 flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 active:scale-[0.96] transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </section>

@@ -193,7 +193,12 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-4">
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3">
+              <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-950 border border-zinc-800">
+                <button type="button" data-settings-method="beginner" class="settings-method-btn px-2 py-1 text-[11px] font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer transition-colors">Beg</button>
+                <button type="button" data-settings-method="intermediate" class="settings-method-btn px-2 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Int</button>
+                <button type="button" data-settings-method="advanced" class="settings-method-btn px-2 py-1 text-[11px] font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer transition-colors">Adv</button>
+              </div>
               <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
                 <input id="practiceModeToggle" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-sky-500 focus:ring-0" />
                 Practice codes
@@ -248,7 +253,7 @@
           0.000s
         </div>
 
-        <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 animate-pop">
+        <div id="dateDisplay" class="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 pb-5 animate-pop">
           Ready
         </div>
 
@@ -863,6 +868,7 @@
       methodBegBtn: document.getElementById('methodBegBtn'),
       methodIntBtn: document.getElementById('methodIntBtn'),
       methodAdvBtn: document.getElementById('methodAdvBtn'),
+      settingsMethodBtns: Array.from(document.querySelectorAll('.settings-method-btn')),
       toggleBreakdownBtn: document.getElementById('toggleBreakdownBtn'),
       breakdownToggleLabel: document.getElementById('breakdownToggleLabel'),
       breakdownChevron: document.getElementById('breakdownChevron'),
@@ -990,24 +996,17 @@
       }
 
       const yyCode = getYYCode(year % 100);
-      const codeCls = 'text-xs sm:text-sm font-mono font-semibold text-sky-400 mt-1 tabular-nums leading-none';
+      const hintCls = 'absolute top-full left-1/2 -translate-x-1/2 pt-1.5 text-xs sm:text-sm font-mono font-semibold text-sky-400 tabular-nums leading-none whitespace-nowrap pointer-events-none';
 
       if (state.breakdownMethod === 'intermediate') {
         const mCode = getMonthCode(monthIndex, leap);
-        els.dateDisplay.innerHTML = `<span class="inline-flex flex-wrap items-start justify-center gap-x-2 sm:gap-x-3">
-          <span class="inline-flex flex-col items-center"><span>${monthName}</span><span class="${codeCls}">${mCode}</span></span>
-          <span class="inline-flex flex-col items-center"><span>${day},</span><span class="text-xs sm:text-sm font-mono text-zinc-600 mt-1 leading-none">&nbsp;</span></span>
-          <span class="inline-flex items-start"><span>${cc}</span><span class="inline-flex flex-col items-center"><span>${yy}</span><span class="${codeCls}">${yyCode}</span></span></span>
-        </span>`;
+        els.dateDisplay.innerHTML = `<span class="relative inline-block">${monthName}<span class="${hintCls}">${mCode}</span></span> ${day}, ${cc}<span class="relative inline-block">${yy}<span class="${hintCls}">${yyCode}</span></span>`;
         return;
       }
 
       // advanced mode: MMDD code under Month Day, YY code under last 2 digits
       const mmddCode = (getMonthCode(monthIndex, leap) + day) % 7;
-      els.dateDisplay.innerHTML = `<span class="inline-flex flex-wrap items-start justify-center gap-x-2 sm:gap-x-3">
-        <span class="inline-flex flex-col items-center"><span>${monthName} ${day},</span><span class="${codeCls}">${mmddCode}</span></span>
-        <span class="inline-flex items-start"><span>${cc}</span><span class="inline-flex flex-col items-center"><span>${yy}</span><span class="${codeCls}">${yyCode}</span></span></span>
-      </span>`;
+      els.dateDisplay.innerHTML = `<span class="relative inline-block">${monthName} ${day}<span class="${hintCls}">${mmddCode}</span></span>, ${cc}<span class="relative inline-block">${yy}<span class="${hintCls}">${yyCode}</span></span>`;
     }
 
     function setBreakdownMethod(method) {
@@ -1019,6 +1018,12 @@
       ];
       map.forEach(([btn, active]) => {
         btn.classList.toggle('bg-zinc-700', active);
+        btn.classList.toggle('text-zinc-100', active);
+        btn.classList.toggle('text-zinc-400', !active);
+      });
+      els.settingsMethodBtns.forEach(btn => {
+        const active = btn.dataset.settingsMethod === method;
+        btn.classList.toggle('bg-zinc-800', active);
         btn.classList.toggle('text-zinc-100', active);
         btn.classList.toggle('text-zinc-400', !active);
       });
@@ -1275,6 +1280,9 @@
     els.methodBegBtn.addEventListener('click', () => setBreakdownMethod('beginner'));
     els.methodIntBtn.addEventListener('click', () => setBreakdownMethod('intermediate'));
     els.methodAdvBtn.addEventListener('click', () => setBreakdownMethod('advanced'));
+    els.settingsMethodBtns.forEach(btn => {
+      btn.addEventListener('click', () => setBreakdownMethod(btn.dataset.settingsMethod));
+    });
     els.applySettingsBtn.addEventListener('click', applySettings);
     els.presetBtns.forEach(btn => {
       btn.addEventListener('click', () => {

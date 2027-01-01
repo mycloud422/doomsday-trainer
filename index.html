@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#09090b" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Doomsday • Color • Angle</title>
+  <title>Menta</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,28 +135,31 @@
     <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
       <div class="flex items-center gap-2 shrink-0">
         <div id="brandDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.6)] transition-colors"></div>
-        <h1 id="brandTitle" class="hidden sm:inline text-sm font-semibold tracking-wider uppercase text-zinc-200">Doomsday</h1>
+        <h1 id="brandTitle" class="hidden sm:inline text-sm font-semibold tracking-wider uppercase text-zinc-200">Menta</h1>
       </div>
 
       <!-- Game Tabs -->
-      <nav class="flex items-center gap-1 p-1 rounded-xl border border-zinc-800/80 bg-surface" aria-label="Games">
-        <button data-tab="doomsday" class="tab-btn px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer bg-zinc-800 text-zinc-100">
+      <nav class="flex items-center gap-0.5 sm:gap-1 p-1 rounded-xl border border-zinc-800/80 bg-surface overflow-x-auto no-scrollbar" aria-label="Games">
+        <button data-tab="doomsday" class="tab-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg transition-colors cursor-pointer bg-zinc-800 text-zinc-100 whitespace-nowrap">
           Doomsday
         </button>
-        <button data-tab="color" class="tab-btn px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
+        <button data-tab="color" class="tab-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200 whitespace-nowrap">
           Color
         </button>
-        <button data-tab="angle" class="tab-btn px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
+        <button data-tab="angle" class="tab-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200 whitespace-nowrap">
           Angle
         </button>
-        <button data-tab="anzan" class="tab-btn px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
+        <button data-tab="anzan" class="tab-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200 whitespace-nowrap">
           Anzan
+        </button>
+        <button data-tab="pao" class="tab-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200 whitespace-nowrap">
+          PAO
         </button>
       </nav>
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
-      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.6</span>
+      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.7</span>
       <button id="toggleSettingsBtn" aria-label="Settings" title="Settings"
         class="w-9 h-9 flex items-center justify-center rounded-xl border border-zinc-800 bg-surface text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 active:scale-[0.96] transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -674,6 +677,79 @@
       </section>
     </div>
 
+    <!-- ==================== PAO TRAINER VIEW ==================== -->
+    <div id="viewPao" class="game-view hidden flex flex-col gap-6">
+
+      <!-- PAO Stats Row -->
+      <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Streak</span>
+          <span id="paoStatStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Best</span>
+          <span id="paoStatBestStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Acc</span>
+          <span id="paoStatAcc" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">—</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Avg</span>
+          <span id="paoStatAvg" class="text-sm sm:text-lg font-mono font-semibold text-rose-400">—</span>
+        </div>
+      </section>
+
+      <!-- PAO Main Card -->
+      <section class="rounded-2xl border border-zinc-800/90 bg-surface px-4 sm:px-10 pt-6 sm:pt-8 pb-6 sm:pb-8 flex flex-col items-center justify-start text-center relative overflow-hidden">
+        <!-- Category Switcher -->
+        <div class="flex items-center gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800 mb-5">
+          <button type="button" data-pao-cat="Person" class="pao-cat-btn px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer bg-zinc-800 text-zinc-100">Person</button>
+          <button type="button" data-pao-cat="Action" class="pao-cat-btn px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">Action</button>
+          <button type="button" data-pao-cat="Object" class="pao-cat-btn px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">Object</button>
+        </div>
+
+        <!-- Number Stimulus -->
+        <div class="w-full min-h-[104px] sm:min-h-[124px] flex flex-col items-center justify-center mb-4">
+          <div id="paoPromptNum" class="font-mono text-6xl sm:text-8xl font-bold tracking-tight text-zinc-100 tabular-nums leading-none">
+            00
+          </div>
+          <div id="paoPhonetics" class="hidden font-mono text-xs sm:text-sm text-rose-400/90 mt-2.5 h-5">
+            s/z - s/z
+          </div>
+        </div>
+
+        <!-- Input / MCQ / Feedback -->
+        <div class="w-full min-h-[140px] flex flex-col items-center justify-start pt-5 border-t border-zinc-800/80 gap-3">
+          <form id="paoForm" class="w-full max-w-xs flex items-center gap-2">
+            <input id="paoInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="type word..."
+              class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-rose-500 font-mono text-base sm:text-lg font-semibold text-center text-zinc-100 placeholder-zinc-600" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-sm font-semibold hover:bg-rose-500/30 active:scale-[0.98] transition-all cursor-pointer">
+              OK
+            </button>
+          </form>
+
+          <div id="paoMcq" class="hidden w-full max-w-md grid grid-cols-2 gap-2.5"></div>
+
+          <div id="paoFeedback" class="hidden w-full flex flex-col items-center gap-2.5 animate-pop">
+            <span id="paoStatus" class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full"></span>
+            <div id="paoFullRow" class="text-xs font-mono text-zinc-400"></div>
+            <div class="flex items-center justify-center gap-2">
+              <button id="paoNextBtn" type="button" class="px-6 py-2 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+                Next <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Enter]</span>
+              </button>
+              <button type="button" data-reset-game="pao" aria-label="Reset stats" title="Reset"
+                class="reset-icon-btn w-9 h-9 flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 active:scale-[0.96] transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <!-- Settings Modal Popup -->
@@ -852,6 +928,25 @@
             </div>
           </div>
         </section>
+
+        <!-- PAO Settings -->
+        <section id="paoSettingsPanel" class="hidden">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-zinc-400">Input</span>
+              <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
+                <button type="button" data-pao-input="type" class="pao-input-btn px-3 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">Type</button>
+                <button type="button" data-pao-input="mcq" class="pao-input-btn px-3 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">MCQ</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-3.5 border-t border-zinc-800/70">
+              <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                <input id="paoPhoneticsToggle" type="checkbox" class="rounded border-zinc-700 bg-zinc-900 text-rose-500 focus:ring-0" />
+                Show phonetic cue
+              </label>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -882,6 +977,11 @@
         title: 'Anzan',
         dotClass: 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.6)] transition-colors',
         footer: ''
+      },
+      pao: {
+        title: 'PAO',
+        dotClass: 'w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.6)] transition-colors',
+        footer: ''
       }
     };
 
@@ -899,6 +999,7 @@
         color: document.getElementById('viewColor'),
         angle: document.getElementById('viewAngle'),
         anzan: document.getElementById('viewAnzan'),
+        pao: document.getElementById('viewPao'),
       }
     };
 
@@ -928,6 +1029,7 @@
       if (tab === 'angle' && colorState !== null && angleState.target === null) spawnAngleRound();
       if (tab === 'anzan') updateAnzanMeta();
       else stopAnzanTimers();
+      if (tab === 'pao' && !paoState.current) spawnPaoCard();
     }
 
     navEls.tabBtns.forEach(btn => {
@@ -939,6 +1041,7 @@
       cEls.settingsPanel.classList.toggle('hidden', activeTab !== 'color');
       aEls.settingsPanel.classList.toggle('hidden', activeTab !== 'angle');
       azEls.settingsPanel.classList.toggle('hidden', activeTab !== 'anzan');
+      paoEls.settingsPanel.classList.toggle('hidden', activeTab !== 'pao');
       navEls.settingsModalTitle.textContent = `${tabMeta[activeTab].title} Settings`;
       navEls.settingsModal.classList.remove('hidden');
     }
@@ -975,13 +1078,21 @@
         angleState.bestError = null;
         updateAngleStats();
         startAngleTrial();
-      } else {
+      } else if (game === 'anzan') {
         anzanState.streak = 0;
         anzanState.bestStreak = 0;
         anzanState.rounds = 0;
         anzanState.hits = 0;
         updateAnzanStats();
         resetAnzanIdle();
+      } else {
+        paoState.streak = 0;
+        paoState.bestStreak = 0;
+        paoState.rounds = 0;
+        paoState.hits = 0;
+        paoState.times = [];
+        updatePaoStats();
+        spawnPaoCard();
       }
     }
 
@@ -2613,6 +2724,268 @@
 
     azEls.soundToggle.addEventListener('change', () => {
       anzanState.sound = azEls.soundToggle.checked;
+    });
+
+    // =========================================================================
+    // 5. PAO TRAINER (00-99)
+    // =========================================================================
+    const PAO_DICT = [
+      { n: "00", Person: "Zeus", Action: "seizes", Object: "sus", p: "s/z - s/z" },
+      { n: "01", Person: "Sid", Action: "swats", Object: "set", p: "s/z - t/d" },
+      { n: "02", Person: "Sonny", Action: "signs", Object: "sand", p: "s/z - n" },
+      { n: "03", Person: "Sam", Action: "swims", Object: "sum", p: "s/z - m" },
+      { n: "04", Person: "Zorro", Action: "soars", Object: "surge", p: "s/z - r" },
+      { n: "05", Person: "Sally", Action: "sails", Object: "sole", p: "s/z - l" },
+      { n: "06", Person: "Sasha", Action: "switches", Object: "sludge", p: "s/z - j/sh/ch" },
+      { n: "07", Person: "Zack", Action: "soaks", Object: "slug", p: "s/z - k/g" },
+      { n: "08", Person: "Sophie", Action: "saves", Object: "safe", p: "s/z - f/v" },
+      { n: "09", Person: "Seb", Action: "zaps", Object: "sap", p: "s/z - p/b" },
+      { n: "10", Person: "Tessa", Action: "tosses", Object: "daze", p: "t/d - s/z" },
+      { n: "11", Person: "Todd", Action: "edits", Object: "tit", p: "t/d - t/d" },
+      { n: "12", Person: "Tony", Action: "dines", Object: "tun", p: "t/d - n" },
+      { n: "13", Person: "Tom", Action: "tames", Object: "dam", p: "t/d - m" },
+      { n: "14", Person: "Tara", Action: "tears", Object: "door", p: "t/d - r" },
+      { n: "15", Person: "Dale", Action: "dials", Object: "tool", p: "t/d - l" },
+      { n: "16", Person: "TJ", Action: "teaches", Object: "dodge", p: "t/d - j/sh/ch" },
+      { n: "17", Person: "Doug", Action: "digs", Object: "duke", p: "t/d - k/g" },
+      { n: "18", Person: "Dave", Action: "dives", Object: "taffy", p: "t/d - f/v" },
+      { n: "19", Person: "Toby", Action: "taps", Object: "dab", p: "t/d - p/b" },
+      { n: "20", Person: "Nessie", Action: "noses", Object: "nose", p: "n - s/z" },
+      { n: "21", Person: "Nate", Action: "knits", Object: "nod", p: "n - t/d" },
+      { n: "22", Person: "Nana", Action: "nannies", Object: "nun", p: "n - n" },
+      { n: "23", Person: "Nemo", Action: "names", Object: "numb", p: "n - m" },
+      { n: "24", Person: "Nora", Action: "nears", Object: "north", p: "n - r" },
+      { n: "25", Person: "Neil", Action: "kneels", Object: "null", p: "n - l" },
+      { n: "26", Person: "Angie", Action: "nudges", Object: "nudge", p: "n - j/sh/ch" },
+      { n: "27", Person: "Nick", Action: "knocks", Object: "nook", p: "n - k/g" },
+      { n: "28", Person: "Neve", Action: "knifes", Object: "navy", p: "n - f/v" },
+      { n: "29", Person: "Napoleon", Action: "naps", Object: "nap", p: "n - p/b" },
+      { n: "30", Person: "Messi", Action: "misses", Object: "mess", p: "m - s/z" },
+      { n: "31", Person: "Matt", Action: "meets", Object: "mitts", p: "m - t/d" },
+      { n: "32", Person: "Mona", Action: "mines", Object: "men", p: "m - n" },
+      { n: "33", Person: "Mummy", Action: "mimes", Object: "moms", p: "m - m" },
+      { n: "34", Person: "Mario", Action: "marries", Object: "morgue", p: "m - r" },
+      { n: "35", Person: "Miley", Action: "mails", Object: "mill", p: "m - l" },
+      { n: "36", Person: "MJ", Action: "mashes", Object: "match", p: "m - j/sh/ch" },
+      { n: "37", Person: "Mike", Action: "makes", Object: "mug", p: "m - k/g" },
+      { n: "38", Person: "Mufasa", Action: "moves", Object: "movie", p: "m - f/v" },
+      { n: "39", Person: "Moby", Action: "mops", Object: "mop", p: "m - p/b" },
+      { n: "40", Person: "Rosa", Action: "races", Object: "rose", p: "r - s/z" },
+      { n: "41", Person: "Rita", Action: "rides", Object: "rat", p: "r - t/d" },
+      { n: "42", Person: "Ron", Action: "runs", Object: "rain", p: "r - n" },
+      { n: "43", Person: "Remy", Action: "roams", Object: "ram", p: "r - m" },
+      { n: "44", Person: "Rory", Action: "roars", Object: "roar", p: "r - r" },
+      { n: "45", Person: "Riley", Action: "rolls", Object: "rail", p: "r - l" },
+      { n: "46", Person: "Richie", Action: "reaches", Object: "roach", p: "r - j/sh/ch" },
+      { n: "47", Person: "Rick", Action: "rocks", Object: "rock", p: "r - k/g" },
+      { n: "48", Person: "Ravi", Action: "revs", Object: "roof", p: "r - f/v" },
+      { n: "49", Person: "Rob", Action: "rips", Object: "rope", p: "r - p/b" },
+      { n: "50", Person: "Lisa", Action: "loses", Object: "lasso", p: "l - s/z" },
+      { n: "51", Person: "Lady", Action: "lights", Object: "lute", p: "l - t/d" },
+      { n: "52", Person: "Lana", Action: "leans", Object: "lion", p: "l - n" },
+      { n: "53", Person: "Liam", Action: "looms", Object: "lime", p: "l - m" },
+      { n: "54", Person: "Lara", Action: "lures", Object: "lure", p: "l - r" },
+      { n: "55", Person: "Lola", Action: "lulls", Object: "lily", p: "l - l" },
+      { n: "56", Person: "Luigi", Action: "lashes", Object: "leash", p: "l - j/sh/ch" },
+      { n: "57", Person: "Luke", Action: "locks", Object: "lock", p: "l - k/g" },
+      { n: "58", Person: "Liv", Action: "laughs", Object: "leaf", p: "l - f/v" },
+      { n: "59", Person: "Libby", Action: "leaps", Object: "lip", p: "l - p/b" },
+      { n: "60", Person: "Jessie", Action: "chases", Object: "cheese", p: "j/sh/ch - s/z" },
+      { n: "61", Person: "Chad", Action: "chats", Object: "jet", p: "j/sh/ch - t/d" },
+      { n: "62", Person: "John", Action: "shines", Object: "chain", p: "j/sh/ch - n" },
+      { n: "63", Person: "Jim", Action: "jams", Object: "jam", p: "j/sh/ch - m" },
+      { n: "64", Person: "Jerry", Action: "cheers", Object: "chair", p: "j/sh/ch - r" },
+      { n: "65", Person: "Joel", Action: "chills", Object: "jail", p: "j/sh/ch - l" },
+      { n: "66", Person: "Judge", Action: "judges", Object: "judge", p: "j/sh/ch - j/sh/ch" },
+      { n: "67", Person: "Jack", Action: "chokes", Object: "chalk", p: "j/sh/ch - k/g" },
+      { n: "68", Person: "Jeff", Action: "shaves", Object: "chef", p: "j/sh/ch - f/v" },
+      { n: "69", Person: "Chip", Action: "chops", Object: "ship", p: "j/sh/ch - p/b" },
+      { n: "70", Person: "Gus", Action: "kisses", Object: "case", p: "k/g - s/z" },
+      { n: "71", Person: "Kate", Action: "cuts", Object: "cat", p: "k/g - t/d" },
+      { n: "72", Person: "Ken", Action: "cans", Object: "can", p: "k/g - n" },
+      { n: "73", Person: "Kim", Action: "combs", Object: "comb", p: "k/g - m" },
+      { n: "74", Person: "Gary", Action: "carries", Object: "car", p: "k/g - r" },
+      { n: "75", Person: "Kyle", Action: "calls", Object: "coal", p: "k/g - l" },
+      { n: "76", Person: "Cage", Action: "catches", Object: "cage", p: "k/g - j/sh/ch" },
+      { n: "77", Person: "Gaga", Action: "kicks", Object: "cake", p: "k/g - k/g" },
+      { n: "78", Person: "Kev", Action: "coughs", Object: "cuff", p: "k/g - f/v" },
+      { n: "79", Person: "Kobe", Action: "keeps", Object: "cup", p: "k/g - p/b" },
+      { n: "80", Person: "Fozzie", Action: "fizzes", Object: "vase", p: "f/v - s/z" },
+      { n: "81", Person: "Vita", Action: "fights", Object: "foot", p: "f/v - t/d" },
+      { n: "82", Person: "Finn", Action: "fans", Object: "fan", p: "f/v - n" },
+      { n: "83", Person: "Fumi", Action: "foams", Object: "foam", p: "f/v - m" },
+      { n: "84", Person: "Vera", Action: "fries", Object: "fire", p: "f/v - r" },
+      { n: "85", Person: "Phil", Action: "flies", Object: "file", p: "f/v - l" },
+      { n: "86", Person: "Veggie", Action: "fetches", Object: "fish", p: "f/v - j/sh/ch" },
+      { n: "87", Person: "Vik", Action: "fakes", Object: "fig", p: "f/v - k/g" },
+      { n: "88", Person: "Fifi", Action: "faves", Object: "fife", p: "f/v - f/v" },
+      { n: "89", Person: "Fabio", Action: "fobs", Object: "fob", p: "f/v - p/b" },
+      { n: "90", Person: "Buzz", Action: "buys", Object: "bus", p: "p/b - s/z" },
+      { n: "91", Person: "Pete", Action: "bats", Object: "bat", p: "p/b - t/d" },
+      { n: "92", Person: "Ben", Action: "bans", Object: "pan", p: "p/b - n" },
+      { n: "93", Person: "Pam", Action: "bombs", Object: "bomb", p: "p/b - m" },
+      { n: "94", Person: "Barry", Action: "pours", Object: "bear", p: "p/b - r" },
+      { n: "95", Person: "Paul", Action: "pulls", Object: "bell", p: "p/b - l" },
+      { n: "96", Person: "Peach", Action: "pushes", Object: "badge", p: "p/b - j/sh/ch" },
+      { n: "97", Person: "Becky", Action: "bakes", Object: "book", p: "p/b - k/g" },
+      { n: "98", Person: "Buffy", Action: "puffs", Object: "beef", p: "p/b - f/v" },
+      { n: "99", Person: "Popeye", Action: "pops", Object: "pipe", p: "p/b - p/b" }
+    ];
+
+    const paoState = {
+      cat: 'Person', // 'Person' | 'Action' | 'Object'
+      inputMode: 'type', // 'type' | 'mcq'
+      showPhonetics: false,
+      current: null,
+      answered: false,
+      startTime: 0,
+      streak: 0,
+      bestStreak: 0,
+      rounds: 0,
+      hits: 0,
+      times: [],
+    };
+
+    const paoEls = {
+      settingsPanel: document.getElementById('paoSettingsPanel'),
+      catBtns: Array.from(document.querySelectorAll('.pao-cat-btn')),
+      inputBtns: Array.from(document.querySelectorAll('.pao-input-btn')),
+      phoneticsToggle: document.getElementById('paoPhoneticsToggle'),
+      statStreak: document.getElementById('paoStatStreak'),
+      statBestStreak: document.getElementById('paoStatBestStreak'),
+      statAcc: document.getElementById('paoStatAcc'),
+      statAvg: document.getElementById('paoStatAvg'),
+      promptNum: document.getElementById('paoPromptNum'),
+      phonetics: document.getElementById('paoPhonetics'),
+      form: document.getElementById('paoForm'),
+      input: document.getElementById('paoInput'),
+      mcq: document.getElementById('paoMcq'),
+      feedback: document.getElementById('paoFeedback'),
+      status: document.getElementById('paoStatus'),
+      fullRow: document.getElementById('paoFullRow'),
+      nextBtn: document.getElementById('paoNextBtn'),
+    };
+
+    function updatePaoStats() {
+      paoEls.statStreak.textContent = paoState.streak;
+      paoEls.statBestStreak.textContent = paoState.bestStreak;
+      paoEls.statAcc.textContent = paoState.rounds > 0
+        ? `${Math.round((paoState.hits / paoState.rounds) * 100)}%`
+        : '—';
+      if (paoState.times.length > 0) {
+        const avg = paoState.times.reduce((a, b) => a + b, 0) / paoState.times.length;
+        paoEls.statAvg.textContent = `${(avg / 1000).toFixed(2)}s`;
+      } else {
+        paoEls.statAvg.textContent = '—';
+      }
+    }
+
+    function spawnPaoCard() {
+      const card = PAO_DICT[Math.floor(Math.random() * PAO_DICT.length)];
+      paoState.current = card;
+      paoState.answered = false;
+      paoState.startTime = performance.now();
+
+      paoEls.promptNum.textContent = card.n;
+      paoEls.phonetics.textContent = card.p;
+      paoEls.phonetics.classList.toggle('hidden', !paoState.showPhonetics);
+      paoEls.feedback.classList.add('hidden');
+
+      const isType = paoState.inputMode === 'type';
+      paoEls.form.classList.toggle('hidden', !isType);
+      paoEls.mcq.classList.toggle('hidden', isType);
+
+      if (isType) {
+        paoEls.input.value = '';
+        paoEls.input.focus();
+      } else {
+        const opts = [card];
+        while (opts.length < 4) {
+          const r = PAO_DICT[Math.floor(Math.random() * PAO_DICT.length)];
+          if (!opts.includes(r)) opts.push(r);
+        }
+        opts.sort(() => Math.random() - 0.5);
+        paoEls.mcq.innerHTML = '';
+        opts.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pao-mcq-btn px-3 py-3 rounded-xl border border-zinc-800 bg-zinc-950/70 hover:bg-surfaceHover hover:border-zinc-600 text-sm font-mono font-semibold text-zinc-100 transition-all active:scale-[0.97] cursor-pointer';
+          btn.textContent = opt[paoState.cat];
+          btn.addEventListener('click', () => submitPaoAnswer(opt[paoState.cat]));
+          paoEls.mcq.appendChild(btn);
+        });
+      }
+    }
+
+    function submitPaoAnswer(raw) {
+      if (paoState.answered || !paoState.current) return;
+      const guess = raw.trim().toLowerCase();
+      const target = paoState.current[paoState.cat].toLowerCase();
+      if (!guess) return;
+
+      paoState.answered = true;
+      const elapsed = performance.now() - paoState.startTime;
+      const isCorrect = guess === target;
+
+      paoState.rounds += 1;
+      if (isCorrect) {
+        paoState.hits += 1;
+        paoState.streak += 1;
+        if (paoState.streak > paoState.bestStreak) paoState.bestStreak = paoState.streak;
+        paoState.times.push(elapsed);
+      } else {
+        paoState.streak = 0;
+      }
+      updatePaoStats();
+
+      paoEls.form.classList.add('hidden');
+      paoEls.mcq.classList.add('hidden');
+      paoEls.status.textContent = isCorrect
+        ? `Correct • ${(elapsed / 1000).toFixed(2)}s`
+        : `Incorrect • ${paoState.current[paoState.cat]}`;
+      paoEls.status.className = isCorrect
+        ? 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+        : 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
+      paoEls.fullRow.textContent = `${paoState.current.Person} • ${paoState.current.Action} • ${paoState.current.Object}`;
+      paoEls.feedback.classList.remove('hidden');
+    }
+
+    paoEls.form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (paoState.answered) spawnPaoCard();
+      else submitPaoAnswer(paoEls.input.value);
+    });
+    paoEls.nextBtn.addEventListener('click', spawnPaoCard);
+
+    paoEls.catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        paoState.cat = btn.dataset.paoCat;
+        paoEls.catBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-zinc-800', active);
+          b.classList.toggle('text-zinc-100', active);
+          b.classList.toggle('text-zinc-400', !active);
+        });
+        spawnPaoCard();
+      });
+    });
+
+    paoEls.inputBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        paoState.inputMode = btn.dataset.paoInput;
+        paoEls.inputBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-zinc-800', active);
+          b.classList.toggle('text-zinc-100', active);
+          b.classList.toggle('text-zinc-400', !active);
+        });
+        spawnPaoCard();
+      });
+    });
+
+    paoEls.phoneticsToggle.addEventListener('change', () => {
+      paoState.showPhonetics = paoEls.phoneticsToggle.checked;
+      paoEls.phonetics.classList.toggle('hidden', !paoState.showPhonetics);
     });
 
     // =========================================================================

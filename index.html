@@ -149,11 +149,14 @@
         <button data-tab="angle" class="tab-btn px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
           Angle
         </button>
+        <button data-tab="anzan" class="tab-btn px-2.5 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">
+          Anzan
+        </button>
       </nav>
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
-      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.5</span>
+      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.6</span>
       <button id="toggleSettingsBtn" aria-label="Settings" title="Settings"
         class="w-9 h-9 flex items-center justify-center rounded-xl border border-zinc-800 bg-surface text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 active:scale-[0.96] transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -592,6 +595,85 @@
       </section>
     </div>
 
+    <!-- ==================== FLASH ANZAN VIEW ==================== -->
+    <div id="viewAnzan" class="game-view hidden flex flex-col gap-6">
+
+      <!-- Anzan Stats Row -->
+      <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Streak</span>
+          <span id="azStatStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Best</span>
+          <span id="azStatBestStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Acc</span>
+          <span id="azStatAcc" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">—</span>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
+          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Rounds</span>
+          <span id="azStatRounds" class="text-sm sm:text-lg font-mono font-semibold text-emerald-400">0</span>
+        </div>
+      </section>
+
+      <!-- Anzan Main Card -->
+      <section class="rounded-2xl border border-zinc-800/90 bg-surface px-4 sm:px-10 pt-6 sm:pt-9 pb-6 sm:pb-8 flex flex-col items-center justify-start text-center relative overflow-hidden">
+        <!-- Flash Progress -->
+        <div class="flex items-center gap-3 mb-4 h-4">
+          <div id="anzanDots" class="flex items-center gap-1.5"></div>
+          <span id="anzanProgressLabel" class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">0 / 5</span>
+        </div>
+
+        <!-- Big Flash Stage -->
+        <div class="w-full min-h-[120px] sm:min-h-[144px] flex flex-col items-center justify-center mb-4">
+          <div id="anzanFlashDisplay" class="font-mono text-5xl sm:text-7xl font-bold tracking-tight text-zinc-100 tabular-nums leading-none">
+            Ready
+          </div>
+          <div id="anzanMetaLabel" class="text-xs font-mono text-zinc-500 mt-3">
+            1D • + Only • 5 terms • 0.8s
+          </div>
+        </div>
+
+        <!-- Fixed lower slot -->
+        <div class="w-full min-h-[120px] flex flex-col items-center justify-start pt-5 border-t border-zinc-800/80">
+          <!-- Idle / Start -->
+          <div id="anzanStartArea">
+            <button id="anzanStartBtn" type="button" class="px-7 py-3 rounded-xl bg-emerald-500 text-zinc-950 text-sm font-semibold hover:bg-emerald-400 active:scale-[0.98] transition-all cursor-pointer shadow-[0_0_24px_rgba(52,211,153,0.2)]">
+              Start <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-70">[Space / Enter]</span>
+            </button>
+          </div>
+
+          <!-- Answer Form -->
+          <form id="anzanForm" class="hidden w-full max-w-xs flex items-center justify-center gap-2 animate-pop">
+            <input id="anzanInput" type="number" inputmode="numeric" placeholder="Sum" autocomplete="off"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-emerald-500 font-mono text-lg font-bold text-center text-zinc-100 tabular-nums" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-sm font-semibold hover:bg-emerald-500/30 active:scale-[0.98] transition-all cursor-pointer">
+              Check
+            </button>
+          </form>
+
+          <!-- Feedback -->
+          <div id="anzanFeedback" class="hidden w-full flex flex-col items-center gap-3 animate-pop">
+            <span id="anzanStatus" class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full"></span>
+            <div id="anzanSeqBox" class="w-full max-w-md rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2 font-mono text-[11px] sm:text-xs text-zinc-400 overflow-x-auto whitespace-nowrap"></div>
+            <div class="mt-1 flex items-center justify-center gap-2">
+              <button id="anzanReplayBtn" type="button" class="px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
+                Next <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
+              </button>
+              <button type="button" data-reset-game="anzan" aria-label="Reset stats" title="Reset"
+                class="reset-icon-btn w-10 h-10 flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 active:scale-[0.96] transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <!-- Settings Modal Popup -->
@@ -722,6 +804,54 @@
             </div>
           </div>
         </section>
+
+        <!-- Anzan Settings -->
+        <section id="anzanSettingsPanel" class="hidden">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-xs font-medium text-zinc-400">Digits</span>
+              <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
+                <button type="button" data-az-digits="1" class="az-digits-btn px-3 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">1D</button>
+                <button type="button" data-az-digits="2" class="az-digits-btn px-3 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">2D</button>
+                <button type="button" data-az-digits="3" class="az-digits-btn px-3 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">3D</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-3.5 border-t border-zinc-800/70">
+              <span class="text-xs font-medium text-zinc-400">Ops</span>
+              <div class="flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
+                <button type="button" data-az-op="add" class="az-op-btn px-3 py-1 text-xs font-mono rounded-md bg-zinc-800 text-zinc-100 cursor-pointer">+ Only</button>
+                <button type="button" data-az-op="mixed" class="az-op-btn px-3 py-1 text-xs font-mono rounded-md text-zinc-400 hover:text-zinc-200 cursor-pointer">+/−</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-3.5 border-t border-zinc-800/70">
+              <label for="azTermsSelect" class="text-xs font-medium text-zinc-400">Terms</label>
+              <select id="azTermsSelect" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-emerald-500 cursor-pointer">
+                <option value="3">3</option>
+                <option value="5" selected>5</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+                <option value="15">15</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-3.5 border-t border-zinc-800/70">
+              <label for="azSpeedSelect" class="text-xs font-medium text-zinc-400">Speed</label>
+              <select id="azSpeedSelect" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-emerald-500 cursor-pointer">
+                <option value="1500">1.5s</option>
+                <option value="1000">1.0s</option>
+                <option value="800" selected>0.8s</option>
+                <option value="500">0.5s</option>
+                <option value="300">0.3s</option>
+                <option value="150">0.15s</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-3.5 border-t border-zinc-800/70">
+              <label class="flex items-center gap-2 text-xs text-zinc-400 cursor-pointer select-none">
+                <input id="azSoundToggle" type="checkbox" checked class="rounded border-zinc-700 bg-zinc-900 text-emerald-500 focus:ring-0" />
+                Sound cues
+              </label>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -747,6 +877,11 @@
         title: 'Angle',
         dotClass: 'w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.6)] transition-colors',
         footer: 'Type degrees or drag ray &nbsp;•&nbsp; <span class="text-zinc-400">Enter</span> to submit &nbsp;•&nbsp; <span class="text-zinc-400">Space</span> / <span class="text-zinc-400">Enter</span> for next'
+      },
+      anzan: {
+        title: 'Anzan',
+        dotClass: 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.6)] transition-colors',
+        footer: ''
       }
     };
 
@@ -763,6 +898,7 @@
         doomsday: document.getElementById('viewDoomsday'),
         color: document.getElementById('viewColor'),
         angle: document.getElementById('viewAngle'),
+        anzan: document.getElementById('viewAnzan'),
       }
     };
 
@@ -790,6 +926,8 @@
       }
       if (tab === 'color' && !colorState.target) spawnColorRound();
       if (tab === 'angle' && colorState !== null && angleState.target === null) spawnAngleRound();
+      if (tab === 'anzan') updateAnzanMeta();
+      else stopAnzanTimers();
     }
 
     navEls.tabBtns.forEach(btn => {
@@ -800,6 +938,7 @@
       els.settingsPanel.classList.toggle('hidden', activeTab !== 'doomsday');
       cEls.settingsPanel.classList.toggle('hidden', activeTab !== 'color');
       aEls.settingsPanel.classList.toggle('hidden', activeTab !== 'angle');
+      azEls.settingsPanel.classList.toggle('hidden', activeTab !== 'anzan');
       navEls.settingsModalTitle.textContent = `${tabMeta[activeTab].title} Settings`;
       navEls.settingsModal.classList.remove('hidden');
     }
@@ -829,13 +968,20 @@
         colorState.totalScore = 0;
         updateColorStats();
         startColorTrial();
-      } else {
+      } else if (game === 'angle') {
         angleState.streak = 0;
         angleState.bestStreak = 0;
         angleState.errors = [];
         angleState.bestError = null;
         updateAngleStats();
         startAngleTrial();
+      } else {
+        anzanState.streak = 0;
+        anzanState.bestStreak = 0;
+        anzanState.rounds = 0;
+        anzanState.hits = 0;
+        updateAnzanStats();
+        resetAnzanIdle();
       }
     }
 
@@ -2189,7 +2335,284 @@
           if (angleState.answered) spawnAngleRound();
           else submitAngleGuess();
         }
+      } else if (activeTab === 'anzan') {
+        if (e.key === ' ' || e.key === 'Enter') {
+          if (!anzanState.running && anzanState.phase !== 'answer') {
+            e.preventDefault();
+            startAnzanRound();
+          }
+        }
       }
+    });
+
+    // =========================================================================
+    // 4. FLASH ANZAN TRAINER
+    // =========================================================================
+    let anzanAudioCtx = null;
+    let anzanTimers = [];
+
+    const anzanState = {
+      digits: 1,
+      mode: 'add',      // 'add' | 'mixed'
+      terms: 5,
+      interval: 800,
+      sound: true,
+      running: false,
+      phase: 'idle',    // 'idle' | 'flashing' | 'answer' | 'done'
+      sequence: [],
+      expectedSum: 0,
+      streak: 0,
+      bestStreak: 0,
+      rounds: 0,
+      hits: 0,
+    };
+
+    const azEls = {
+      settingsPanel: document.getElementById('anzanSettingsPanel'),
+      digitsBtns: Array.from(document.querySelectorAll('.az-digits-btn')),
+      opBtns: Array.from(document.querySelectorAll('.az-op-btn')),
+      termsSelect: document.getElementById('azTermsSelect'),
+      speedSelect: document.getElementById('azSpeedSelect'),
+      soundToggle: document.getElementById('azSoundToggle'),
+      statStreak: document.getElementById('azStatStreak'),
+      statBestStreak: document.getElementById('azStatBestStreak'),
+      statAcc: document.getElementById('azStatAcc'),
+      statRounds: document.getElementById('azStatRounds'),
+      dots: document.getElementById('anzanDots'),
+      progressLabel: document.getElementById('anzanProgressLabel'),
+      flashDisplay: document.getElementById('anzanFlashDisplay'),
+      metaLabel: document.getElementById('anzanMetaLabel'),
+      startArea: document.getElementById('anzanStartArea'),
+      startBtn: document.getElementById('anzanStartBtn'),
+      form: document.getElementById('anzanForm'),
+      input: document.getElementById('anzanInput'),
+      feedback: document.getElementById('anzanFeedback'),
+      status: document.getElementById('anzanStatus'),
+      seqBox: document.getElementById('anzanSeqBox'),
+      replayBtn: document.getElementById('anzanReplayBtn'),
+    };
+
+    function playAnzanTone(freq = 880, dur = 0.03, vol = 0.06) {
+      if (!anzanState.sound) return;
+      try {
+        if (!anzanAudioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) anzanAudioCtx = new AC();
+        }
+        if (anzanAudioCtx && anzanAudioCtx.state === 'suspended') {
+          anzanAudioCtx.resume().catch(() => {});
+        }
+        if (!anzanAudioCtx) return;
+        const now = anzanAudioCtx.currentTime;
+        const osc = anzanAudioCtx.createOscillator();
+        const gain = anzanAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(anzanAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      } catch (e) {}
+    }
+
+    function stopAnzanTimers() {
+      anzanTimers.forEach(t => clearTimeout(t));
+      anzanTimers = [];
+      anzanState.running = false;
+    }
+
+    function updateAnzanMeta() {
+      const opText = anzanState.mode === 'add' ? '+ Only' : '+/−';
+      azEls.metaLabel.textContent = `${anzanState.digits}D • ${opText} • ${anzanState.terms} terms • ${anzanState.interval / 1000}s`;
+    }
+
+    function updateAnzanProgress(shown) {
+      azEls.progressLabel.textContent = `${shown} / ${anzanState.terms}`;
+      if (anzanState.terms > 12) {
+        azEls.dots.classList.add('hidden');
+        return;
+      }
+      azEls.dots.classList.remove('hidden');
+      let html = '';
+      for (let i = 0; i < anzanState.terms; i++) {
+        const cls = i < shown
+          ? 'bg-emerald-400'
+          : (anzanState.running && i === shown ? 'bg-emerald-400/40' : 'bg-zinc-800');
+        html += `<span class="w-2 h-2 rounded-full transition-colors ${cls}"></span>`;
+      }
+      azEls.dots.innerHTML = html;
+    }
+
+    function updateAnzanStats() {
+      azEls.statStreak.textContent = anzanState.streak;
+      azEls.statBestStreak.textContent = anzanState.bestStreak;
+      azEls.statRounds.textContent = anzanState.rounds;
+      azEls.statAcc.textContent = anzanState.rounds > 0
+        ? `${Math.round((anzanState.hits / anzanState.rounds) * 100)}%`
+        : '—';
+    }
+
+    function resetAnzanIdle() {
+      stopAnzanTimers();
+      anzanState.phase = 'idle';
+      azEls.flashDisplay.textContent = 'Ready';
+      azEls.flashDisplay.className = 'font-mono text-5xl sm:text-7xl font-bold tracking-tight text-zinc-100 tabular-nums leading-none';
+      azEls.startArea.classList.remove('hidden');
+      azEls.form.classList.add('hidden');
+      azEls.feedback.classList.add('hidden');
+      updateAnzanProgress(0);
+      updateAnzanMeta();
+    }
+
+    function generateAnzanSequence() {
+      const min = Math.pow(10, anzanState.digits - 1);
+      const max = Math.pow(10, anzanState.digits) - 1;
+      const seq = [];
+      let running = 0;
+
+      for (let i = 0; i < anzanState.terms; i++) {
+        let val = Math.floor(Math.random() * (max - min + 1)) + min;
+        if (anzanState.mode === 'mixed' && i > 0 && running > min && Math.random() < 0.4) {
+          val = -Math.min(val, running - 1);
+        }
+        seq.push(val);
+        running += val;
+      }
+      return { seq, sum: running };
+    }
+
+    function startAnzanRound() {
+      stopAnzanTimers();
+      const { seq, sum } = generateAnzanSequence();
+      anzanState.sequence = seq;
+      anzanState.expectedSum = sum;
+      anzanState.running = true;
+      anzanState.phase = 'flashing';
+
+      azEls.startArea.classList.add('hidden');
+      azEls.form.classList.add('hidden');
+      azEls.feedback.classList.add('hidden');
+      updateAnzanProgress(0);
+      updateAnzanMeta();
+
+      const step = anzanState.interval;
+      const visibleMs = Math.max(90, Math.floor(step * 0.78));
+
+      // Quick 3-2-1 countdown
+      ['3', '2', '1'].forEach((label, idx) => {
+        anzanTimers.push(setTimeout(() => {
+          azEls.flashDisplay.textContent = label;
+          azEls.flashDisplay.className = 'font-mono text-5xl sm:text-7xl font-bold tracking-tight text-zinc-500 tabular-nums leading-none';
+          playAnzanTone(520, 0.03, 0.04);
+        }, idx * 450));
+      });
+
+      const startOffset = 1400;
+      seq.forEach((num, i) => {
+        const showAt = startOffset + i * step;
+        anzanTimers.push(setTimeout(() => {
+          const isNeg = num < 0;
+          azEls.flashDisplay.textContent = isNeg ? `−${Math.abs(num)}` : `${num}`;
+          azEls.flashDisplay.className = `font-mono text-5xl sm:text-7xl font-bold tracking-tight tabular-nums leading-none ${isNeg ? 'text-rose-400' : 'text-zinc-100'}`;
+          updateAnzanProgress(i + 1);
+          playAnzanTone(isNeg ? 680 : 880, 0.028, 0.06);
+        }, showAt));
+
+        anzanTimers.push(setTimeout(() => {
+          azEls.flashDisplay.textContent = '';
+        }, showAt + visibleMs));
+      });
+
+      anzanTimers.push(setTimeout(() => {
+        anzanState.running = false;
+        anzanState.phase = 'answer';
+        azEls.flashDisplay.textContent = '?';
+        azEls.flashDisplay.className = 'font-mono text-5xl sm:text-7xl font-bold tracking-tight text-emerald-400 tabular-nums leading-none';
+        azEls.form.classList.remove('hidden');
+        azEls.input.value = '';
+        azEls.input.focus();
+      }, startOffset + seq.length * step));
+    }
+
+    function submitAnzanAnswer(e) {
+      e.preventDefault();
+      const val = parseInt(azEls.input.value, 10);
+      if (isNaN(val)) return;
+
+      const isCorrect = val === anzanState.expectedSum;
+      anzanState.phase = 'done';
+      anzanState.rounds += 1;
+      if (isCorrect) {
+        anzanState.hits += 1;
+        anzanState.streak += 1;
+        if (anzanState.streak > anzanState.bestStreak) anzanState.bestStreak = anzanState.streak;
+        playAnzanTone(880, 0.16, 0.08);
+      } else {
+        anzanState.streak = 0;
+        playAnzanTone(280, 0.12, 0.06);
+      }
+      updateAnzanStats();
+
+      azEls.form.classList.add('hidden');
+      azEls.flashDisplay.textContent = anzanState.expectedSum;
+      azEls.flashDisplay.className = `font-mono text-5xl sm:text-7xl font-bold tracking-tight tabular-nums leading-none ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      azEls.status.textContent = isCorrect ? 'Correct' : `Incorrect (${val})`;
+      azEls.status.className = isCorrect
+        ? 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+        : 'text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
+
+      const expr = anzanState.sequence
+        .map((n, i) => (i === 0 ? `${n}` : (n < 0 ? `− ${Math.abs(n)}` : `+ ${n}`)))
+        .join(' ');
+      azEls.seqBox.textContent = `${expr} = ${anzanState.expectedSum}`;
+      azEls.feedback.classList.remove('hidden');
+    }
+
+    azEls.startBtn.addEventListener('click', startAnzanRound);
+    azEls.replayBtn.addEventListener('click', startAnzanRound);
+    azEls.form.addEventListener('submit', submitAnzanAnswer);
+
+    azEls.digitsBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        anzanState.digits = parseInt(btn.dataset.azDigits, 10);
+        azEls.digitsBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-zinc-800', active);
+          b.classList.toggle('text-zinc-100', active);
+          b.classList.toggle('text-zinc-400', !active);
+        });
+        resetAnzanIdle();
+      });
+    });
+
+    azEls.opBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        anzanState.mode = btn.dataset.azOp;
+        azEls.opBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-zinc-800', active);
+          b.classList.toggle('text-zinc-100', active);
+          b.classList.toggle('text-zinc-400', !active);
+        });
+        resetAnzanIdle();
+      });
+    });
+
+    azEls.termsSelect.addEventListener('change', () => {
+      anzanState.terms = parseInt(azEls.termsSelect.value, 10);
+      resetAnzanIdle();
+    });
+
+    azEls.speedSelect.addEventListener('change', () => {
+      anzanState.interval = parseInt(azEls.speedSelect.value, 10);
+      resetAnzanIdle();
+    });
+
+    azEls.soundToggle.addEventListener('change', () => {
+      anzanState.sound = azEls.soundToggle.checked;
     });
 
     // =========================================================================

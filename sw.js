@@ -1,7 +1,9 @@
-const CACHE_NAME = 'menta-v1.0.7';
+const CACHE_NAME = 'menta-v1.0.8';
 const PRECACHE_URLS = [
   './',
   './index.html',
+  './soroban.html',
+  './pao.html',
   './manifest.json',
 ];
 

@@ -159,7 +159,7 @@
     </div>
 
     <div class="flex items-center gap-2 shrink-0">
-      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.7</span>
+      <span class="text-[10px] font-mono text-zinc-500/45 select-none">v1.0.8</span>
       <button id="toggleSettingsBtn" aria-label="Settings" title="Settings"
         class="w-9 h-9 flex items-center justify-center rounded-xl border border-zinc-800 bg-surface text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 active:scale-[0.96] transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -598,156 +598,18 @@
       </section>
     </div>
 
-    <!-- ==================== FLASH ANZAN VIEW ==================== -->
-    <div id="viewAnzan" class="game-view hidden flex flex-col gap-6">
-
-      <!-- Anzan Stats Row -->
-      <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
-          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Streak</span>
-          <span id="azStatStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
-        </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
-          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Best</span>
-          <span id="azStatBestStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
-        </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
-          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Acc</span>
-          <span id="azStatAcc" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">—</span>
-        </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
-          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Rounds</span>
-          <span id="azStatRounds" class="text-sm sm:text-lg font-mono font-semibold text-emerald-400">0</span>
-        </div>
-      </section>
-
-      <!-- Anzan Main Card -->
-      <section class="rounded-2xl border border-zinc-800/90 bg-surface px-4 sm:px-10 pt-6 sm:pt-9 pb-6 sm:pb-8 flex flex-col items-center justify-start text-center relative overflow-hidden">
-        <!-- Flash Progress -->
-        <div class="flex items-center gap-3 mb-4 h-4">
-          <div id="anzanDots" class="flex items-center gap-1.5"></div>
-          <span id="anzanProgressLabel" class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">0 / 5</span>
-        </div>
-
-        <!-- Big Flash Stage -->
-        <div class="w-full min-h-[120px] sm:min-h-[144px] flex flex-col items-center justify-center mb-4">
-          <div id="anzanFlashDisplay" class="font-mono text-5xl sm:text-7xl font-bold tracking-tight text-zinc-100 tabular-nums leading-none">
-            Ready
-          </div>
-          <div id="anzanMetaLabel" class="text-xs font-mono text-zinc-500 mt-3">
-            1D • + Only • 5 terms • 0.8s
-          </div>
-        </div>
-
-        <!-- Fixed lower slot -->
-        <div class="w-full min-h-[120px] flex flex-col items-center justify-start pt-5 border-t border-zinc-800/80">
-          <!-- Idle / Start -->
-          <div id="anzanStartArea">
-            <button id="anzanStartBtn" type="button" class="px-7 py-3 rounded-xl bg-emerald-500 text-zinc-950 text-sm font-semibold hover:bg-emerald-400 active:scale-[0.98] transition-all cursor-pointer shadow-[0_0_24px_rgba(52,211,153,0.2)]">
-              Start <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-70">[Space / Enter]</span>
-            </button>
-          </div>
-
-          <!-- Answer Form -->
-          <form id="anzanForm" class="hidden w-full max-w-xs flex items-center justify-center gap-2 animate-pop">
-            <input id="anzanInput" type="number" inputmode="numeric" placeholder="Sum" autocomplete="off"
-              class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-emerald-500 font-mono text-lg font-bold text-center text-zinc-100 tabular-nums" />
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-sm font-semibold hover:bg-emerald-500/30 active:scale-[0.98] transition-all cursor-pointer">
-              Check
-            </button>
-          </form>
-
-          <!-- Feedback -->
-          <div id="anzanFeedback" class="hidden w-full flex flex-col items-center gap-3 animate-pop">
-            <span id="anzanStatus" class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full"></span>
-            <div id="anzanSeqBox" class="w-full max-w-md rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2 font-mono text-[11px] sm:text-xs text-zinc-400 overflow-x-auto whitespace-nowrap"></div>
-            <div class="mt-1 flex items-center justify-center gap-2">
-              <button id="anzanReplayBtn" type="button" class="px-6 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-                Next <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Space / Enter]</span>
-              </button>
-              <button type="button" data-reset-game="anzan" aria-label="Reset stats" title="Reset"
-                class="reset-icon-btn w-10 h-10 flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 active:scale-[0.96] transition-all cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!-- ==================== FULL SOROBAN & FLASH ANZAN VIEW ==================== -->
+    <div id="viewAnzan" class="game-view hidden w-full">
+      <div class="w-full h-[calc(100dvh-88px)] min-h-[520px] rounded-2xl border border-zinc-800/90 bg-zinc-950 overflow-hidden shadow-2xl">
+        <iframe src="./soroban.html" title="Soroban & Flash Anzan Trainer" class="w-full h-full border-0" allow="autoplay"></iframe>
+      </div>
     </div>
 
-    <!-- ==================== PAO TRAINER VIEW ==================== -->
-    <div id="viewPao" class="game-view hidden flex flex-col gap-6">
-
-      <!-- PAO Stats Row -->
-      <section class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
-          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Streak</span>
-          <span id="paoStatStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
-        </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
-          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Best</span>
-          <span id="paoStatBestStreak" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">0</span>
-        </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
-          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Acc</span>
-          <span id="paoStatAcc" class="text-sm sm:text-lg font-mono font-semibold text-zinc-100">—</span>
-        </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-surface px-2.5 sm:px-4 py-2 sm:py-2.5 flex flex-col gap-0.5 text-center sm:text-left">
-          <span class="text-[9px] sm:text-[11px] uppercase tracking-wider text-zinc-500 font-medium truncate">Avg</span>
-          <span id="paoStatAvg" class="text-sm sm:text-lg font-mono font-semibold text-rose-400">—</span>
-        </div>
-      </section>
-
-      <!-- PAO Main Card -->
-      <section class="rounded-2xl border border-zinc-800/90 bg-surface px-4 sm:px-10 pt-6 sm:pt-8 pb-6 sm:pb-8 flex flex-col items-center justify-start text-center relative overflow-hidden">
-        <!-- Category Switcher -->
-        <div class="flex items-center gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800 mb-5">
-          <button type="button" data-pao-cat="Person" class="pao-cat-btn px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer bg-zinc-800 text-zinc-100">Person</button>
-          <button type="button" data-pao-cat="Action" class="pao-cat-btn px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">Action</button>
-          <button type="button" data-pao-cat="Object" class="pao-cat-btn px-3 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer text-zinc-400 hover:text-zinc-200">Object</button>
-        </div>
-
-        <!-- Number Stimulus -->
-        <div class="w-full min-h-[104px] sm:min-h-[124px] flex flex-col items-center justify-center mb-4">
-          <div id="paoPromptNum" class="font-mono text-6xl sm:text-8xl font-bold tracking-tight text-zinc-100 tabular-nums leading-none">
-            00
-          </div>
-          <div id="paoPhonetics" class="hidden font-mono text-xs sm:text-sm text-rose-400/90 mt-2.5 h-5">
-            s/z - s/z
-          </div>
-        </div>
-
-        <!-- Input / MCQ / Feedback -->
-        <div class="w-full min-h-[140px] flex flex-col items-center justify-start pt-5 border-t border-zinc-800/80 gap-3">
-          <form id="paoForm" class="w-full max-w-xs flex items-center gap-2">
-            <input id="paoInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="type word..."
-              class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:outline-none focus:border-rose-500 font-mono text-base sm:text-lg font-semibold text-center text-zinc-100 placeholder-zinc-600" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-sm font-semibold hover:bg-rose-500/30 active:scale-[0.98] transition-all cursor-pointer">
-              OK
-            </button>
-          </form>
-
-          <div id="paoMcq" class="hidden w-full max-w-md grid grid-cols-2 gap-2.5"></div>
-
-          <div id="paoFeedback" class="hidden w-full flex flex-col items-center gap-2.5 animate-pop">
-            <span id="paoStatus" class="text-xs uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full"></span>
-            <div id="paoFullRow" class="text-xs font-mono text-zinc-400"></div>
-            <div class="flex items-center justify-center gap-2">
-              <button id="paoNextBtn" type="button" class="px-6 py-2 rounded-xl bg-zinc-100 text-zinc-950 text-sm font-semibold hover:bg-white active:scale-[0.98] transition-all cursor-pointer">
-                Next <span class="hidden sm:inline ml-1.5 text-xs font-mono opacity-60">[Enter]</span>
-              </button>
-              <button type="button" data-reset-game="pao" aria-label="Reset stats" title="Reset"
-                class="reset-icon-btn w-9 h-9 flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-rose-400 hover:border-rose-500/40 active:scale-[0.96] transition-all cursor-pointer">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!-- ==================== FULL PAO TRAINER VIEW ==================== -->
+    <div id="viewPao" class="game-view hidden w-full">
+      <div class="w-full h-[calc(100dvh-88px)] min-h-[560px] rounded-2xl border border-zinc-800/90 bg-zinc-950 overflow-hidden shadow-2xl">
+        <iframe src="./pao.html" title="PAO Trainer" class="w-full h-full border-0"></iframe>
+      </div>
     </div>
 
   </main>

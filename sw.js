@@ -1,10 +1,14 @@
-const CACHE_NAME = 'menta-v1.0.8';
+const CACHE_NAME = 'menta-v1.0.9';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './soroban.html',
   './pao.html',
   './manifest.json',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
